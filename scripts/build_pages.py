@@ -212,6 +212,36 @@ def main():
     (ROOT / "studies.html").write_text(studio_index(posts, studies), encoding="utf-8")
     print(f"Built studies.html, {len(studies)} studies in studies/ and {len(posts)} posts in ideas/")
     build_playbook()
+    build_sitemap()
+
+
+def last_changed(path):
+    """Date of the last commit that touched a file, or None outside git (or if never committed)."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path.relative_to(ROOT))],
+                             cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out or None
+
+
+def build_sitemap():
+    """Write sitemap.xml listing every public page: top-level pages, studies and ideas posts."""
+    top = sorted(ROOT.glob("*.html"), key=lambda p: (p.name != "index.html", p.name))
+    pages = top + sorted(STUDIES_OUT.glob("*.html")) + sorted(OUT.glob("*.html"))
+    entries = []
+    for path in pages:
+        if 'name="robots" content="noindex' in path.read_text(encoding="utf-8"):
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        loc = SITE if rel == "index.html" else SITE + rel
+        changed = last_changed(path) or datetime.now().strftime("%Y-%m-%d")
+        entries.append(f"  <url>\n    <loc>{html.escape(loc)}</loc>\n    <lastmod>{changed}</lastmod>\n  </url>")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(entries) + "\n</urlset>\n")
+    (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
+    print(f"Built sitemap.xml with {len(entries)} pages")
 
 
 def banner(post):
