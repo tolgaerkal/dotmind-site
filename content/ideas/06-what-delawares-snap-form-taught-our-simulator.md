@@ -6,6 +6,8 @@ Service Lab is the tool we built at dotmind to test a public service before resi
 
 > **Studio experiment. Not a commissioned project.** We used only the public application form from Delaware Health and Social Services (DHSS) and public Census data. Every resident in this experiment is simulated. No DHSS data, systems or staff were involved, and DHSS has not reviewed or endorsed this post.
 
+*Updated December 2, 2026: we ran both forms, and the public start page of Delaware's online application, through Service Lab's new UX audit. See "What the new audit found" below.*
+
 ## Meet Service Lab
 
 Most problems with a public form show up only after launch: in call volumes, in incomplete applications, in people who give up. Service Lab tries to find them earlier.
@@ -16,6 +18,7 @@ Most problems with a public form show up only after launch: in call volumes, in 
 2. **It builds simulated residents from Census data.** For the county you choose, it draws a population that matches local age, disability, poverty, English proficiency and internet access. No real people are modeled.
 3. **It walks each resident through the form.** At every question it estimates whether that person gets confused, asks for help, or gives up, based on the question and the person.
 4. **It reports what to fix first.** Which questions cause the most trouble, which groups struggle most, and what is likely to generate calls.
+5. **It audits the form.** Automated checks that don't depend on the simulation: accessibility, how the form works on a phone, reading level, time to complete and, for PDFs, whether it can be filled in on screen.
 
 Service Lab can also ask Claude to review the wording of every question. For this run we used its built-in rules instead, so every result can be traced back to a rule anyone can read.
 
@@ -63,7 +66,7 @@ The reason is in the model, not the form. Service Lab starts from built-in estim
 
 ## A second form, for comparison
 
-To see what the tool can show, we ran a much shorter SNAP form through it: the one-page SNAP Stolen Benefits Form (Form 306), which DHSS created in May 2025. Households use it to report food benefits stolen from their EBT card. We used the same 600 simulated residents and the same nine settings.
+To see what the tool can show, we ran a much shorter SNAP form through it: the one-page SNAP Stolen Benefits Form (Form 306), which DHSS created in May 2025. Households used it to report food benefits stolen from their EBT card. Since a change in federal rules, benefits stolen after December 20, 2024 can no longer be replaced, so we chose it as an example of a modern one-page SNAP form, not for its current use. We used the same 600 simulated residents and the same nine settings.
 
 ![Simulated residents who gave up: on Form 100, 98% of residents with low digital confidence and 94% of everyone else; on Form 306, 73% and 7%](images/snap-two-forms.svg)
 
@@ -75,6 +78,30 @@ The levels are still uncalibrated, so the useful part is the differences:
 
 The second point matters most for agencies. Shortening a form helps everyone, but it also brings out the people who still need another way in, such as a phone line, a caseworker or someone to help them fill it in. On Form 306, the question that confused the most residents in every county was the list of stolen transactions, which means finding them in the EBT app or website first.
 
+## What the new audit found
+
+Since we first published, we've added an initial UX audit to Service Lab. It runs checks that don't rely on the simulator's estimates: an accessibility scan, a phone-size check, reading level, time to complete and, for PDFs, whether the form can be filled in on screen. Every finding comes with its evidence and a suggested fix. We ran it on both forms, using the same question maps.
+
+| | Form 100 (application) | Form 306 (stolen benefits) |
+| --- | --- | --- |
+| Pages | 19 | 1 |
+| Questions on the food path | 50 | 13 |
+| Can be filled in on screen | No | Yes (49 fillable fields) |
+| Tagged for screen readers | Yes | Yes |
+| Language set for screen readers | No | Yes |
+| Reading level of the instructions | Grade 9.3 | Grade 6.7 |
+| Words to read | 5,964 | 480 |
+| Estimated time to complete | 36–116 minutes | 3–8 minutes |
+| High-severity findings | 2 | 0 |
+
+- **The application has to be printed.** Form 100 has no fillable fields, so residents either print it and write by hand or apply online. That is the audit's top finding.
+- **Most of the time goes on reading.** About 25 to 40 minutes of the estimate is reading nearly 6,000 words of instructions and rules. 52 sentences run over 25 words.
+- **The short form passes the basics.** Form 306 is fillable, tagged for screen readers, has its language set and reads at about grade 7. Its one medium finding is the same question the simulation flagged: listing the stolen transactions.
+
+The time estimate uses rules of thumb (seconds per type of question, a reading speed, minutes to find each document), so treat it as a range, not a measurement. Unlike the simulation's drop-off rates, though, it doesn't compound across 50 questions.
+
+We also ran the audit on the public start page of ASSIST, where the online application begins. The application itself sits behind an account, which the audit can't reach. The start page has no viewport setting, so on a phone it shows a shrunken desktop page that people have to pinch and zoom. The accessibility scan found 18 failing elements, all of moderate impact, mostly content outside page landmarks and skipped heading levels. It also found 14 links and buttons smaller than the 24-pixel minimum for tapping.
+
 ## What would make the numbers real
 
 The missing piece is calibration. With a few weeks of real data, Service Lab could tune its estimates to Delaware's actual applicants. Then the county comparisons and what-if tests (such as a food-only version of the form) would carry weight. The data would be:
@@ -85,7 +112,7 @@ The missing piece is calibration. With a few weeks of real data, Service Lab cou
 
 That is the kind of pilot we'd propose to an agency: start with the data it already has, calibrate, and only then simulate changes.
 
-## What we'd change on the form today
+## What we'd change today
 
 None of these depend on the simulation:
 
@@ -94,6 +121,8 @@ None of these depend on the simulation:
 3. **Rewrite the notes on Social Security numbers and citizenship** so they say what each program needs.
 4. **Explain agency terms** like "utility allowance" in plain words, next to where they appear.
 5. **Move penalties and rights to the separate handout** the form already refers to, and keep a short plain-language statement next to the final signature.
+6. **Make the PDF fillable**, so people can complete it on a computer, and set its language so screen readers pronounce it correctly.
+7. **Make ASSIST's pages fit a phone screen**, with buttons and links large enough to tap.
 
 ## Why we're sharing this
 
