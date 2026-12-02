@@ -8,7 +8,7 @@ A family applying for food benefits shouldn't lose weeks to a missing pay stub. 
 
 ## The service today
 
-Applying online is already possible. The hard part is everything around the form: proving income, the interview, and waiting. Here's what the public sources describe ([DHSS SNAP](https://dhss.delaware.gov/dss/divison-of-social-services/snap/), [ASSIST](https://assist.dhss.delaware.gov/Common/AssistHome), [Form 100](https://dhss.delaware.gov/dhss/dss/files/Form100_Application_42016ENGLISH.pdf), [BenefitsCheckUp](https://benefitscheckup.org/program/nutrition_de_snap_program)):
+Applying online is already possible. The hard part is everything around the form: proving income, the interview, and waiting. Here's what the public sources describe ([DHSS SNAP](https://dhss.delaware.gov/dss/divison-of-social-services/snap/), [ASSIST](https://assist.dhss.delaware.gov/Common/AssistHome), [Form 100](https://dhss.delaware.gov/wp-content/uploads/sites/2/dss/pdf/Form100_Application_42016ENGLISH.pdf), [BenefitsCheckUp](https://benefitscheckup.org/program/nutrition_de_snap_program)):
 
 1. **Screen.** ASSIST has a "Do I qualify?" screening tool.
 2. **Apply.** Residents apply online through ASSIST, on paper (Form 100), or at a State Service Center. The online application takes about 20 to 45 minutes and is available in English, Spanish and Vietnamese.
@@ -71,6 +71,6 @@ A pilot would follow the stages on our site: 2 weeks of discovery with caseworke
 
 - [DHSS: SNAP](https://dhss.delaware.gov/dss/divison-of-social-services/snap/)
 - [Delaware ASSIST](https://assist.dhss.delaware.gov/Common/AssistHome)
-- [DHSS Form 100 application](https://dhss.delaware.gov/dhss/dss/files/Form100_Application_42016ENGLISH.pdf)
+- [DHSS Form 100 application](https://dhss.delaware.gov/wp-content/uploads/sites/2/dss/pdf/Form100_Application_42016ENGLISH.pdf)
 - [BenefitsCheckUp: Delaware Food Supplement Program](https://benefitscheckup.org/program/nutrition_de_snap_program)
 - [Feeding America: Apply for SNAP in Delaware](https://feedam.org/apply-snap/de)
