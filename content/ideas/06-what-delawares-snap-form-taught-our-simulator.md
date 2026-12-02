@@ -21,7 +21,7 @@ Service Lab can also ask Claude to review the wording of every question. For thi
 
 ## What we tested
 
-Delaware's Form 100 is one application for four programs: food benefits (SNAP), cash assistance, medical assistance and child care. It runs to 19 pages. The version on the DHSS forms page is dated April 2016. Residents can also apply online through ASSIST, but the paper form is still offered, and it sets out every question the state asks in one place.
+Delaware's Form 100 is one application for four programs: food benefits (SNAP), cash assistance, medical assistance and child care. It runs to 19 pages. The version on the DHSS forms page is dated April 2016; the copy posted in June 2026 as the "ASSIST Paper Application" is the same file. Residents can also apply online through ASSIST, but the paper form is still offered, and it sets out every question the state asks in one place.
 
 We followed one path through it: a household applying for food benefits only. By hand, we mapped the 50 questions and decisions that household faces, in page order. Then we ran 200 simulated residents in each of Delaware's three counties, built from the Census Bureau's 2024 American Community Survey.
 
@@ -61,6 +61,20 @@ The reason is in the model, not the form. Service Lab starts from built-in estim
 
 **We are not publishing a drop-off rate for Delaware's SNAP form, because we don't have one we'd stand behind.** A tool that produces a confident number without the data to support it is a risk in government, not a help.
 
+## A second form, for comparison
+
+To see what the tool can show, we ran a much shorter SNAP form through it: the one-page SNAP Stolen Benefits Form (Form 306), which DHSS created in May 2025. Households use it to report food benefits stolen from their EBT card. We used the same 600 simulated residents and the same nine settings.
+
+![Simulated residents who gave up: on Form 100, 98% of residents with low digital confidence and 94% of everyone else; on Form 306, 73% and 7%](images/snap-two-forms.svg)
+
+The levels are still uncalibrated, so the useful part is the differences:
+
+- **The two forms never overlap.** Between 8% and 22% of simulated residents gave up on the one-page form, against 82% to 100% on the application, in every setting.
+- **A long form hides who struggles.** On the 19-page application nearly everyone fails, so no group stands out. On the short form, one group does: residents with low digital confidence gave up about ten times as often as everyone else. That held in every county and every setting.
+- **The counties didn't differ.** Their order changed from one setting to the next on both forms. With 200 residents each, the differences between New Castle, Kent and Sussex are noise.
+
+The second point matters most for agencies. Shortening a form helps everyone, but it also brings out the people who still need another way in, such as a phone line, a caseworker or someone to help them fill it in. On Form 306, the question that confused the most residents in every county was the list of stolen transactions, which means finding them in the EBT app or website first.
+
 ## What would make the numbers real
 
 The missing piece is calibration. With a few weeks of real data, Service Lab could tune its estimates to Delaware's actual applicants. Then the county comparisons and what-if tests (such as a food-only version of the form) would carry weight. The data would be:
@@ -90,6 +104,7 @@ If you run a service with a form residents struggle with, and you have data on w
 ## Sources
 
 - [DHSS Form 100: Application for Food Benefits, Cash, Medical, and Child Care Assistance (Rev. 04/2016)](https://dhss.delaware.gov/wp-content/uploads/sites/2/dss/pdf/Form100_Application_42016ENGLISH.pdf)
+- [DHSS Form 306: SNAP Stolen Benefits Form (Created 5/2025)](https://dhss.delaware.gov/wp-content/uploads/sites/2/2025/05/SNAPStolenBenefitsForm.pdf)
 - [DHSS: SNAP](https://dhss.delaware.gov/dss/divison-of-social-services/snap/)
 - [Delaware ASSIST](https://assist.dhss.delaware.gov/Common/AssistHome)
 - [U.S. Census Bureau American Community Survey 2024, 1-year estimates, via Census Reporter](https://censusreporter.org/)
