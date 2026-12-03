@@ -30,7 +30,7 @@ SITE = "https://www.dotmind.org/"
 # Reference pages shown under "Playbook and tools" on studies.html, with illustrations in ideas/images/heroes/.
 TOOLS = [
     ("Agent demo", "demo.html", "heroes/tool-demo.svg",
-     "Step through a recorded run of our agent framework on a sample benefits application. You make the decision; then try to break the guardrails."),
+     "One sample benefits application, start to finish: what the resident sees, what the agents do, and where a person decides."),
     ("Agent roles matrix", "roles.html", "heroes/tool-roles.svg",
      "Six agent roles, plus Learn, across every kind of resident interaction. See which role does what, row by row."),
     ("Example journey", "journey.html", "heroes/tool-journey.svg",
@@ -409,58 +409,14 @@ PLAYBOOK_PRINT = """<style>
 
 
 def build_demo():
-    """demo.html: an interactive replay of the agent framework, recorded by dotmind-agents
-    (examples/snap/export_demo.py) into content/demo/demo-data.json."""
-    folder = ROOT / "content" / "demo"
-    data = (folder / "demo-data.json").read_text(encoding="utf-8")
-    recorded = datetime.strptime(json.loads(data)["recorded"], "%Y-%m-%d").strftime("%B %-d, %Y")
-    data = data.replace("</", "<\\/")  # keep the JSON from closing its script tag
-    css = (folder / "demo.css").read_text(encoding="utf-8")
-    js = (folder / "demo.js").read_text(encoding="utf-8")
-    body = f'''<div class="dm" id="demo-top" style="display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px">
-<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Demo</p>
-<h1 style="margin: 0; {DISPLAY}; font-weight: 600; font-size: clamp(32px, 4.5vw, 52px); letter-spacing: -0.02em; line-height: 1.05">Watch the agents work. Then you decide.</h1>
-<p style="margin: 0; font-size: 19px; color: #3F3D38">A food benefits application, start to finish, run by our agent framework. Pick a household, then step through: what the resident sees, and what the agents did behind the scenes. At step 4 you're the caseworker, because no agent can decide.</p>
-<p class="note" style="margin: 0"><b>What this is:</b> a recording made on {recorded} of the framework running on synthetic households, with illustrative rules and mock state systems. The agents here follow fixed rules so the run can be replayed; with Claude in their place, the same guardrails apply. No real person, agency system or policy is involved.</p>
-</div>
-<section aria-labelledby="pick-h" style="display: flex; flex-direction: column; gap: 12px">
-<h2 id="pick-h">Pick a household</h2>
-<div class="picker" id="picker"></div>
-</section>
-<section id="journey" aria-label="The journey" style="display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 8px">
-<div class="progress" id="progress" aria-live="polite"></div>
-<ol class="steps" id="steps" aria-label="Steps"></ol>
-<div class="summary" id="summary" aria-live="polite"></div>
-<div class="grid">
-<div class="phone"><div class="screen" id="screen" tabindex="0" role="region" aria-label="What the resident sees"></div></div>
-<div class="panel" id="behind"></div>
-</div>
-<div class="nav"><button type="button" class="btn ghost" id="back">← Back</button><button type="button" class="btn" id="next">Next step →</button></div>
-</section>
-<section aria-labelledby="break-h" style="display: flex; flex-direction: column; gap: 12px">
-<h2 id="break-h">Try to break it</h2>
-<p style="margin: 0; max-width: 760px; font-size: 17px; color: #3F3D38">Each card is a real attempt, recorded from a deliberately misbehaving agent. The guardrails are code, not instructions in a prompt, so they hold whatever the model does.</p>
-<div class="attempts" id="attempts"></div>
-</section>
-<section aria-labelledby="saw-h" style="display: flex; flex-direction: column; gap: 12px; max-width: 860px">
-<h2 id="saw-h">What you just saw</h2>
-<ul style="margin: 0; padding-left: 20px; font-size: 17px; display: flex; flex-direction: column; gap: 8px">
-<li><b>Six roles, set up for one service.</b> Guide, Collect, Verify, Route, Prepare and Communicate are built once; a service file says what each does here, what it may reach and where a person decides.</li>
-<li><b>Limited access.</b> Each agent sees only its own tools. Roles that only look can reach state systems only through read-only tools.</li>
-<li><b>Evidence on every flag.</b> A flag is accepted only if its quote is really on the page it cites.</li>
-<li><b>A person decides.</b> There is no agent tool for decisions. You made it, with reasons, and the log shows it was you.</li>
-<li><b>Approved messages, and a way back to a person.</b> Agents send only approved templates; every agent can hand off; the service can be paused.</li>
-<li><b>State systems through MCP.</b> Identity records, the rules engine and scheduling are separate systems the agents call through a standard connector, so a mock can be swapped for the real thing.</li>
-</ul>
-<p style="margin: 0; font-size: 17px">Want to see it on one of your services? Bring us a service. Or read <a href="ideas/what-happens-when-an-agent-gets-it-wrong.html">what happens when an agent gets it wrong</a> and the <a href="playbook.html">open playbook</a> this framework is built from.</p>
-</section>
-<dialog id="docview" aria-label="Document"></dialog>
-</div>
-<script id="demo-data" type="application/json">{data}</script>
-<script>{js}</script>'''
-    out = page("dotmind — Agent demo", "Step through a recorded run of dotmind's agent framework on a sample food benefits application, then try to break its guardrails.",
-               "", body, width=1200, hub=True, head=f"<style>{css}</style>")
+    """demo.html: a readable walkthrough of a recorded run of the agent framework.
+    Data: content/demo/demo-data.json, recorded by dotmind-agents (examples/snap/export_demo.py)."""
+    from demo_page import CSS, render_body
+    data = json.loads((ROOT / "content" / "demo" / "demo-data.json").read_text(encoding="utf-8"))
+    out = page("dotmind — Agent demo: one application, start to finish",
+               "How dotmind's agent framework handles a sample food benefits application, step by step, "
+               "and what its agents can't do.", "", render_body(data), width=980, hub=True,
+               head=f"<style>{CSS}</style>")
     (ROOT / "demo.html").write_text(out, encoding="utf-8")
 
 
