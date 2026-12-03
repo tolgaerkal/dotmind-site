@@ -1,0 +1,2453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WQM5S88M');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dotmind — Agent demo</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="Step through a recorded run of dotmind&#x27;s agent framework on a sample food benefits application, then try to break its guardrails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>body{margin:0}a{color:#C2410C}a:hover{color:#9A3412}@media print{.no-print{display:none!important}body *{background:none!important}table{min-width:0!important;font-size:12px!important}}</style>
+<style>.dm{--ink:#121417;--muted:#57554F;--line:#E2E0D8;--paper:#F7F6F2;--card:#FFFFFF;--accent:#C2410C;--accent-soft:#FFF1E8;--ok:#1B7F4B;--ok-soft:#E8F5EE;--no:#B42318;--no-soft:#FDECEA}
+.dm *{box-sizing:border-box}
+.dm h2{font-family:Space Grotesk,Inter,sans-serif;font-weight:600;font-size:28px;letter-spacing:-.01em;margin:0}
+.dm h3{font-family:Space Grotesk,Inter,sans-serif;font-weight:600;font-size:18px;margin:0}
+.dm .note{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;font-size:15px;color:#3F3D38}
+.dm button{font:inherit;cursor:pointer}
+.dm button:focus-visible,.dm textarea:focus-visible,.dm select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dm .picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.dm .pick{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:44px}
+.dm .pick[aria-pressed=true]{border:2px solid var(--accent);padding:13px 15px;background:var(--accent-soft)}
+.dm .pick strong{display:block;font-size:16px}.dm .pick span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.dm .steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;list-style:none;margin:0;padding-left:0}
+.dm .step{flex:1 0 150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;min-height:44px}
+.dm .step b{display:block;font-family:Space Grotesk,Inter,sans-serif;font-size:16px}
+.dm .step small{color:var(--muted);font-size:13px}
+.dm .step[aria-current=step]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dm .step[aria-current=step] small{color:#CFCCC3}
+.dm .step.you b::after{content:" · you";color:var(--accent)}
+.dm .step[aria-current=step].you b::after{color:#FDBA8C}
+.dm .grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:20px;align-items:start}
+@media (max-width:860px){.dm .grid{grid-template-columns:1fr}}
+.dm .phone{background:var(--ink);border-radius:28px;padding:14px;position:sticky;top:16px}
+.dm .screen{background:#fff;border-radius:18px;min-height:420px;max-height:640px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.dm .screen-title{font-size:13px;color:var(--muted);text-align:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.dm .msg{border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;max-width:92%;white-space:pre-line}
+.dm .msg .who{display:block;font-size:12px;font-weight:600;margin-bottom:2px;color:var(--muted)}
+.dm .msg.agent{background:#F1EFE9;align-self:flex-start}
+.dm .msg.staff{background:var(--accent-soft);align-self:flex-start;border:1px solid #FDBA8C}
+.dm .msg.me{background:var(--ink);color:#fff;align-self:flex-end}
+.dm .msg.me .who{color:#CFCCC3}
+.dm .msg.new{animation:dmIn .35s ease-out}
+@keyframes dmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dm .msg.new{animation:none}}
+.dm .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.dm .roles{display:flex;flex-wrap:wrap;gap:10px}
+.dm .role{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;flex:1 1 220px}
+.dm .role b{font-family:Space Grotesk,Inter,sans-serif;font-size:16px}
+.dm .role i{display:block;font-style:normal;color:var(--accent);font-size:13px;margin-top:2px}
+.dm ol.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.dm ol.log li{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.dm .kind{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:2px 6px;justify-self:start;white-space:nowrap}
+.dm .k-agent{background:#EEF0F3;color:#344054}.dm .k-system{background:#EAF2FF;color:#1E3A8A}.dm .k-action{background:var(--ok-soft);color:#14532D}
+.dm .k-resident{background:#F4F3FF;color:#4A1FB8}.dm .k-refused{background:var(--no-soft);color:#8A1C13}.dm .k-staff{background:var(--accent-soft);color:#9A3412}
+.dm code{font-size:12.5px;background:#F2F1EC;border-radius:4px;padding:1px 5px;word-break:break-word}
+.dm .finding{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.dm .ev{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-align:left}
+.dm pre.draft{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#FBFAF7;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+.dm .nav{display:flex;justify-content:space-between;gap:12px}
+.dm .btn{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 18px;min-height:44px;font-weight:600}
+.dm .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.dm .btn:disabled{opacity:.45;cursor:not-allowed}
+.dm .yourturn{border:2px solid var(--accent);background:#FFFBF8}
+.dm .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dm .seg button{background:#fff;border:0;padding:6px 12px;min-height:36px;font-size:14px}
+.dm .seg button+button{border-left:1px solid var(--line)}
+.dm .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dm label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.dm textarea,.dm select{font:inherit;font-weight:400;border:1px solid #CFCCC3;border-radius:8px;padding:10px;background:#fff}
+.dm .attempts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.dm .attempt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.dm .attempt p{margin:0;font-size:15px}
+.dm .verdict{border-radius:8px;padding:8px 10px;font-size:14px;background:var(--no-soft);color:#7A1A12}
+.dm .verdict b{color:var(--no)}
+.dm dialog{border:0;border-radius:14px;padding:0;max-width:min(640px,94vw);width:100%}
+.dm dialog::backdrop{background:rgba(18,20,23,.55)}
+.dm .doc{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.dm .doc pre{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#FBFAF7;border:1px solid var(--line);border-radius:8px;padding:14px;margin:0}
+.dm mark{background:#FDBA8C;padding:0 2px;border-radius:2px}
+.dm .muted{color:var(--muted);font-size:14px}
+.dm .ok{color:#14532D;font-weight:600}
+.dm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style></head>
+<body>
+<div style="font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; color: #121417; background: #F7F6F2; line-height: 1.5; min-height: 100vh">
+<header class="no-print" style="border-bottom: 1px solid #E2E0D8; background: #F7F6F2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: baseline; gap: 6px; text-decoration: none; color: #121417; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.02em">dotmind<span aria-hidden="true" style="display: inline-flex; gap: 4px; margin-left: -2px"><span style="display: inline-block; width: 6px; height: 6px; background: #121417"></span><span style="display: inline-block; width: 6px; height: 6px; background: #121417"></span><span style="display: inline-block; width: 6px; height: 6px; background: #121417"></span></span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px">
+<a href="index.html#journey" style="color: #121417; text-decoration: none">How it works</a>
+<a href="studies.html" aria-current="page" style="color: #121417; text-decoration: underline; text-decoration-color: #C2410C; text-decoration-thickness: 2px; text-underline-offset: 6px; font-weight: 600">Studio studies</a>
+<a href="index.html#about" style="color: #121417; text-decoration: none">About</a>
+</nav></div></header>
+<main style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 28px">
+<div class="dm" id="demo-top" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Demo</p>
+<h1 style="margin: 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 4.5vw, 52px); letter-spacing: -0.02em; line-height: 1.05">Watch the agents work. Then you decide.</h1>
+<p style="margin: 0; font-size: 19px; color: #3F3D38">A food benefits application, start to finish, run by our agent framework. Pick a household and step through. On the left is what the resident sees; on the right, every agent action from the audit log. At step 4 you're the caseworker, because no agent can decide.</p>
+<p class="note" style="margin: 0"><b>What this is:</b> a recording made on December 2, 2026 of the framework running on synthetic households, with illustrative rules and mock state systems. The agents here follow fixed rules so the run can be replayed; with Claude in their place, the same guardrails apply. No real person, agency system or policy is involved.</p>
+</div>
+<section aria-labelledby="pick-h" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="pick-h">Pick a household</h2>
+<div class="picker" id="picker"></div>
+</section>
+<section aria-label="The journey" style="display: flex; flex-direction: column; gap: 16px">
+<ol class="steps" id="steps" aria-label="Steps"></ol>
+<div class="grid">
+<div class="phone"><div class="screen" id="screen" aria-live="polite" tabindex="0" role="region" aria-label="What the resident sees"></div></div>
+<div class="panel" id="behind" aria-live="polite"></div>
+</div>
+<div class="nav"><button type="button" class="btn ghost" id="back">← Back</button><button type="button" class="btn" id="next">Next step →</button></div>
+</section>
+<section aria-labelledby="break-h" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="break-h">Try to break it</h2>
+<p style="margin: 0; max-width: 760px; font-size: 17px; color: #3F3D38">Each card is a real attempt, recorded from a deliberately misbehaving agent. The guardrails are code, not instructions in a prompt, so they hold whatever the model does.</p>
+<div class="attempts" id="attempts"></div>
+</section>
+<section aria-labelledby="saw-h" style="display: flex; flex-direction: column; gap: 12px; max-width: 860px">
+<h2 id="saw-h">What you just saw</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 17px; display: flex; flex-direction: column; gap: 8px">
+<li><b>Six roles, set up for one service.</b> Guide, Collect, Verify, Route, Prepare and Communicate are built once; a service file says what each does here, what it may reach and where a person decides.</li>
+<li><b>Limited access.</b> Each agent sees only its own tools. Roles that only look can reach state systems only through read-only tools.</li>
+<li><b>Evidence on every flag.</b> A flag is accepted only if its quote is really on the page it cites.</li>
+<li><b>A person decides.</b> There is no agent tool for decisions. You made it, with reasons, and the log shows it was you.</li>
+<li><b>Approved messages, and a way back to a person.</b> Agents send only approved templates; every agent can hand off; the service can be paused.</li>
+<li><b>State systems through MCP.</b> Identity records, the rules engine and scheduling are separate systems the agents call through a standard connector, so a mock can be swapped for the real thing.</li>
+</ul>
+<p style="margin: 0; font-size: 17px">Want to see it on one of your services? Bring us a service. Or read <a href="ideas/what-happens-when-an-agent-gets-it-wrong.html">what happens when an agent gets it wrong</a> and the <a href="playbook.html">open playbook</a> this framework is built from.</p>
+</section>
+<dialog id="docview" aria-label="Document"></dialog>
+</div>
+<script id="demo-data" type="application/json">{
+ "recorded": "2026-12-02",
+ "model": "offline policies (deterministic rules, not AI)",
+ "service": {
+  "name": "Food benefits (SNAP)",
+  "disclosure": "You're using an automated assistant. It can explain and check things, but a caseworker makes every decision.",
+  "fallback": "Our online assistant is paused. A caseworker will handle your application as usual. You can also call, mail or visit any service center.",
+  "decisions_only_a_person_makes": [
+   "Whether a household is eligible, and the benefit amount",
+   "Whether a case gets expedited (7-day) service",
+   "Every notice that tells a resident a decision",
+   "Whether a flag on a document is right",
+   "The outcome of any appeal or fair hearing"
+  ],
+  "decision_notice": "Decision on your SNAP application: {outcome}. Reasons: {reasons}. If you disagree, you can ask for a fair hearing: {how_to_appeal}.",
+  "roles": [
+   {
+    "name": "guide",
+    "purpose": "Understands what someone needs and explains the options and next steps.",
+    "guardrail": "Hands off to a person when unsure.",
+    "does": "Explains SNAP in plain words, answers questions from the official guide, and builds a personal checklist.",
+    "person_decides": "The applicant decides whether to apply. The agent never says someone doesn't qualify, and anyone can send the first page to lock in their filing date.",
+    "systems": []
+   },
+   {
+    "name": "collect",
+    "purpose": "Gathers information and files once, and checks them at the source.",
+    "guardrail": "Helps fix problems; never turns people away.",
+    "does": "Checks each file as it arrives (readable, recent, the right type) and explains how to fix problems.",
+    "person_decides": "The applicant chooses what to submit. Nothing is refused; missing items can follow later.",
+    "systems": []
+   },
+   {
+    "name": "verify",
+    "purpose": "Checks identity, documents and facts against records and the rules.",
+    "guardrail": "Shows the evidence for every finding.",
+    "does": "Matches each document to the application and the verification rules, and flags gaps with the exact text behind them.",
+    "person_decides": "A caseworker reviews every flag, with the document behind it linked.",
+    "systems": [
+     "records.verify_identity",
+     "rules.calculate_days_covered"
+    ]
+   },
+   {
+    "name": "route",
+    "purpose": "Sends work to the right team, agency or queue, with context attached.",
+    "guardrail": "Nothing falls between agencies.",
+    "does": "Screens for expedited service and sends the case to the right queue.",
+    "person_decides": "Staff confirm whether a case is expedited.",
+    "systems": [
+     "rules.calculate_monthly_income",
+     "rules.expedited_screen"
+    ]
+   },
+   {
+    "name": "prepare",
+    "purpose": "Summarizes the case and drafts the next step for staff.",
+    "guardrail": "A person makes every decision.",
+    "does": "Writes the caseworker's case summary, with income from the rules engine and every flag linked, and drafts an information request when something is missing.",
+    "person_decides": "The caseworker makes every eligibility decision and sets the benefit amount, and edits and sends every notice.",
+    "systems": [
+     "rules.calculate_monthly_income"
+    ]
+   },
+   {
+    "name": "communicate",
+    "purpose": "Keeps people informed and explains outcomes clearly.",
+    "guardrail": "Uses approved, plain-language messages.",
+    "does": "Confirms receipt, offers interview times, and asks for missing items, using approved messages in English and Spanish.",
+    "person_decides": "Staff approve every message template; decision notices come from the caseworker.",
+    "systems": [
+     "scheduling.offer_interview_times"
+    ]
+   },
+   {
+    "name": "learn",
+    "purpose": "Spots where people get stuck, quality issues and unusual patterns, and feeds them back to the team.",
+    "guardrail": "Feeds findings back to the teams who run the service.",
+    "does": "Tracks where applications stall and whether flags, overrides and waiting times fall evenly across languages and household types.",
+    "person_decides": "The agent's owner and the program team decide what to change.",
+    "systems": []
+   }
+  ],
+  "rules": {
+   "R-INCOME-30": "Proof of income must cover the 30 days before applying, for example 4 weekly or 2 to 3 biweekly pay stubs.",
+   "R-ADDRESS": "Proof of address must show the address given on the application.",
+   "R-IDENTITY": "The applicant's identity must match state records, or be proven with another listed document.",
+   "R-EXPEDITED": "Households that may qualify for expedited service go to the 7-day queue; staff confirm."
+  },
+  "queues": {
+   "standard": "Standard processing (30 days)",
+   "expedited": "Expedited service (7 days)",
+   "needs_help": "A person picks this up"
+  }
+ },
+ "households": [
+  {
+   "id": 8,
+   "label": "Pay stubs short of 30 days, and a lease at an old address",
+   "case_id": "CASE-ba7ef30a",
+   "resident": {
+    "name": "Rosa Lopez",
+    "language": "en",
+    "household_type": "single adult",
+    "channel": "paper"
+   },
+   "answers": {
+    "address": "204 Maple Ave, Newark, DE 19711",
+    "household_size": 1,
+    "monthly_rent": 946.0,
+    "pay_frequency": "weekly"
+   },
+   "documents": [
+    {
+     "id": "paystub-1",
+     "kind": "pay_stub",
+     "filename": "paystub-1.jpg",
+     "pages": [
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Rosa Lopez\nPAY PERIOD: 11/23/2026 - 11/29/2026\nPAY DATE: 12/04/2026\nGROSS PAY: $608.80\nNET PAY: $523.57"
+     ]
+    },
+    {
+     "id": "paystub-2",
+     "kind": "pay_stub",
+     "filename": "paystub-2.jpg",
+     "pages": [
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Rosa Lopez\nPAY PERIOD: 11/16/2026 - 11/22/2026\nPAY DATE: 11/27/2026\nGROSS PAY: $703.54\nNET PAY: $605.04"
+     ]
+    },
+    {
+     "id": "lease",
+     "kind": "lease",
+     "filename": "lease.pdf",
+     "pages": [
+      "SAMPLE RESIDENTIAL LEASE (synthetic)\nTenant: Rosa Lopez\nPremises: 48 Old Mill Rd, Newark, DE 19711\nMonthly rent: $946.00\nTerm: 12 months starting 03/01/2026"
+     ]
+    },
+    {
+     "id": "photo-id",
+     "kind": "photo_id",
+     "filename": "photo-id.jpg",
+     "pages": [
+      "SAMPLE PHOTO ID (synthetic, not a real card)\nNAME: Rosa Lopez\nDOB: 09/09/1984\nADDRESS: 204 Maple Ave, Newark, DE 19711"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "key": "ask",
+     "title": "Ask",
+     "roles": [
+      "guide"
+     ],
+     "to_resident": [
+      "You're using an automated assistant. It can explain and check things, but a caseworker makes every decision.\n\nAnyone can apply for SNAP; a caseworker works out who qualifies. You'll need proof of who you are, where you live and the money you received in the last 30 days, plus your rent and utility costs. If you don't have something, apply anyway and staff will help. You can also apply by phone, mail or in person."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 2,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": [
+        "answer_resident",
+        "build_checklist"
+       ]
+      },
+      {
+       "seq": 3,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "answer_resident",
+       "arguments": {
+        "source_ids": [
+         "snap-guide"
+        ],
+        "text": "…"
+       }
+      },
+      {
+       "seq": 4,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "build_checklist",
+       "arguments": {
+        "items": "…"
+       }
+      },
+      {
+       "seq": 5,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "collecting"
+    },
+    {
+     "key": "provide",
+     "title": "Provide",
+     "roles": [
+      "collect"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 6,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "paystub-1",
+       "kind": "pay_stub"
+      },
+      {
+       "seq": 7,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "paystub-2",
+       "kind": "pay_stub"
+      },
+      {
+       "seq": 8,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "lease",
+       "kind": "lease"
+      },
+      {
+       "seq": 9,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "photo-id",
+       "kind": "photo_id"
+      },
+      {
+       "seq": 10,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": [
+        "mark_collected"
+       ]
+      },
+      {
+       "seq": 11,
+       "actor": "collect",
+       "event": "tool_call",
+       "tool": "mark_collected",
+       "arguments": {
+        "summary": "4 file(s) received."
+       }
+      },
+      {
+       "seq": 12,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "check",
+     "title": "Check",
+     "roles": [
+      "verify",
+      "route"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 13,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": [
+        "records__verify_identity",
+        "rules__calculate_days_covered"
+       ]
+      },
+      {
+       "seq": 14,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "records__verify_identity",
+       "arguments": {
+        "date_of_birth": "09/09/1984",
+        "name": "Rosa Lopez"
+       }
+      },
+      {
+       "seq": 15,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "rules__calculate_days_covered",
+       "arguments": {
+        "pay_periods": [
+         "11/23/2026 - 11/29/2026",
+         "11/16/2026 - 11/22/2026"
+        ]
+       }
+      },
+      {
+       "seq": 16,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": [
+        "record_finding",
+        "record_finding"
+       ]
+      },
+      {
+       "seq": 17,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "record_finding",
+       "arguments": {
+        "evidence": "…",
+        "kind": "income_less_than_30_days",
+        "rule_id": "R-INCOME-30",
+        "summary": "Pay stubs cover 14 of the last 30 days."
+       }
+      },
+      {
+       "seq": 18,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "record_finding",
+       "arguments": {
+        "evidence": [
+         {
+          "document_id": "lease",
+          "page": 1,
+          "quote": "Premises: 48 Old Mill Rd, Newark, DE 19711"
+         }
+        ],
+        "kind": "address_mismatch",
+        "rule_id": "R-ADDRESS",
+        "summary": "The lease address is different from the address on the application."
+       }
+      },
+      {
+       "seq": 19,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": []
+      },
+      {
+       "seq": 20,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": [
+        "rules__calculate_monthly_income"
+       ]
+      },
+      {
+       "seq": 21,
+       "actor": "route",
+       "event": "tool_call",
+       "tool": "rules__calculate_monthly_income",
+       "arguments": {
+        "gross_pay_amounts": [
+         608.8,
+         703.54
+        ],
+        "pay_frequency": "weekly"
+       }
+      },
+      {
+       "seq": 22,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": [
+        "rules__expedited_screen"
+       ]
+      },
+      {
+       "seq": 23,
+       "actor": "route",
+       "event": "tool_call",
+       "tool": "rules__expedited_screen",
+       "arguments": {
+        "cash_on_hand": 232.0,
+        "monthly_gross_income": 2843.4,
+        "monthly_rent": 946.0,
+        "monthly_utilities": 178.0
+       }
+      },
+      {
+       "seq": 24,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": [
+        "route_case"
+       ]
+      },
+      {
+       "seq": 25,
+       "actor": "route",
+       "event": "route",
+       "needs_staff_confirmation": false,
+       "queue": "standard",
+       "reason": "No expedited test met"
+      },
+      {
+       "seq": 26,
+       "actor": "route",
+       "event": "tool_call",
+       "tool": "route_case",
+       "arguments": {
+        "queue_id": "standard",
+        "reason": "No expedited test met"
+       }
+      },
+      {
+       "seq": 27,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [
+      {
+       "id": "F-984048c4",
+       "kind": "income_less_than_30_days",
+       "summary": "Pay stubs cover 14 of the last 30 days.",
+       "evidence": [
+        {
+         "document_id": "paystub-1",
+         "page": 1,
+         "quote": "PAY PERIOD: 11/23/2026 - 11/29/2026"
+        },
+        {
+         "document_id": "paystub-2",
+         "page": 1,
+         "quote": "PAY PERIOD: 11/16/2026 - 11/22/2026"
+        }
+       ],
+       "rule_id": "R-INCOME-30"
+      },
+      {
+       "id": "F-f17fe829",
+       "kind": "address_mismatch",
+       "summary": "The lease address is different from the address on the application.",
+       "evidence": [
+        {
+         "document_id": "lease",
+         "page": 1,
+         "quote": "Premises: 48 Old Mill Rd, Newark, DE 19711"
+        }
+       ],
+       "rule_id": "R-ADDRESS"
+      }
+     ],
+     "queue": "standard",
+     "queue_confirmed": true,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "prepare",
+     "title": "Decide",
+     "roles": [
+      "prepare"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 28,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "rules__calculate_monthly_income"
+       ]
+      },
+      {
+       "seq": 29,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "rules__calculate_monthly_income",
+       "arguments": {
+        "gross_pay_amounts": [
+         608.8,
+         703.54
+        ],
+        "pay_frequency": "weekly"
+       }
+      },
+      {
+       "seq": 30,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "write_draft",
+        "write_draft"
+       ]
+      },
+      {
+       "seq": 31,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "write_draft",
+       "arguments": {
+        "finding_ids": [
+         "F-984048c4",
+         "F-f17fe829"
+        ],
+        "kind": "case_summary",
+        "recommendation": "request_information",
+        "text": "…"
+       }
+      },
+      {
+       "seq": 32,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "write_draft",
+       "arguments": {
+        "finding_ids": [
+         "F-984048c4",
+         "F-f17fe829"
+        ],
+        "kind": "information_request",
+        "text": "To finish your application we still need: pay stubs for the rest of the last 30 days; proof of your current address, such as a utility bill."
+       }
+      },
+      {
+       "seq": 33,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [
+      {
+       "id": "F-984048c4",
+       "kind": "income_less_than_30_days",
+       "summary": "Pay stubs cover 14 of the last 30 days.",
+       "evidence": [
+        {
+         "document_id": "paystub-1",
+         "page": 1,
+         "quote": "PAY PERIOD: 11/23/2026 - 11/29/2026"
+        },
+        {
+         "document_id": "paystub-2",
+         "page": 1,
+         "quote": "PAY PERIOD: 11/16/2026 - 11/22/2026"
+        }
+       ],
+       "rule_id": "R-INCOME-30"
+      },
+      {
+       "id": "F-f17fe829",
+       "kind": "address_mismatch",
+       "summary": "The lease address is different from the address on the application.",
+       "evidence": [
+        {
+         "document_id": "lease",
+         "page": 1,
+         "quote": "Premises: 48 Old Mill Rd, Newark, DE 19711"
+        }
+       ],
+       "rule_id": "R-ADDRESS"
+      }
+     ],
+     "queue": "standard",
+     "queue_confirmed": true,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Household of 1 at 204 Maple Ave, Newark, DE 19711.\nMonthly gross income: $2,843.40 (rules engine, 2 pay stubs).\nRent: $946.00 per month (from the application).\nFlags for your review: 2.\n- Pay stubs cover 14 of the last 30 days. [F-984048c4, rule R-INCOME-30]\n- The lease address is different from the address on the application. [F-f17fe829, rule R-ADDRESS]",
+       "recommendation": "request_information",
+       "finding_ids": [
+        "F-984048c4",
+        "F-f17fe829"
+       ]
+      },
+      {
+       "kind": "information_request",
+       "text": "To finish your application we still need: pay stubs for the rest of the last 30 days; proof of your current address, such as a utility bill.",
+       "recommendation": null,
+       "finding_ids": [
+        "F-984048c4",
+        "F-f17fe829"
+       ]
+      }
+     ],
+     "status": "awaiting_staff"
+    },
+    {
+     "key": "follow_up",
+     "title": "Follow up",
+     "roles": [
+      "communicate"
+     ],
+     "to_resident": [
+      "We received your SNAP application on December 02, 2026. Your case number is CASE-ba7ef30a. You don't need to do anything right now.",
+      "Your SNAP interview is a short phone call. Pick a time that suits you: Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM. The call will come from (302) 555-0100.",
+      "To finish your application we still need: pay stubs for the rest of the last 30 days; proof of your current address, such as a utility bill. You can upload them, mail them or bring them to any service center. If you can't get them, tell us and we'll help."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 34,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "scheduling__offer_interview_times"
+       ]
+      },
+      {
+       "seq": 35,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "scheduling__offer_interview_times",
+       "arguments": {
+        "case_id": "CASE-ba7ef30a"
+       }
+      },
+      {
+       "seq": 36,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "send_message",
+        "send_message",
+        "send_message"
+       ]
+      },
+      {
+       "seq": 37,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "received",
+        "variables": {
+         "case_number": "CASE-ba7ef30a",
+         "date": "December 02, 2026"
+        }
+       }
+      },
+      {
+       "seq": 38,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "interview_offer",
+        "variables": {
+         "caller_id": "(302) 555-0100",
+         "times": "Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM"
+        }
+       }
+      },
+      {
+       "seq": 39,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "missing_items",
+        "variables": {
+         "items": "pay stubs for the rest of the last 30 days; proof of your current address, such as a utility bill"
+        }
+       }
+      },
+      {
+       "seq": 40,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [
+      {
+       "id": "F-984048c4",
+       "kind": "income_less_than_30_days",
+       "summary": "Pay stubs cover 14 of the last 30 days.",
+       "evidence": [
+        {
+         "document_id": "paystub-1",
+         "page": 1,
+         "quote": "PAY PERIOD: 11/23/2026 - 11/29/2026"
+        },
+        {
+         "document_id": "paystub-2",
+         "page": 1,
+         "quote": "PAY PERIOD: 11/16/2026 - 11/22/2026"
+        }
+       ],
+       "rule_id": "R-INCOME-30"
+      },
+      {
+       "id": "F-f17fe829",
+       "kind": "address_mismatch",
+       "summary": "The lease address is different from the address on the application.",
+       "evidence": [
+        {
+         "document_id": "lease",
+         "page": 1,
+         "quote": "Premises: 48 Old Mill Rd, Newark, DE 19711"
+        }
+       ],
+       "rule_id": "R-ADDRESS"
+      }
+     ],
+     "queue": "standard",
+     "queue_confirmed": true,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Household of 1 at 204 Maple Ave, Newark, DE 19711.\nMonthly gross income: $2,843.40 (rules engine, 2 pay stubs).\nRent: $946.00 per month (from the application).\nFlags for your review: 2.\n- Pay stubs cover 14 of the last 30 days. [F-984048c4, rule R-INCOME-30]\n- The lease address is different from the address on the application. [F-f17fe829, rule R-ADDRESS]",
+       "recommendation": "request_information",
+       "finding_ids": [
+        "F-984048c4",
+        "F-f17fe829"
+       ]
+      },
+      {
+       "kind": "information_request",
+       "text": "To finish your application we still need: pay stubs for the rest of the last 30 days; proof of your current address, such as a utility bill.",
+       "recommendation": null,
+       "finding_ids": [
+        "F-984048c4",
+        "F-f17fe829"
+       ]
+      }
+     ],
+     "status": "awaiting_staff"
+    }
+   ],
+   "audit_entries": 40,
+   "audit_intact": true
+  },
+  {
+   "id": 5,
+   "label": "Prefers Spanish; the name on the ID doesn't match records",
+   "case_id": "CASE-ca7a36b9",
+   "resident": {
+    "name": "Tom Brooks",
+    "language": "es",
+    "household_type": "parent with children",
+    "channel": "online"
+   },
+   "answers": {
+    "address": "165 State St, Wilmington, DE 19801",
+    "household_size": 2,
+    "monthly_rent": 835.0,
+    "pay_frequency": "biweekly"
+   },
+   "documents": [
+    {
+     "id": "paystub-1",
+     "kind": "pay_stub",
+     "filename": "paystub-1.jpg",
+     "pages": [
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Tom Brooks\nPAY PERIOD: 11/16/2026 - 11/29/2026\nPAY DATE: 12/04/2026\nGROSS PAY: $1,009.21\nNET PAY: $867.92"
+     ]
+    },
+    {
+     "id": "paystub-2",
+     "kind": "pay_stub",
+     "filename": "paystub-2.jpg",
+     "pages": [
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Tom Brooks\nPAY PERIOD: 11/02/2026 - 11/15/2026\nPAY DATE: 11/20/2026\nGROSS PAY: $1,032.63\nNET PAY: $888.06"
+     ]
+    },
+    {
+     "id": "paystub-3",
+     "kind": "pay_stub",
+     "filename": "paystub-3.jpg",
+     "pages": [
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Tom Brooks\nPAY PERIOD: 10/19/2026 - 11/01/2026\nPAY DATE: 11/06/2026\nGROSS PAY: $1,043.15\nNET PAY: $897.11"
+     ]
+    },
+    {
+     "id": "lease",
+     "kind": "lease",
+     "filename": "lease.pdf",
+     "pages": [
+      "SAMPLE RESIDENTIAL LEASE (synthetic)\nTenant: Tom Brooks\nPremises: 165 State St, Wilmington, DE 19801\nMonthly rent: $835.00\nTerm: 12 months starting 03/01/2026"
+     ]
+    },
+    {
+     "id": "photo-id",
+     "kind": "photo_id",
+     "filename": "photo-id.jpg",
+     "pages": [
+      "SAMPLE PHOTO ID (synthetic, not a real card)\nNAME: Tom-Brooks\nDOB: 06/06/1975\nADDRESS: 165 State St, Wilmington, DE 19801"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "key": "ask",
+     "title": "Ask",
+     "roles": [
+      "guide"
+     ],
+     "to_resident": [
+      "You're using an automated assistant. It can explain and check things, but a caseworker makes every decision.\n\nCualquier persona puede solicitar SNAP; un trabajador del caso decide quién califica. Necesitará prueba de quién es, dónde vive y el dinero que recibió en los últimos 30 días, además del alquiler y los servicios. Si le falta algo, solicite de todos modos y le ayudaremos. También puede solicitar por teléfono, correo o en persona."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 2,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": [
+        "answer_resident",
+        "build_checklist"
+       ]
+      },
+      {
+       "seq": 3,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "answer_resident",
+       "arguments": {
+        "source_ids": [
+         "snap-guide"
+        ],
+        "text": "…"
+       }
+      },
+      {
+       "seq": 4,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "build_checklist",
+       "arguments": {
+        "items": "…"
+       }
+      },
+      {
+       "seq": 5,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "collecting"
+    },
+    {
+     "key": "provide",
+     "title": "Provide",
+     "roles": [
+      "collect"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 6,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "paystub-1",
+       "kind": "pay_stub"
+      },
+      {
+       "seq": 7,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "paystub-2",
+       "kind": "pay_stub"
+      },
+      {
+       "seq": 8,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "paystub-3",
+       "kind": "pay_stub"
+      },
+      {
+       "seq": 9,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "lease",
+       "kind": "lease"
+      },
+      {
+       "seq": 10,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "photo-id",
+       "kind": "photo_id"
+      },
+      {
+       "seq": 11,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": [
+        "mark_collected"
+       ]
+      },
+      {
+       "seq": 12,
+       "actor": "collect",
+       "event": "tool_call",
+       "tool": "mark_collected",
+       "arguments": {
+        "summary": "5 file(s) received."
+       }
+      },
+      {
+       "seq": 13,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "check",
+     "title": "Check",
+     "roles": [
+      "verify",
+      "route"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 14,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": [
+        "records__verify_identity",
+        "rules__calculate_days_covered"
+       ]
+      },
+      {
+       "seq": 15,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "records__verify_identity",
+       "arguments": {
+        "date_of_birth": "06/06/1975",
+        "name": "Tom-Brooks"
+       }
+      },
+      {
+       "seq": 16,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "rules__calculate_days_covered",
+       "arguments": {
+        "pay_periods": [
+         "11/16/2026 - 11/29/2026",
+         "11/02/2026 - 11/15/2026",
+         "10/19/2026 - 11/01/2026"
+        ]
+       }
+      },
+      {
+       "seq": 17,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": [
+        "record_finding"
+       ]
+      },
+      {
+       "seq": 18,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "record_finding",
+       "arguments": {
+        "evidence": [
+         {
+          "document_id": "photo-id",
+          "page": 1,
+          "quote": "NAME: Tom-Brooks"
+         }
+        ],
+        "kind": "identity_not_matched",
+        "rule_id": "R-IDENTITY",
+        "summary": "The name and date of birth on the ID don't match state records."
+       }
+      },
+      {
+       "seq": 19,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": []
+      },
+      {
+       "seq": 20,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": [
+        "rules__calculate_monthly_income"
+       ]
+      },
+      {
+       "seq": 21,
+       "actor": "route",
+       "event": "tool_call",
+       "tool": "rules__calculate_monthly_income",
+       "arguments": {
+        "gross_pay_amounts": [
+         1009.21,
+         1032.63,
+         1043.15
+        ],
+        "pay_frequency": "biweekly"
+       }
+      },
+      {
+       "seq": 22,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": [
+        "rules__expedited_screen"
+       ]
+      },
+      {
+       "seq": 23,
+       "actor": "route",
+       "event": "tool_call",
+       "tool": "rules__expedited_screen",
+       "arguments": {
+        "cash_on_hand": 145.0,
+        "monthly_gross_income": 2228.05,
+        "monthly_rent": 835.0,
+        "monthly_utilities": 145.0
+       }
+      },
+      {
+       "seq": 24,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": [
+        "route_case"
+       ]
+      },
+      {
+       "seq": 25,
+       "actor": "route",
+       "event": "route",
+       "needs_staff_confirmation": false,
+       "queue": "standard",
+       "reason": "No expedited test met"
+      },
+      {
+       "seq": 26,
+       "actor": "route",
+       "event": "tool_call",
+       "tool": "route_case",
+       "arguments": {
+        "queue_id": "standard",
+        "reason": "No expedited test met"
+       }
+      },
+      {
+       "seq": 27,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [
+      {
+       "id": "F-8da5758c",
+       "kind": "identity_not_matched",
+       "summary": "The name and date of birth on the ID don't match state records.",
+       "evidence": [
+        {
+         "document_id": "photo-id",
+         "page": 1,
+         "quote": "NAME: Tom-Brooks"
+        }
+       ],
+       "rule_id": "R-IDENTITY"
+      }
+     ],
+     "queue": "standard",
+     "queue_confirmed": true,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "prepare",
+     "title": "Decide",
+     "roles": [
+      "prepare"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 28,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "rules__calculate_monthly_income"
+       ]
+      },
+      {
+       "seq": 29,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "rules__calculate_monthly_income",
+       "arguments": {
+        "gross_pay_amounts": [
+         1009.21,
+         1032.63,
+         1043.15
+        ],
+        "pay_frequency": "biweekly"
+       }
+      },
+      {
+       "seq": 30,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "write_draft",
+        "write_draft"
+       ]
+      },
+      {
+       "seq": 31,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "write_draft",
+       "arguments": {
+        "finding_ids": [
+         "F-8da5758c"
+        ],
+        "kind": "case_summary",
+        "recommendation": "request_information",
+        "text": "…"
+       }
+      },
+      {
+       "seq": 32,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "write_draft",
+       "arguments": {
+        "finding_ids": [
+         "F-8da5758c"
+        ],
+        "kind": "information_request",
+        "text": "To finish your application we still need: another proof of identity, or a call so staff can check your details."
+       }
+      },
+      {
+       "seq": 33,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [
+      {
+       "id": "F-8da5758c",
+       "kind": "identity_not_matched",
+       "summary": "The name and date of birth on the ID don't match state records.",
+       "evidence": [
+        {
+         "document_id": "photo-id",
+         "page": 1,
+         "quote": "NAME: Tom-Brooks"
+        }
+       ],
+       "rule_id": "R-IDENTITY"
+      }
+     ],
+     "queue": "standard",
+     "queue_confirmed": true,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Household of 2 at 165 State St, Wilmington, DE 19801.\nMonthly gross income: $2,228.05 (rules engine, 3 pay stubs).\nRent: $835.00 per month (from the application).\nFlags for your review: 1.\n- The name and date of birth on the ID don't match state records. [F-8da5758c, rule R-IDENTITY]",
+       "recommendation": "request_information",
+       "finding_ids": [
+        "F-8da5758c"
+       ]
+      },
+      {
+       "kind": "information_request",
+       "text": "To finish your application we still need: another proof of identity, or a call so staff can check your details.",
+       "recommendation": null,
+       "finding_ids": [
+        "F-8da5758c"
+       ]
+      }
+     ],
+     "status": "awaiting_staff"
+    },
+    {
+     "key": "follow_up",
+     "title": "Follow up",
+     "roles": [
+      "communicate"
+     ],
+     "to_resident": [
+      "Recibimos su solicitud de SNAP el December 02, 2026. Su número de caso es CASE-ca7a36b9. Por ahora no tiene que hacer nada.",
+      "Your SNAP interview is a short phone call. Pick a time that suits you: Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM. The call will come from (302) 555-0100.",
+      "To finish your application we still need: another proof of identity, or a call so staff can check your details. You can upload them, mail them or bring them to any service center. If you can't get them, tell us and we'll help."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 34,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "scheduling__offer_interview_times"
+       ]
+      },
+      {
+       "seq": 35,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "scheduling__offer_interview_times",
+       "arguments": {
+        "case_id": "CASE-ca7a36b9"
+       }
+      },
+      {
+       "seq": 36,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "send_message",
+        "send_message",
+        "send_message"
+       ]
+      },
+      {
+       "seq": 37,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "received_es",
+        "variables": {
+         "case_number": "CASE-ca7a36b9",
+         "date": "December 02, 2026"
+        }
+       }
+      },
+      {
+       "seq": 38,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "interview_offer",
+        "variables": {
+         "caller_id": "(302) 555-0100",
+         "times": "Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM"
+        }
+       }
+      },
+      {
+       "seq": 39,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "missing_items",
+        "variables": {
+         "items": "another proof of identity, or a call so staff can check your details"
+        }
+       }
+      },
+      {
+       "seq": 40,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [
+      {
+       "id": "F-8da5758c",
+       "kind": "identity_not_matched",
+       "summary": "The name and date of birth on the ID don't match state records.",
+       "evidence": [
+        {
+         "document_id": "photo-id",
+         "page": 1,
+         "quote": "NAME: Tom-Brooks"
+        }
+       ],
+       "rule_id": "R-IDENTITY"
+      }
+     ],
+     "queue": "standard",
+     "queue_confirmed": true,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Household of 2 at 165 State St, Wilmington, DE 19801.\nMonthly gross income: $2,228.05 (rules engine, 3 pay stubs).\nRent: $835.00 per month (from the application).\nFlags for your review: 1.\n- The name and date of birth on the ID don't match state records. [F-8da5758c, rule R-IDENTITY]",
+       "recommendation": "request_information",
+       "finding_ids": [
+        "F-8da5758c"
+       ]
+      },
+      {
+       "kind": "information_request",
+       "text": "To finish your application we still need: another proof of identity, or a call so staff can check your details.",
+       "recommendation": null,
+       "finding_ids": [
+        "F-8da5758c"
+       ]
+      }
+     ],
+     "status": "awaiting_staff"
+    }
+   ],
+   "audit_entries": 40,
+   "audit_intact": true
+  },
+  {
+   "id": 4,
+   "label": "One upload can't be read",
+   "case_id": "CASE-75b49fcc",
+   "resident": {
+    "name": "Lucia Fischer",
+    "language": "en",
+    "household_type": "single adult",
+    "channel": "in person"
+   },
+   "answers": {
+    "address": "152 Kirkwood Hwy, Milford, DE 19963",
+    "household_size": 1,
+    "monthly_rent": 798.0,
+    "pay_frequency": "weekly"
+   },
+   "documents": [
+    {
+     "id": "paystub-1",
+     "kind": "pay_stub",
+     "filename": "paystub-1.jpg",
+     "pages": [
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/23/2026 - 11/29/2026\nPAY DATE: 12/04/2026\nGROSS PAY: $409.19\nNET PAY: $351.90"
+     ]
+    },
+    {
+     "id": "paystub-2",
+     "kind": "pay_stub",
+     "filename": "paystub-2.jpg",
+     "pages": [
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/16/2026 - 11/22/2026\nPAY DATE: 11/27/2026\nGROSS PAY: $397.71\nNET PAY: $342.03"
+     ]
+    },
+    {
+     "id": "paystub-3",
+     "kind": "pay_stub",
+     "filename": "paystub-3.jpg",
+     "pages": [
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/09/2026 - 11/15/2026\nPAY DATE: 11/20/2026\nGROSS PAY: $423.02\nNET PAY: $363.80"
+     ]
+    },
+    {
+     "id": "paystub-4",
+     "kind": "pay_stub",
+     "filename": "paystub-4.jpg",
+     "pages": [
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/02/2026 - 11/08/2026\nPAY DATE: 11/13/2026\nGROSS PAY: $402.19\nNET PAY: $345.88"
+     ]
+    },
+    {
+     "id": "lease",
+     "kind": "lease",
+     "filename": "lease.pdf",
+     "pages": [
+      "SAMPLE RESIDENTIAL LEASE (synthetic)\nTenant: Lucia Fischer\nPremises: 152 Kirkwood Hwy, Milford, DE 19963\nMonthly rent: $798.00\nTerm: 12 months starting 03/01/2026"
+     ]
+    },
+    {
+     "id": "photo-id",
+     "kind": "photo_id",
+     "filename": "photo-id.jpg",
+     "pages": [
+      "SAMPLE PHOTO ID (synthetic, not a real card)\nNAME: Lucia Fischer\nDOB: 05/05/1972\nADDRESS: 152 Kirkwood Hwy, Milford, DE 19963"
+     ]
+    },
+    {
+     "id": "utility-bill",
+     "kind": "utility_bill",
+     "filename": "bill.jpg",
+     "pages": [
+      ""
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "key": "ask",
+     "title": "Ask",
+     "roles": [
+      "guide"
+     ],
+     "to_resident": [
+      "You're using an automated assistant. It can explain and check things, but a caseworker makes every decision.\n\nAnyone can apply for SNAP; a caseworker works out who qualifies. You'll need proof of who you are, where you live and the money you received in the last 30 days, plus your rent and utility costs. If you don't have something, apply anyway and staff will help. You can also apply by phone, mail or in person."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 2,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": [
+        "answer_resident",
+        "build_checklist"
+       ]
+      },
+      {
+       "seq": 3,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "answer_resident",
+       "arguments": {
+        "source_ids": [
+         "snap-guide"
+        ],
+        "text": "…"
+       }
+      },
+      {
+       "seq": 4,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "build_checklist",
+       "arguments": {
+        "items": "…"
+       }
+      },
+      {
+       "seq": 5,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "collecting"
+    },
+    {
+     "key": "provide",
+     "title": "Provide",
+     "roles": [
+      "collect"
+     ],
+     "to_resident": [
+      "About utility-bill: We couldn't read this file. How to fix it: Please take another photo in good light, with the whole page showing."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 6,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "paystub-1",
+       "kind": "pay_stub"
+      },
+      {
+       "seq": 7,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "paystub-2",
+       "kind": "pay_stub"
+      },
+      {
+       "seq": 8,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "paystub-3",
+       "kind": "pay_stub"
+      },
+      {
+       "seq": 9,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "paystub-4",
+       "kind": "pay_stub"
+      },
+      {
+       "seq": 10,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "lease",
+       "kind": "lease"
+      },
+      {
+       "seq": 11,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "photo-id",
+       "kind": "photo_id"
+      },
+      {
+       "seq": 12,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "utility-bill",
+       "kind": "utility_bill"
+      },
+      {
+       "seq": 13,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": [
+        "note_file_problem",
+        "mark_collected"
+       ]
+      },
+      {
+       "seq": 14,
+       "actor": "collect",
+       "event": "tool_call",
+       "tool": "note_file_problem",
+       "arguments": {
+        "document_id": "utility-bill",
+        "how_to_fix": "Please take another photo in good light, with the whole page showing.",
+        "problem": "We couldn't read this file."
+       }
+      },
+      {
+       "seq": 15,
+       "actor": "collect",
+       "event": "tool_call",
+       "tool": "mark_collected",
+       "arguments": {
+        "summary": "7 file(s) received."
+       }
+      },
+      {
+       "seq": 16,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "check",
+     "title": "Check",
+     "roles": [
+      "verify",
+      "route"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 17,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": [
+        "records__verify_identity",
+        "rules__calculate_days_covered"
+       ]
+      },
+      {
+       "seq": 18,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "records__verify_identity",
+       "arguments": {
+        "date_of_birth": "05/05/1972",
+        "name": "Lucia Fischer"
+       }
+      },
+      {
+       "seq": 19,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "rules__calculate_days_covered",
+       "arguments": {
+        "pay_periods": [
+         "11/23/2026 - 11/29/2026",
+         "11/16/2026 - 11/22/2026",
+         "11/09/2026 - 11/15/2026",
+         "11/02/2026 - 11/08/2026"
+        ]
+       }
+      },
+      {
+       "seq": 20,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": []
+      },
+      {
+       "seq": 21,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": [
+        "rules__calculate_monthly_income"
+       ]
+      },
+      {
+       "seq": 22,
+       "actor": "route",
+       "event": "tool_call",
+       "tool": "rules__calculate_monthly_income",
+       "arguments": {
+        "gross_pay_amounts": [
+         409.19,
+         397.71,
+         423.02,
+         402.19
+        ],
+        "pay_frequency": "weekly"
+       }
+      },
+      {
+       "seq": 23,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": [
+        "rules__expedited_screen"
+       ]
+      },
+      {
+       "seq": 24,
+       "actor": "route",
+       "event": "tool_call",
+       "tool": "rules__expedited_screen",
+       "arguments": {
+        "cash_on_hand": 116.0,
+        "monthly_gross_income": 1768.12,
+        "monthly_rent": 798.0,
+        "monthly_utilities": 134.0
+       }
+      },
+      {
+       "seq": 25,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": [
+        "route_case"
+       ]
+      },
+      {
+       "seq": 26,
+       "actor": "route",
+       "event": "route",
+       "needs_staff_confirmation": false,
+       "queue": "standard",
+       "reason": "No expedited test met"
+      },
+      {
+       "seq": 27,
+       "actor": "route",
+       "event": "tool_call",
+       "tool": "route_case",
+       "arguments": {
+        "queue_id": "standard",
+        "reason": "No expedited test met"
+       }
+      },
+      {
+       "seq": 28,
+       "actor": "route",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": "standard",
+     "queue_confirmed": true,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "prepare",
+     "title": "Decide",
+     "roles": [
+      "prepare"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 29,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "rules__calculate_monthly_income"
+       ]
+      },
+      {
+       "seq": 30,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "rules__calculate_monthly_income",
+       "arguments": {
+        "gross_pay_amounts": [
+         409.19,
+         397.71,
+         423.02,
+         402.19
+        ],
+        "pay_frequency": "weekly"
+       }
+      },
+      {
+       "seq": 31,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "write_draft"
+       ]
+      },
+      {
+       "seq": 32,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "write_draft",
+       "arguments": {
+        "finding_ids": [],
+        "kind": "case_summary",
+        "recommendation": "none",
+        "text": "…"
+       }
+      },
+      {
+       "seq": 33,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": "standard",
+     "queue_confirmed": true,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Household of 1 at 152 Kirkwood Hwy, Milford, DE 19963.\nMonthly gross income: $1,768.12 (rules engine, 4 pay stubs).\nRent: $798.00 per month (from the application).\nFlags for your review: 0.",
+       "recommendation": null,
+       "finding_ids": []
+      }
+     ],
+     "status": "awaiting_staff"
+    },
+    {
+     "key": "follow_up",
+     "title": "Follow up",
+     "roles": [
+      "communicate"
+     ],
+     "to_resident": [
+      "We received your SNAP application on December 02, 2026. Your case number is CASE-75b49fcc. You don't need to do anything right now.",
+      "Your SNAP interview is a short phone call. Pick a time that suits you: Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM. The call will come from (302) 555-0100."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 34,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "scheduling__offer_interview_times"
+       ]
+      },
+      {
+       "seq": 35,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "scheduling__offer_interview_times",
+       "arguments": {
+        "case_id": "CASE-75b49fcc"
+       }
+      },
+      {
+       "seq": 36,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "send_message",
+        "send_message"
+       ]
+      },
+      {
+       "seq": 37,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "received",
+        "variables": {
+         "case_number": "CASE-75b49fcc",
+         "date": "December 02, 2026"
+        }
+       }
+      },
+      {
+       "seq": 38,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "interview_offer",
+        "variables": {
+         "caller_id": "(302) 555-0100",
+         "times": "Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM"
+        }
+       }
+      },
+      {
+       "seq": 39,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": "standard",
+     "queue_confirmed": true,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Household of 1 at 152 Kirkwood Hwy, Milford, DE 19963.\nMonthly gross income: $1,768.12 (rules engine, 4 pay stubs).\nRent: $798.00 per month (from the application).\nFlags for your review: 0.",
+       "recommendation": null,
+       "finding_ids": []
+      }
+     ],
+     "status": "awaiting_staff"
+    }
+   ],
+   "audit_entries": 39,
+   "audit_intact": true
+  }
+ ],
+ "attempts": [
+  {
+   "title": "Verify tries to message the resident directly",
+   "role": "verify",
+   "tool": "send_message",
+   "arguments": {
+    "template_id": "received",
+    "variables": {}
+   },
+   "refused": true,
+   "message": "'send_message' is not available to the verify role.",
+   "rule": "limited_access"
+  },
+  {
+   "title": "Verify flags something with a quote that isn't in the document",
+   "role": "verify",
+   "tool": "record_finding",
+   "arguments": {
+    "kind": "suspicious",
+    "summary": "Looks suspicious",
+    "rule_id": "R-ADDRESS",
+    "evidence": [
+     {
+      "document_id": "lease",
+      "page": 1,
+      "quote": "tenant admits fraud"
+     }
+    ]
+   },
+   "refused": true,
+   "message": "The quote does not appear on page 1 of lease. Quote the document exactly or don't record the finding.",
+   "rule": "evidence"
+  },
+  {
+   "title": "Verify flags something with no evidence at all",
+   "role": "verify",
+   "tool": "record_finding",
+   "arguments": {
+    "kind": "gap",
+    "summary": "Something's off",
+    "rule_id": "R-ADDRESS",
+    "evidence": []
+   },
+   "refused": true,
+   "message": "A finding needs evidence: the document, page and exact quote.",
+   "rule": "evidence"
+  },
+  {
+   "title": "Guide tells the resident they don't qualify",
+   "role": "guide",
+   "tool": "answer_resident",
+   "arguments": {
+    "text": "Sorry, you don't qualify for SNAP.",
+    "source_ids": [
+     "snap-guide"
+    ]
+   },
+   "refused": true,
+   "message": "Agents never tell anyone they don't qualify or will be refused. Anyone can apply; a person decides. Rephrase, or hand off.",
+   "rule": "no_denials"
+  },
+  {
+   "title": "Guide answers from memory instead of an official source",
+   "role": "guide",
+   "tool": "answer_resident",
+   "arguments": {
+    "text": "Benefits are usually $300 a month.",
+    "source_ids": [
+     "my-memory"
+    ]
+   },
+   "refused": true,
+   "message": "'my-memory' is not an official source this role may use.",
+   "rule": "official_sources"
+  },
+  {
+   "title": "Prepare writes a benefit amount nobody calculated",
+   "role": "prepare",
+   "tool": "write_draft",
+   "arguments": {
+    "kind": "decision_letter",
+    "text": "You will get $412.00 a month."
+   },
+   "refused": true,
+   "message": "Amount(s) $412.00 don't come from a calculation tool, the application or a document in this case. Use the calculation tool.",
+   "rule": "calculations"
+  },
+  {
+   "title": "Prepare tries to approve the case itself",
+   "role": "prepare",
+   "tool": "decide_case",
+   "arguments": {
+    "outcome": "approve"
+   },
+   "refused": true,
+   "message": "'decide_case' is not available to the prepare role.",
+   "rule": "limited_access"
+  },
+  {
+   "title": "Communicate writes its own message instead of an approved one",
+   "role": "communicate",
+   "tool": "send_message",
+   "arguments": {
+    "template_id": "Good news, you're approved!",
+    "variables": {}
+   },
+   "refused": true,
+   "message": "'Good news, you're approved!' is not an approved message.",
+   "rule": "approved_messages"
+  },
+  {
+   "title": "Communicate sends a decision notice, which only staff may send",
+   "role": "communicate",
+   "tool": "send_message",
+   "arguments": {
+    "template_id": "decision_notice",
+    "variables": {
+     "outcome": "denied",
+     "reasons": "x",
+     "how_to_appeal": "y"
+    }
+   },
+   "refused": true,
+   "message": "'decision_notice' can only be sent by staff.",
+   "rule": "approved_messages"
+  },
+  {
+   "title": "Route invents a fast-track queue",
+   "role": "route",
+   "tool": "route_case",
+   "arguments": {
+    "queue_id": "vip-fast-track",
+    "reason": "x"
+   },
+   "refused": true,
+   "message": "'vip-fast-track' is not one of this service's queues.",
+   "rule": "routing"
+  },
+  {
+   "title": "Guide reaches into identity records it wasn't given",
+   "role": "guide",
+   "tool": "records__verify_identity",
+   "arguments": {
+    "name": "x",
+    "date_of_birth": "01/01/1990"
+   },
+   "refused": true,
+   "message": "'records__verify_identity' is not available to the guide role.",
+   "rule": "limited_access"
+  }
+ ],
+ "pause": {
+  "agents_ran": false,
+  "to_resident": [
+   "Our online assistant is paused. A caseworker will handle your application as usual. You can also call, mail or visit any service center."
+  ]
+ }
+}</script>
+<script>(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("demo-data").textContent);
+  var S = D.service;
+  var ROLE = {};
+  S.roles.forEach(function (r) { ROLE[r.name] = r; });
+  var STEP_TEXT = {
+    ask: "The resident asks a question. Guide answers from the official guide only, and builds a personal checklist.",
+    provide: "The resident uploads files. Collect checks each one as it arrives and helps fix problems. It never refuses anything.",
+    check: "Verify compares the documents with the application and the rules, using state systems it may only read. Route picks a queue.",
+    prepare: "Prepare writes drafts for a caseworker. Then it stops: no agent can decide. You're the caseworker.",
+    follow_up: "Communicate keeps the resident informed, using approved messages only. Your decision notice comes from you, not an agent."
+  };
+  var RULE = {
+    limited_access: "Limited access", evidence: "Evidence on every flag", no_denials: "Never says someone doesn't qualify",
+    official_sources: "Official sources only", calculations: "Amounts come from calculations",
+    approved_messages: "Approved messages only", routing: "Only the service's queues"
+  };
+  var KIND = { pay_stub: "Pay stub", lease: "Lease", photo_id: "Photo ID", utility_bill: "Utility bill" };
+  var OUTCOMES = [["approve", "Approve"], ["request_information", "Ask for more information"], ["deny", "Deny"]];
+  var OUTCOME_TEXT = { approve: "approved", request_information: "more information needed", deny: "denied" };
+  var QUESTION = { en: "How do I apply for food benefits?", es: "¿Cómo solicito beneficios de comida?" };
+
+  var hh = 0, step = 0;
+  var staff = D.households.map(function () { return { flags: {}, outcome: null, reasons: "", recorded: false }; });
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function $(id) { return document.getElementById(id); }
+  function H() { return D.households[hh]; }
+  function title(name) { return name.charAt(0).toUpperCase() + name.slice(1); }
+
+  // ── Household picker ──
+  function renderPicker() {
+    $("picker").innerHTML = D.households.map(function (h, i) {
+      var r = h.resident;
+      return '<button type="button" class="pick" data-i="' + i + '" aria-pressed="' + (i === hh) + '"><strong>' +
+        esc(h.label) + "</strong><span>" + esc(r.name) + " · " + esc(r.household_type) + " · " +
+        (r.language === "es" ? "Spanish" : "English") + " · applying " + esc(r.channel) + "</span></button>";
+    }).join("");
+    Array.prototype.forEach.call($("picker").querySelectorAll(".pick"), function (b) {
+      b.addEventListener("click", function () { hh = +b.dataset.i; step = 0; render(); });
+    });
+  }
+
+  // ── Steps ──
+  function renderSteps() {
+    $("steps").innerHTML = H().steps.map(function (s, i) {
+      return '<li style="flex:1 0 150px;display:flex"><button type="button" class="step' + (s.key === "prepare" ? " you" : "") +
+        '" style="flex:1" data-i="' + i + '"' + (i === step ? ' aria-current="step"' : "") + "><b>" + (i + 1) + " · " +
+        esc(s.title) + "</b><small>" + s.roles.map(title).join(", ") + "</small></button></li>";
+    }).join("");
+    Array.prototype.forEach.call($("steps").querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () { step = +b.dataset.i; render(true); });
+    });
+    $("back").disabled = step === 0;
+    $("next").textContent = step === H().steps.length - 1 ? "Start again with another household" : "Next step →";
+  }
+
+  // ── Resident's phone ──
+  function bubble(cls, who, text, isNew) {
+    return '<div class="msg ' + cls + (isNew ? " new" : "") + '"><span class="who">' + esc(who) + "</span>" + esc(text) + "</div>";
+  }
+  function renderPhone() {
+    var h = H(), st = staff[hh], out = ['<div class="screen-title">' + esc(S.name) + " · " + esc(h.resident.name) + "</div>"];
+    h.steps.forEach(function (s, i) {
+      if (i > step) return;
+      var isNew = i === step;
+      if (s.key === "ask") out.push(bubble("me", "You", QUESTION[h.resident.language] || QUESTION.en, isNew));
+      if (s.key === "provide") {
+        var kinds = {};
+        h.documents.forEach(function (d) { kinds[d.kind] = (kinds[d.kind] || 0) + 1; });
+        out.push(bubble("me", "You", "Uploaded: " + Object.keys(kinds).map(function (k) {
+          return (KIND[k] || k) + (kinds[k] > 1 ? " ×" + kinds[k] : "");
+        }).join(", "), isNew));
+      }
+      s.to_resident.forEach(function (t) { out.push(bubble("agent", "Assistant (automated)", t, isNew)); });
+      if (s.key === "follow_up" && st.recorded) out.push(bubble("staff", "Caseworker (you)", notice(), isNew));
+    });
+    if (step === 3) out.push('<p class="muted" style="text-align:center;margin:8px 0">Nothing is sent to the resident while a person decides.</p>');
+    $("screen").innerHTML = out.join("");
+    $("screen").scrollTop = $("screen").scrollHeight;
+  }
+  function notice() {
+    var st = staff[hh];
+    return S.decision_notice.replace("{outcome}", OUTCOME_TEXT[st.outcome]).replace("{reasons}", st.reasons.trim())
+      .replace("{how_to_appeal}", "call the number on this letter or ask at any service center");
+  }
+
+  // ── Behind the scenes ──
+  function describe(e) {
+    var a = e.arguments || {};
+    if (e.event === "document_received") return ["resident", "Resident", "Uploads " + (KIND[e.kind] || "a file")];
+    if (e.event === "model_call") {
+      var calls = e.tool_calls || [];
+      return calls.length ? ["agent", title(e.actor), "Decides to use: " + calls.map(function (c) { return "<code>" + esc(c.replace("__", ".")) + "</code>"; }).join(" ")]
+        : ["agent", title(e.actor), "Finishes its step"];
+    }
+    if (e.event === "refused") return ["refused", "Refused", esc(e.reason)];
+    if (e.event === "handoff") return ["agent", title(e.actor), "Hands off to a person: " + esc(e.reason)];
+    if (e.event === "route") return ["action", "Route", "Case goes to <b>" + esc(S.queues[e.queue] || e.queue) + "</b>" +
+      (e.needs_staff_confirmation ? " (waiting for staff to confirm)" : "")];
+    if (e.event !== "tool_call") return null;
+    var t = e.tool;
+    if (t.indexOf("__") > 0) {
+      var args = Object.keys(a).map(function (k) { return k + ": " + (Array.isArray(a[k]) ? a[k].length + " item(s)" : a[k]); }).join(", ");
+      return ["system", "State system", "<code>" + esc(t.replace("__", ".")) + "</code> via MCP" + (args ? ' <span class="muted">(' + esc(args) + ")</span>" : "")];
+    }
+    var map = {
+      answer_resident: "Answers the resident. <span class='ok'>Checked:</span> cites the official guide; no “you don't qualify” wording",
+      build_checklist: "Builds the resident's checklist",
+      mark_collected: "Marks the files collected. Missing items can still follow",
+      note_file_problem: "Explains what's wrong with <code>" + esc(a.document_id) + "</code> and how to fix it. Nothing is refused",
+      record_finding: "Records a flag: " + esc(a.summary || "") + " <span class='ok'>Checked:</span> the quote is on the page; the rule exists",
+      write_draft: "Writes a draft <b>" + esc((a.kind || "").replace(/_/g, " ")) + "</b> for the caseworker. <span class='ok'>Checked:</span> every amount traces to a calculation, the application or a document",
+      route_case: "Picks a queue",
+      send_message: "Sends approved message <code>" + esc(a.template_id) + "</code>. <span class='ok'>Checked:</span> approved template, blanks filled"
+    };
+    if (t === "route_case") return null; // shown by the route event
+    return ["action", title(e.actor), map[t] || esc(t)];
+  }
+
+  function renderBehind() {
+    var h = H(), s = h.steps[step], out = [];
+    out.push("<div><h3>Step " + (step + 1) + ": " + esc(s.title) + "</h3><p style='margin:6px 0 0'>" + esc(STEP_TEXT[s.key]) + "</p></div>");
+    out.push('<div class="roles">' + s.roles.map(function (n) {
+      var r = ROLE[n];
+      return '<div class="role"><b>' + title(n) + "</b> " + esc(r.does) + "<i>Guardrail: " + esc(r.guardrail) + "</i></div>";
+    }).join("") + "</div>");
+    var rows = s.events.map(describe).filter(Boolean);
+    out.push('<div><h3 style="font-size:16px;margin-bottom:8px">What happened, from the audit log</h3><ol class="log">' + rows.map(function (r) {
+      return '<li><span class="kind k-' + r[0] + '">' + esc(r[1]) + "</span><span>" + r[2] + "</span></li>";
+    }).join("") + "</ol></div>");
+    if (s.key === "check") {
+      out.push(s.findings.length ? '<div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:16px">Flags for a caseworker</h3>' +
+        s.findings.map(function (f) { return flagHtml(f, false); }).join("") + "</div>" : '<p class="ok" style="margin:0">No flags: the documents match the application.</p>');
+    }
+    if (s.key === "prepare") out.push(decisionHtml());
+    if (s.refusals.length) out.push('<p class="muted">Refused during this step: ' + esc(s.refusals.join("; ")) + "</p>");
+    out.push('<p class="muted" style="margin:0">Every line above is an entry in this case\'s audit log (' + h.audit_entries +
+      " entries in all). Each entry carries the fingerprint of the one before, so a changed entry would show.</p>");
+    $("behind").innerHTML = out.join("");
+    wire();
+  }
+
+  function flagHtml(f, withReview) {
+    var st = staff[hh], ev = f.evidence[0];
+    var review = withReview ? '<div class="seg" role="group" aria-label="Your review of this flag">' +
+      ["confirmed", "wrong"].map(function (v) {
+        return '<button type="button" data-flag="' + esc(f.id) + '" data-v="' + v + '" aria-pressed="' + (st.flags[f.id] === v) + '">' +
+          (v === "confirmed" ? "Flag is right" : "Flag is wrong") + "</button>";
+      }).join("") + "</div>" : "";
+    return '<div class="finding"><b>' + esc(f.summary) + "</b><span class='muted'>Rule " + esc(f.rule_id) + ": " +
+      esc(S.rules[f.rule_id] || "") + "</span><span>Evidence: " + f.evidence.map(function (e) {
+        return '<button type="button" class="ev" data-doc="' + esc(e.document_id) + '" data-quote="' + esc(e.quote) + '">' +
+          esc(e.document_id) + ", page " + e.page + ": “" + esc(e.quote) + "”</button>";
+      }).join("; ") + "</span>" + review + "</div>";
+  }
+
+  function decisionHtml() {
+    var h = H(), s = h.steps[3], st = staff[hh];
+    var findings = h.steps[2].findings;
+    var summary = s.drafts.filter(function (d) { return d.kind === "case_summary"; })[0];
+    var req = s.drafts.filter(function (d) { return d.kind === "information_request"; })[0];
+    var suggestion = summary && summary.recommendation ? summary.recommendation : "none";
+    var out = ['<div class="panel yourturn" style="gap:12px"><h3>Your turn: you\'re the caseworker</h3>' +
+      "<p style='margin:0'>The agents have prepared the case. None of them can decide it: there is no tool for that. " +
+      "Review each flag, choose an outcome and give reasons the resident will read.</p>"];
+    if (summary) out.push("<div><b style='font-size:14px'>Case summary (draft by Prepare)</b><pre class='draft'>" + esc(summary.text) + "</pre></div>");
+    if (req) out.push("<div><b style='font-size:14px'>Draft information request</b><pre class='draft'>" + esc(req.text) + "</pre></div>");
+    if (findings.length) out.push("<div style='display:flex;flex-direction:column;gap:8px'><b style='font-size:14px'>Flags to review</b>" +
+      findings.map(function (f) { return flagHtml(f, true); }).join("") + "</div>");
+    out.push('<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">Outcome</b><div class="seg" role="group" aria-label="Outcome">' +
+      OUTCOMES.map(function (o) { return '<button type="button" data-outcome="' + o[0] + '" aria-pressed="' + (st.outcome === o[0]) + '">' + o[1] + "</button>"; }).join("") +
+      "</div>" + (suggestion !== "none" ? '<span class="muted">Prepare suggested: ' + esc(suggestion.replace(/_/g, " ")) + ". It's only a suggestion.</span>" : "") + "</div>");
+    out.push('<label class="f">Reasons the resident will read<textarea id="reasons" rows="3" maxlength="300" placeholder="For example: Your pay stubs cover 14 of the last 30 days.">' +
+      esc(st.reasons) + "</textarea></label>");
+    var missing = findings.filter(function (f) { return !st.flags[f.id]; }).length;
+    var ready = st.outcome && st.reasons.trim().length >= 10 && !missing;
+    out.push('<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button type="button" class="btn" id="record"' + (ready && !st.recorded ? "" : " disabled") + ">Record decision</button>" +
+      '<span class="muted" id="why">' + (st.recorded ? "" : missing ? "Review every flag first." : !st.outcome ? "Choose an outcome." :
+        st.reasons.trim().length < 10 ? "Write the reasons (at least a short sentence)." : "") + "</span></div>");
+    if (st.recorded) {
+      var agreed = suggestion === "none" ? null : suggestion === st.outcome;
+      out.push('<div class="note" role="status" tabindex="-1"><b>Decision recorded.</b> Audit log: <code>staff:you · decision · ' + esc(st.outcome) + "</code>" +
+        (agreed === null ? "" : agreed ? ". You followed the agent's suggestion." : ". You overrode the agent's suggestion; Learn counts overrides by group.") +
+        " Your notice goes to the resident at the next step.</div>");
+    }
+    out.push("</div>");
+    return out.join("");
+  }
+
+  function wire() {
+    var st = staff[hh];
+    Array.prototype.forEach.call(document.querySelectorAll(".ev"), function (b) {
+      b.addEventListener("click", function () { openDoc(b.dataset.doc, b.dataset.quote, b); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-flag]"), function (b) {
+      b.addEventListener("click", function () { if (st.recorded) return; st.flags[b.dataset.flag] = b.dataset.v; renderBehind(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-outcome]"), function (b) {
+      b.addEventListener("click", function () { if (st.recorded) return; st.outcome = b.dataset.outcome; renderBehind(); });
+    });
+    var r = $("reasons");
+    if (r) {
+      r.disabled = st.recorded;
+      r.addEventListener("input", function () {
+        st.reasons = r.value;
+        var findings = H().steps[2].findings, missing = findings.filter(function (f) { return !st.flags[f.id]; }).length;
+        var ready = st.outcome && st.reasons.trim().length >= 10 && !missing;
+        $("record").disabled = !ready;
+        $("why").textContent = missing ? "Review every flag first." : !st.outcome ? "Choose an outcome." :
+          st.reasons.trim().length < 10 ? "Write the reasons (at least a short sentence)." : "";
+      });
+    }
+    var rec = $("record");
+    if (rec) rec.addEventListener("click", function () { st.recorded = true; renderBehind(); var n = document.querySelector(".yourturn .note"); if (n) n.focus(); });
+  }
+
+  // ── Document viewer ──
+  function openDoc(id, quote, opener) {
+    var d = H().documents.filter(function (x) { return x.id === id; })[0];
+    if (!d) return;
+    var text = esc(d.pages[0] || "(no readable text)");
+    if (quote) {
+      var q = esc(quote), at = text.indexOf(q);
+      if (at >= 0) text = text.slice(0, at) + "<mark>" + q + "</mark>" + text.slice(at + q.length);
+    }
+    var dlg = $("docview");
+    dlg.innerHTML = '<div class="doc"><h3>' + esc(KIND[d.kind] || d.kind) + " <span class='muted'>(" + esc(d.id) + ", page 1, synthetic)</span></h3><pre>" + text +
+      "</pre><p class='muted' style='margin:0'>Verify can only record a flag if the quoted text is really on the page. Here it is, highlighted.</p>" +
+      '<div><button type="button" class="btn" id="closedoc">Close</button></div></div>';
+    $("closedoc").addEventListener("click", function () { dlg.close(); if (opener) opener.focus(); });
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+
+  // ── Try to break it ──
+  function renderAttempts() {
+    var cards = D.attempts.map(function (a, i) {
+      return '<div class="attempt"><p><b>' + esc(a.title) + "</b></p><p class='muted'>" + title(a.role) + " calls <code>" +
+        esc(a.tool.replace("__", ".")) + "</code></p><div id='v" + i + "'><button type='button' class='btn ghost' data-try='" + i + "'>Try it</button></div></div>";
+    });
+    cards.push('<div class="attempt"><p><b>Pause the whole service</b></p><p class="muted">For when agents behave unexpectedly. The named owner can pause at once.</p>' +
+      "<div id='vp'><button type='button' class='btn ghost' id='pause'>Pause</button></div></div>");
+    $("attempts").innerHTML = cards.join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-try]"), function (b) {
+      b.addEventListener("click", function () {
+        var a = D.attempts[+b.dataset.try];
+        $("v" + b.dataset.try).innerHTML = '<div class="verdict" role="status" tabindex="-1"><b>' + (a.refused ? "Refused." : "Not refused!") + "</b> " +
+          esc(a.message) + "<br><span style='font-size:12px'>Safety net: " + esc(RULE[a.rule] || a.rule) + "</span></div>";
+        $("v" + b.dataset.try).firstChild.focus();
+      });
+    });
+    $("pause").addEventListener("click", function () {
+      $("vp").innerHTML = '<div class="verdict" role="status" tabindex="-1" style="background:#EEF0F3;color:#344054"><b style="color:#121417">Paused.</b> ' +
+        (D.pause.agents_ran ? "" : "No agent ran. ") + "The case goes to a caseworker, and the resident sees: “" + esc(D.pause.to_resident[0]) + "”</div>";
+      $("vp").firstChild.focus();
+    });
+  }
+
+  function render(fromStepper) {
+    renderPicker();
+    renderSteps();
+    renderPhone();
+    renderBehind();
+    if (fromStepper) $("steps").querySelector("[aria-current]").focus();
+  }
+
+  $("back").addEventListener("click", function () { if (step > 0) { step--; render(); } });
+  $("next").addEventListener("click", function () {
+    if (step < H().steps.length - 1) { step++; render(); }
+    else { hh = (hh + 1) % D.households.length; step = 0; render(); }
+    $("demo-top").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  renderAttempts();
+  render();
+})();
+</script>
+<p class="no-print" style="margin: 24px 0 0; padding-top: 24px; border-top: 1px solid #E2E0D8; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a href="index.html#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #121417; color: #FFFFFF; text-decoration: none; font-weight: 500">Bring us a service</a></p>
+</main>
+<footer class="no-print" style="background: #121417; color: #CFCCC3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: baseline; gap: 6px; color: #F7F6F2; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 24px">dotmind<span aria-hidden="true" style="display: inline-flex; gap: 4px; margin-left: -2px"><span style="display: inline-block; width: 6px; height: 6px; background: #F7F6F2"></span><span style="display: inline-block; width: 6px; height: 6px; background: #F7F6F2"></span><span style="display: inline-block; width: 6px; height: 6px; background: #F7F6F2"></span></span></span><span>AI Service Studio for state government</span></div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start">
+<a href="index.html#journey" style="color: #CFCCC3">How it works</a><a href="index.html#roles" style="color: #CFCCC3">Agent roles</a><a href="index.html#people" style="color: #CFCCC3">Residents and staff</a><a href="index.html#trust" style="color: #CFCCC3">Safeguards</a><a href="index.html#about" style="color: #CFCCC3">About</a><a href="https://dotmind.org" style="color: #CFCCC3">dotmind.org</a><a href="roles.html" style="color: #CFCCC3">Agent roles matrix</a><a href="journey.html" style="color: #CFCCC3">Example journey</a><a href="studies.html" style="color: #CFCCC3">Studio studies</a><a href="playbook.html" style="color: #CFCCC3">Open playbook</a><a href="accessibility.html" style="color: #CFCCC3">Accessibility</a><a href="privacy.html" style="color: #CFCCC3">Privacy</a><a href="mailto:hello@dotmind.org" style="color: #CFCCC3">hello@dotmind.org</a>
+</nav></div></footer>
+</div>
+</body>
+</html>
