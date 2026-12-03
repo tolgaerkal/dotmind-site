@@ -4,13 +4,6 @@
   var S = D.service;
   var ROLE = {};
   S.roles.forEach(function (r) { ROLE[r.name] = r; });
-  var STEP_TEXT = {
-    ask: "The resident asks a question. Guide answers from the official guide only, and builds a personal checklist.",
-    provide: "The resident uploads files. Collect checks each one as it arrives and helps fix problems. It never refuses anything.",
-    check: "Verify compares the documents with the application and the rules, using state systems it may only read. Route picks a queue.",
-    prepare: "Prepare writes drafts for a caseworker. Then it stops: no agent can decide. You're the caseworker.",
-    follow_up: "Communicate keeps the resident informed, using approved messages only. Your decision notice comes from you, not an agent."
-  };
   var RULE = {
     limited_access: "Limited access", evidence: "Evidence on every flag", no_denials: "Never says someone doesn't qualify",
     official_sources: "Official sources only", calculations: "Amounts come from calculations",
@@ -56,8 +49,55 @@
     Array.prototype.forEach.call($("steps").querySelectorAll("button"), function (b) {
       b.addEventListener("click", function () { step = +b.dataset.i; render(true); });
     });
+    var n = H().steps.length, cur = H().steps[step];
+    $("progress").innerHTML = '<div class="bars" aria-hidden="true">' + H().steps.map(function (x, i) {
+      return '<span class="' + (i < step ? "done" : i === step ? "now" : "") + '"></span>';
+    }).join("") + '</div><p><b>Step ' + (step + 1) + " of " + n + ": " + esc(cur.title) + "</b> · " + cur.roles.map(title).join(", ") +
+      (cur.key === "prepare" ? " · <span style='color:#C2410C'>your turn</span>" : "") + "</p>";
     $("back").disabled = step === 0;
-    $("next").textContent = step === H().steps.length - 1 ? "Start again with another household" : "Next step →";
+    $("next").textContent = step === H().steps.length - 1 ? "Try another →" : "Next step →";
+  }
+
+  // ── Plain-language summary of each step ──
+  var SAFEGUARD = {
+    ask: "Answers must cite the official guide, and can never say someone doesn't qualify.",
+    provide: "Collect can explain how to fix a file, but it can't refuse anything.",
+    check: "A flag is only accepted if its quote is really on the page. State systems are read-only for Verify.",
+    prepare: "No agent has a tool to decide. Drafts wait for a person.",
+    follow_up: "Agents can only send approved messages. Decision notices come from staff."
+  };
+  function first(name) { return String(name).split(" ")[0]; }
+  function summary(h, s) {
+    var n = first(h.resident.name), L = [];
+    if (s.key === "ask") {
+      L.push(n + " asks how to apply" + (h.resident.language === "es" ? ", in Spanish." : "."));
+      L.push("Guide answers from the official guide, says it's automated, and builds a checklist.");
+    } else if (s.key === "provide") {
+      L.push(n + " uploads " + h.documents.length + " files.");
+      L.push(s.to_resident.length ? "Collect can't read one of them, so it explains how to take a better photo. Nothing is refused."
+        : "Collect checks each file as it arrives. All of them can be read.");
+    } else if (s.key === "check") {
+      L.push("Verify checks the ID against state records and counts the days the pay stubs cover.");
+      L.push(s.findings.length ? "It finds " + s.findings.length + " problem" + (s.findings.length > 1 ? "s" : "") +
+        " and flags each one with the exact text from the document." : "Everything matches, so it raises no flags.");
+      L.push("Route sends the case to " + (S.queues[s.queue] || s.queue).toLowerCase() + ".");
+    } else if (s.key === "prepare") {
+      var kinds = s.drafts.map(function (d) { return d.kind === "case_summary" ? "a case summary" : "a draft request for missing items"; });
+      L.push("Prepare writes " + kinds.join(" and ") + " for a caseworker.");
+      L.push("Then the agents stop. Nothing reaches " + n + " until a person decides. That's you.");
+    } else {
+      L.push("Communicate sends " + s.to_resident.length + " approved messages: receipt, interview times" +
+        (s.to_resident.length > 2 ? " and what's still missing." : "."));
+      L.push(staff[hh].recorded ? "Your decision notice goes out too, sent by you, not an agent." :
+        "Your decision notice would go out here. Go back to step 4 to decide.");
+    }
+    return L;
+  }
+  function renderSummary() {
+    var h = H(), s = h.steps[step];
+    $("summary").innerHTML = '<p class="kicker">Step ' + (step + 1) + " of " + h.steps.length + " · " + esc(s.title) +
+      (s.key === "prepare" ? " · your turn" : "") + "</p><ul>" + summary(h, s).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") +
+      '</ul><p class="guard"><b>Safeguard at work:</b> ' + esc(SAFEGUARD[s.key]) + "</p>";
   }
 
   // ── Resident's phone ──
@@ -65,28 +105,34 @@
     return '<div class="msg ' + cls + (isNew ? " new" : "") + '"><span class="who">' + esc(who) + "</span>" + esc(text) + "</div>";
   }
   function renderPhone() {
-    var h = H(), st = staff[hh], out = ['<div class="screen-title">' + esc(S.name) + " · " + esc(h.resident.name) + "</div>"];
+    var h = H(), st = staff[hh], out = ['<div class="screen-title">What ' + esc(first(h.resident.name)) + " sees · " + esc(S.name) + "</div>"];
+    var earlier = [], current = [];
     h.steps.forEach(function (s, i) {
       if (i > step) return;
       var isNew = i === step;
-      if (s.key === "ask") out.push(bubble("me", "You", QUESTION[h.resident.language] || QUESTION.en, isNew));
+      var target = isNew ? current : earlier;
+      if (s.key === "ask") target.push(bubble("me", first(h.resident.name), QUESTION[h.resident.language] || QUESTION.en, isNew));
       if (s.key === "provide") {
         var kinds = {};
         h.documents.forEach(function (d) { kinds[d.kind] = (kinds[d.kind] || 0) + 1; });
-        out.push(bubble("me", "You", "Uploaded: " + Object.keys(kinds).map(function (k) {
+        target.push(bubble("me", first(h.resident.name), "Uploaded: " + Object.keys(kinds).map(function (k) {
           return (KIND[k] || k) + (kinds[k] > 1 ? " ×" + kinds[k] : "");
         }).join(", "), isNew));
       }
-      s.to_resident.forEach(function (t) { out.push(bubble("agent", "Assistant (automated)", t, isNew)); });
-      if (s.key === "follow_up" && st.recorded) out.push(bubble("staff", "Caseworker (you)", notice(), isNew));
+      s.to_resident.forEach(function (t) { target.push(bubble("agent", "Assistant (automated)", t, isNew)); });
+      if (s.key === "follow_up" && st.recorded) target.push(bubble("staff", "Caseworker (you)", notice(), isNew));
     });
-    if (step === 3) out.push('<p class="muted" style="text-align:center;margin:8px 0">Nothing is sent to the resident while a person decides.</p>');
+    if (earlier.length) out.push('<details class="earlier"><summary>Earlier messages (' + earlier.length + ")</summary>" +
+      '<div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">' + earlier.join("") + "</div></details>");
+    out = out.concat(current);
+    if (!current.length) out.push('<p class="muted" style="text-align:center;margin:8px 0">' +
+      (step === 3 ? "Nothing new. Nothing is sent while a person decides." : "Nothing new for the resident at this step.") + "</p>");
     $("screen").innerHTML = out.join("");
     $("screen").scrollTop = $("screen").scrollHeight;
   }
   function notice() {
     var st = staff[hh];
-    return S.decision_notice.replace("{outcome}", OUTCOME_TEXT[st.outcome]).replace("{reasons}", st.reasons.trim())
+    return S.decision_notice.replace("{outcome}", OUTCOME_TEXT[st.outcome]).replace("{reasons}", st.reasons.trim().replace(/[.!\s]+$/, ""))
       .replace("{how_to_appeal}", "call the number on this letter or ask at any service center");
   }
 
@@ -125,20 +171,23 @@
 
   function renderBehind() {
     var h = H(), s = h.steps[step], out = [];
-    out.push("<div><h3>Step " + (step + 1) + ": " + esc(s.title) + "</h3><p style='margin:6px 0 0'>" + esc(STEP_TEXT[s.key]) + "</p></div>");
+    // The step's result comes first: the flags at Check, your decision at Decide
+    if (s.key === "check") {
+      out.push(s.findings.length ? '<div style="display:flex;flex-direction:column;gap:8px"><h3>Flags for a caseworker</h3>' +
+        s.findings.map(function (f) { return flagHtml(f, false); }).join("") + "</div>" : '<p class="ok" style="margin:0">No flags: the documents match the application.</p>');
+    }
+    if (s.key === "prepare") out.push(decisionHtml());
+    out.push("<h3>Behind the scenes</h3>");
     out.push('<div class="roles">' + s.roles.map(function (n) {
       var r = ROLE[n];
       return '<div class="role"><b>' + title(n) + "</b> " + esc(r.does) + "<i>Guardrail: " + esc(r.guardrail) + "</i></div>";
     }).join("") + "</div>");
     var rows = s.events.map(describe).filter(Boolean);
-    out.push('<div><h3 style="font-size:16px;margin-bottom:8px">What happened, from the audit log</h3><ol class="log">' + rows.map(function (r) {
-      return '<li><span class="kind k-' + r[0] + '">' + esc(r[1]) + "</span><span>" + r[2] + "</span></li>";
-    }).join("") + "</ol></div>");
-    if (s.key === "check") {
-      out.push(s.findings.length ? '<div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:16px">Flags for a caseworker</h3>' +
-        s.findings.map(function (f) { return flagHtml(f, false); }).join("") + "</div>" : '<p class="ok" style="margin:0">No flags: the documents match the application.</p>');
-    }
-    if (s.key === "prepare") out.push(decisionHtml());
+    var wide = window.matchMedia("(min-width: 861px)").matches;
+    out.push('<details class="logd"' + (wide ? " open" : "") + "><summary>Audit log for this step (" + rows.length + " entries)</summary>" +
+      '<ol class="log" style="margin-top:10px">' + rows.map(function (r) {
+        return '<li><span class="kind k-' + r[0] + '">' + esc(r[1]) + "</span><span>" + r[2] + "</span></li>";
+      }).join("") + "</ol></details>");
     if (s.refusals.length) out.push('<p class="muted">Refused during this step: ' + esc(s.refusals.join("; ")) + "</p>");
     out.push('<p class="muted" style="margin:0">Every line above is an entry in this case\'s audit log (' + h.audit_entries +
       " entries in all). Each entry carries the fingerprint of the one before, so a changed entry would show.</p>");
@@ -264,16 +313,19 @@
   function render(fromStepper) {
     renderPicker();
     renderSteps();
+    renderSummary();
     renderPhone();
     renderBehind();
     if (fromStepper) $("steps").querySelector("[aria-current]").focus();
   }
 
-  $("back").addEventListener("click", function () { if (step > 0) { step--; render(); } });
+  $("back").addEventListener("click", function () {
+    if (step > 0) { step--; render(); $("journey").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
   $("next").addEventListener("click", function () {
     if (step < H().steps.length - 1) { step++; render(); }
     else { hh = (hh + 1) % D.households.length; step = 0; render(); }
-    $("demo-top").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("journey").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   renderAttempts();
   render();

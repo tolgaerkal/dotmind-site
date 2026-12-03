@@ -421,18 +421,20 @@ def build_demo():
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Demo</p>
 <h1 style="margin: 0; {DISPLAY}; font-weight: 600; font-size: clamp(32px, 4.5vw, 52px); letter-spacing: -0.02em; line-height: 1.05">Watch the agents work. Then you decide.</h1>
-<p style="margin: 0; font-size: 19px; color: #3F3D38">A food benefits application, start to finish, run by our agent framework. Pick a household and step through. On the left is what the resident sees; on the right, every agent action from the audit log. At step 4 you're the caseworker, because no agent can decide.</p>
+<p style="margin: 0; font-size: 19px; color: #3F3D38">A food benefits application, start to finish, run by our agent framework. Pick a household, then step through: what the resident sees, and what the agents did behind the scenes. At step 4 you're the caseworker, because no agent can decide.</p>
 <p class="note" style="margin: 0"><b>What this is:</b> a recording made on {recorded} of the framework running on synthetic households, with illustrative rules and mock state systems. The agents here follow fixed rules so the run can be replayed; with Claude in their place, the same guardrails apply. No real person, agency system or policy is involved.</p>
 </div>
 <section aria-labelledby="pick-h" style="display: flex; flex-direction: column; gap: 12px">
 <h2 id="pick-h">Pick a household</h2>
 <div class="picker" id="picker"></div>
 </section>
-<section aria-label="The journey" style="display: flex; flex-direction: column; gap: 16px">
+<section id="journey" aria-label="The journey" style="display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 8px">
+<div class="progress" id="progress" aria-live="polite"></div>
 <ol class="steps" id="steps" aria-label="Steps"></ol>
+<div class="summary" id="summary" aria-live="polite"></div>
 <div class="grid">
-<div class="phone"><div class="screen" id="screen" aria-live="polite" tabindex="0" role="region" aria-label="What the resident sees"></div></div>
-<div class="panel" id="behind" aria-live="polite"></div>
+<div class="phone"><div class="screen" id="screen" tabindex="0" role="region" aria-label="What the resident sees"></div></div>
+<div class="panel" id="behind"></div>
 </div>
 <div class="nav"><button type="button" class="btn ghost" id="back">← Back</button><button type="button" class="btn" id="next">Next step →</button></div>
 </section>
