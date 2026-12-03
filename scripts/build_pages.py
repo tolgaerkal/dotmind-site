@@ -16,6 +16,7 @@ Only standard library, and only the Markdown the posts use: headings, paragraphs
 """
 
 import html
+import json
 import re
 from datetime import datetime
 from pathlib import Path
@@ -28,6 +29,8 @@ STUDIES_OUT = ROOT / "studies"
 SITE = "https://www.dotmind.org/"
 # Reference pages shown under "Playbook and tools" on studies.html, with illustrations in ideas/images/heroes/.
 TOOLS = [
+    ("Agent demo", "demo.html", "heroes/tool-demo.svg",
+     "One sample benefits application, start to finish: what the resident sees, what the agents do, and where a person decides."),
     ("Agent roles matrix", "roles.html", "heroes/tool-roles.svg",
      "Six agent roles, plus Learn, across every kind of resident interaction. See which role does what, row by row."),
     ("Example journey", "journey.html", "heroes/tool-journey.svg",
@@ -99,10 +102,10 @@ def page(title, description, prefix, body, width=760, hub=False, head="", cta=""
 <body>
 <div style="font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; color: #121417; background: #F7F6F2; line-height: 1.5; min-height: 100vh">
 {header(prefix, hub)}
-<div style="max-width: {width}px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 28px">
+<main style="max-width: {width}px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 28px">
 {body}
 <p class="no-print" style="margin: 24px 0 0; padding-top: 24px; border-top: 1px solid #E2E0D8; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a href="{prefix}index.html#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #121417; color: #FFFFFF; text-decoration: none; font-weight: 500">Bring us a service</a>{cta}</p>
-</div>
+</main>
 {footer(prefix)}
 </div>
 </body>
@@ -216,6 +219,7 @@ def main():
     (ROOT / "studies.html").write_text(studio_index(posts, studies), encoding="utf-8")
     print(f"Built studies.html, {len(studies)} studies in studies/ and {len(posts)} posts in ideas/")
     build_playbook()
+    build_demo()
     build_sitemap()
 
 
@@ -402,6 +406,18 @@ PLAYBOOK_PRINT = """<style>
 }
 </style>
 """
+
+
+def build_demo():
+    """demo.html: a readable walkthrough of a recorded run of the agent framework.
+    Data: content/demo/demo-data.json, recorded by dotmind-agents (examples/snap/export_demo.py)."""
+    from demo_page import CSS, render_body
+    data = json.loads((ROOT / "content" / "demo" / "demo-data.json").read_text(encoding="utf-8"))
+    out = page("dotmind — Agent demo: one application, start to finish",
+               "How dotmind's agent framework handles a sample food benefits application, step by step, "
+               "and what its agents can't do.", "", render_body(data), width=980, hub=True,
+               head=f"<style>{CSS}</style>")
+    (ROOT / "demo.html").write_text(out, encoding="utf-8")
 
 
 def build_playbook():

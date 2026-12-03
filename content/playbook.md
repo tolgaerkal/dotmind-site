@@ -98,6 +98,8 @@ Leave a role blank if the service doesn’t need it. If you can’t fill in “w
 | Communicate | Offers interview times that fit the applicant’s schedule, says which caller ID to expect, and sends plain-language status updates and renewal reminders | Approved messages in English, Spanish and Vietnamese | Interview scheduling and messaging | Staff approve every message template; decision notices come from the caseworker |
 | Learn | Spots where applications stall, and checks whether flags and expedited routing fall evenly across languages and household types | The measures in step 5 | Anonymized case data and timestamps | The agent’s owner and the program team decide what to change |
 
+**See it run.** Our [agent demo](demo.html) follows one sample SNAP application through these roles, step by step: what the resident sees, what each agent does, and where the caseworker decides.
+
 ## Step 3. Set the guardrails
 
 Agree these before anything is built. They are what make an agent safe to trust.
@@ -117,6 +119,8 @@ Agree these before anything is built. They are what make an agent safe to trust.
 3. **Staff review.** A person checks the agent’s work and makes every decision.
 4. **Reasons and appeal.** Residents see why, and can ask a person to review the outcome.
 5. **Monitoring and pause.** Overrides and appeals are tracked, and the agent can be paused at once, falling back to the normal staff process.
+
+The [agent demo](demo.html#cant) ends with a table of things an agent tried and the safety net that refused each one.
 
 **When a mistake gets through:** the resident can challenge it; a person, never the same agent, reviews the challenge; the record is corrected and the resident told why; similar cases are checked; and the agent’s owner is informed. Every mistake becomes a test case the agent must pass before any future change goes live.
 
@@ -206,6 +210,7 @@ When a gap appears, the agent’s owner reviews it and fixes the cause, whether 
 
 - [Agent roles matrix](roles.html): the six roles across every kind of resident interaction.
 - [Example journey](journey.html): who does what at each step of applying for a service.
+- [Agent demo](demo.html): one sample SNAP application, start to finish, run by our open agent framework.
 - [Studio studies](studies.html): studies of real services, and posts on where to start, fairness, and what happens when an agent gets it wrong.
 
 Want help working through it for one of your services? Discovery with us is free. [Bring us a service](index.html#contact).
