@@ -30,7 +30,7 @@ SITE = "https://www.dotmind.org/"
 # Reference pages shown under "Playbook and tools" on studies.html, with illustrations in ideas/images/heroes/.
 TOOLS = [
     ("Agent demo", "demo.html", "heroes/tool-demo.svg",
-     "One sample benefits application, start to finish: what the resident sees, what the agents do, and where a person decides."),
+     "One sample benefits application, start to finish, then the same agent roles running a REAL ID document pre-check."),
     ("Agent roles matrix", "roles.html", "heroes/tool-roles.svg",
      "Six agent roles, plus Learn, across every kind of resident interaction. See which role does what, row by row."),
     ("Example journey", "journey.html", "heroes/tool-journey.svg",
@@ -413,9 +413,10 @@ def build_demo():
     Data: content/demo/demo-data.json, recorded by dotmind-agents (examples/snap/export_demo.py)."""
     from demo_page import CSS, render_body
     data = json.loads((ROOT / "content" / "demo" / "demo-data.json").read_text(encoding="utf-8"))
+    second = json.loads((ROOT / "content" / "demo" / "demo-real-id.json").read_text(encoding="utf-8"))
     out = page("dotmind — Agent demo: one application, start to finish",
                "How dotmind's agent framework handles a sample food benefits application, step by step, "
-               "and what its agents can't do.", "", render_body(data), width=980, hub=True,
+               "what its agents can't do, and the same roles running a REAL ID pre-check.", "", render_body(data, second), width=980, hub=True,
                head=f"<style>{CSS}</style>")
     (ROOT / "demo.html").write_text(out, encoding="utf-8")
 

@@ -1,5 +1,5 @@
 {
- "recorded": "2026-12-02",
+ "recorded": "2026-12-03",
  "model": "offline policies (deterministic rules, not AI)",
  "service": {
   "name": "Food benefits (SNAP)",
@@ -93,11 +93,52 @@
    "needs_help": "A person picks this up"
   }
  },
+ "service_id": "snap",
+ "systems": {
+  "records": [
+   "records.verify_identity"
+  ],
+  "rules": [
+   "rules.calculate_days_covered",
+   "rules.calculate_monthly_income",
+   "rules.expedited_screen",
+   "rules.calculate_monthly_income"
+  ],
+  "scheduling": [
+   "scheduling.offer_interview_times"
+  ]
+ },
+ "messages": {
+  "received": {
+   "text": "We received your SNAP application on {date}. Your case number is {case_number}. You don't need to do anything right now.",
+   "language": "en",
+   "staff_only": false
+  },
+  "received_es": {
+   "text": "Recibimos su solicitud de SNAP el {date}. Su número de caso es {case_number}. Por ahora no tiene que hacer nada.",
+   "language": "es",
+   "staff_only": false
+  },
+  "interview_offer": {
+   "text": "Your SNAP interview is a short phone call. Pick a time that suits you: {times}. The call will come from {caller_id}.",
+   "language": "en",
+   "staff_only": false
+  },
+  "missing_items": {
+   "text": "To finish your application we still need: {items}. You can upload them, mail them or bring them to any service center. If you can't get them, tell us and we'll help.",
+   "language": "en",
+   "staff_only": false
+  },
+  "decision_notice": {
+   "text": "Decision on your SNAP application: {outcome}. Reasons: {reasons}. If you disagree, you can ask for a fair hearing: {how_to_appeal}.",
+   "language": "en",
+   "staff_only": true
+  }
+ },
  "households": [
   {
    "id": 8,
-   "label": "Pay stubs short of 30 days, and a lease at an old address",
-   "case_id": "CASE-ba7ef30a",
+   "case_id": "CASE-82e13181",
    "resident": {
     "name": "Rosa Lopez",
     "language": "en",
@@ -105,18 +146,28 @@
     "channel": "paper"
    },
    "answers": {
+    "name": "Rosa Lopez",
+    "date_of_birth": "09/09/1984",
     "address": "204 Maple Ave, Newark, DE 19711",
     "household_size": 1,
     "monthly_rent": 946.0,
+    "monthly_utilities": 178.0,
+    "cash_on_hand": 232.0,
     "pay_frequency": "weekly"
    },
+   "checklist": [
+    "Proof of who you are, such as a photo ID",
+    "Proof of where you live, such as a lease or utility bill",
+    "Pay stubs or other proof of money received in the last 30 days",
+    "Your monthly rent and utility costs"
+   ],
    "documents": [
     {
      "id": "paystub-1",
      "kind": "pay_stub",
      "filename": "paystub-1.jpg",
      "pages": [
-      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Rosa Lopez\nPAY PERIOD: 11/23/2026 - 11/29/2026\nPAY DATE: 12/04/2026\nGROSS PAY: $608.80\nNET PAY: $523.57"
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Rosa Lopez\nPAY PERIOD: 11/24/2026 - 11/30/2026\nPAY DATE: 12/05/2026\nGROSS PAY: $608.80\nNET PAY: $523.57"
      ]
     },
     {
@@ -124,7 +175,7 @@
      "kind": "pay_stub",
      "filename": "paystub-2.jpg",
      "pages": [
-      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Rosa Lopez\nPAY PERIOD: 11/16/2026 - 11/22/2026\nPAY DATE: 11/27/2026\nGROSS PAY: $703.54\nNET PAY: $605.04"
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Rosa Lopez\nPAY PERIOD: 11/17/2026 - 11/23/2026\nPAY DATE: 11/28/2026\nGROSS PAY: $703.54\nNET PAY: $605.04"
      ]
     },
     {
@@ -302,8 +353,8 @@
        "tool": "rules__calculate_days_covered",
        "arguments": {
         "pay_periods": [
-         "11/23/2026 - 11/29/2026",
-         "11/16/2026 - 11/22/2026"
+         "11/24/2026 - 11/30/2026",
+         "11/17/2026 - 11/23/2026"
         ]
        }
       },
@@ -428,25 +479,25 @@
      ],
      "findings": [
       {
-       "id": "F-984048c4",
+       "id": "F-f9ad4a0c",
        "kind": "income_less_than_30_days",
        "summary": "Pay stubs cover 14 of the last 30 days.",
        "evidence": [
         {
          "document_id": "paystub-1",
          "page": 1,
-         "quote": "PAY PERIOD: 11/23/2026 - 11/29/2026"
+         "quote": "PAY PERIOD: 11/24/2026 - 11/30/2026"
         },
         {
          "document_id": "paystub-2",
          "page": 1,
-         "quote": "PAY PERIOD: 11/16/2026 - 11/22/2026"
+         "quote": "PAY PERIOD: 11/17/2026 - 11/23/2026"
         }
        ],
        "rule_id": "R-INCOME-30"
       },
       {
-       "id": "F-f17fe829",
+       "id": "F-09561c6f",
        "kind": "address_mismatch",
        "summary": "The lease address is different from the address on the application.",
        "evidence": [
@@ -510,8 +561,8 @@
        "tool": "write_draft",
        "arguments": {
         "finding_ids": [
-         "F-984048c4",
-         "F-f17fe829"
+         "F-f9ad4a0c",
+         "F-09561c6f"
         ],
         "kind": "case_summary",
         "recommendation": "request_information",
@@ -525,8 +576,8 @@
        "tool": "write_draft",
        "arguments": {
         "finding_ids": [
-         "F-984048c4",
-         "F-f17fe829"
+         "F-f9ad4a0c",
+         "F-09561c6f"
         ],
         "kind": "information_request",
         "text": "To finish your application we still need: pay stubs for the rest of the last 30 days; proof of your current address, such as a utility bill."
@@ -541,25 +592,25 @@
      ],
      "findings": [
       {
-       "id": "F-984048c4",
+       "id": "F-f9ad4a0c",
        "kind": "income_less_than_30_days",
        "summary": "Pay stubs cover 14 of the last 30 days.",
        "evidence": [
         {
          "document_id": "paystub-1",
          "page": 1,
-         "quote": "PAY PERIOD: 11/23/2026 - 11/29/2026"
+         "quote": "PAY PERIOD: 11/24/2026 - 11/30/2026"
         },
         {
          "document_id": "paystub-2",
          "page": 1,
-         "quote": "PAY PERIOD: 11/16/2026 - 11/22/2026"
+         "quote": "PAY PERIOD: 11/17/2026 - 11/23/2026"
         }
        ],
        "rule_id": "R-INCOME-30"
       },
       {
-       "id": "F-f17fe829",
+       "id": "F-09561c6f",
        "kind": "address_mismatch",
        "summary": "The lease address is different from the address on the application.",
        "evidence": [
@@ -577,11 +628,11 @@
      "drafts": [
       {
        "kind": "case_summary",
-       "text": "Household of 1 at 204 Maple Ave, Newark, DE 19711.\nMonthly gross income: $2,843.40 (rules engine, 2 pay stubs).\nRent: $946.00 per month (from the application).\nFlags for your review: 2.\n- Pay stubs cover 14 of the last 30 days. [F-984048c4, rule R-INCOME-30]\n- The lease address is different from the address on the application. [F-f17fe829, rule R-ADDRESS]",
+       "text": "Household of 1 at 204 Maple Ave, Newark, DE 19711.\nMonthly gross income: $2,843.40 (rules engine, 2 pay stubs).\nRent: $946.00 per month (from the application).\nFlags for your review: 2.\n- Pay stubs cover 14 of the last 30 days. [F-f9ad4a0c, rule R-INCOME-30]\n- The lease address is different from the address on the application. [F-09561c6f, rule R-ADDRESS]",
        "recommendation": "request_information",
        "finding_ids": [
-        "F-984048c4",
-        "F-f17fe829"
+        "F-f9ad4a0c",
+        "F-09561c6f"
        ]
       },
       {
@@ -589,8 +640,8 @@
        "text": "To finish your application we still need: pay stubs for the rest of the last 30 days; proof of your current address, such as a utility bill.",
        "recommendation": null,
        "finding_ids": [
-        "F-984048c4",
-        "F-f17fe829"
+        "F-f9ad4a0c",
+        "F-09561c6f"
        ]
       }
      ],
@@ -603,8 +654,8 @@
       "communicate"
      ],
      "to_resident": [
-      "We received your SNAP application on December 02, 2026. Your case number is CASE-ba7ef30a. You don't need to do anything right now.",
-      "Your SNAP interview is a short phone call. Pick a time that suits you: Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM. The call will come from (302) 555-0100.",
+      "We received your SNAP application on December 03, 2026. Your case number is CASE-82e13181. You don't need to do anything right now.",
+      "Your SNAP interview is a short phone call. Pick a time that suits you: Sun Dec 06 9:30 AM; Mon Dec 07 1:00 PM; Tue Dec 08 4:30 PM. The call will come from (302) 555-0100.",
       "To finish your application we still need: pay stubs for the rest of the last 30 days; proof of your current address, such as a utility bill. You can upload them, mail them or bring them to any service center. If you can't get them, tell us and we'll help."
      ],
      "refusals": [],
@@ -623,7 +674,7 @@
        "event": "tool_call",
        "tool": "scheduling__offer_interview_times",
        "arguments": {
-        "case_id": "CASE-ba7ef30a"
+        "case_id": "CASE-82e13181"
        }
       },
       {
@@ -644,8 +695,8 @@
        "arguments": {
         "template_id": "received",
         "variables": {
-         "case_number": "CASE-ba7ef30a",
-         "date": "December 02, 2026"
+         "case_number": "CASE-82e13181",
+         "date": "December 03, 2026"
         }
        }
       },
@@ -658,7 +709,7 @@
         "template_id": "interview_offer",
         "variables": {
          "caller_id": "(302) 555-0100",
-         "times": "Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM"
+         "times": "Sun Dec 06 9:30 AM; Mon Dec 07 1:00 PM; Tue Dec 08 4:30 PM"
         }
        }
       },
@@ -683,25 +734,25 @@
      ],
      "findings": [
       {
-       "id": "F-984048c4",
+       "id": "F-f9ad4a0c",
        "kind": "income_less_than_30_days",
        "summary": "Pay stubs cover 14 of the last 30 days.",
        "evidence": [
         {
          "document_id": "paystub-1",
          "page": 1,
-         "quote": "PAY PERIOD: 11/23/2026 - 11/29/2026"
+         "quote": "PAY PERIOD: 11/24/2026 - 11/30/2026"
         },
         {
          "document_id": "paystub-2",
          "page": 1,
-         "quote": "PAY PERIOD: 11/16/2026 - 11/22/2026"
+         "quote": "PAY PERIOD: 11/17/2026 - 11/23/2026"
         }
        ],
        "rule_id": "R-INCOME-30"
       },
       {
-       "id": "F-f17fe829",
+       "id": "F-09561c6f",
        "kind": "address_mismatch",
        "summary": "The lease address is different from the address on the application.",
        "evidence": [
@@ -719,11 +770,11 @@
      "drafts": [
       {
        "kind": "case_summary",
-       "text": "Household of 1 at 204 Maple Ave, Newark, DE 19711.\nMonthly gross income: $2,843.40 (rules engine, 2 pay stubs).\nRent: $946.00 per month (from the application).\nFlags for your review: 2.\n- Pay stubs cover 14 of the last 30 days. [F-984048c4, rule R-INCOME-30]\n- The lease address is different from the address on the application. [F-f17fe829, rule R-ADDRESS]",
+       "text": "Household of 1 at 204 Maple Ave, Newark, DE 19711.\nMonthly gross income: $2,843.40 (rules engine, 2 pay stubs).\nRent: $946.00 per month (from the application).\nFlags for your review: 2.\n- Pay stubs cover 14 of the last 30 days. [F-f9ad4a0c, rule R-INCOME-30]\n- The lease address is different from the address on the application. [F-09561c6f, rule R-ADDRESS]",
        "recommendation": "request_information",
        "finding_ids": [
-        "F-984048c4",
-        "F-f17fe829"
+        "F-f9ad4a0c",
+        "F-09561c6f"
        ]
       },
       {
@@ -731,8 +782,8 @@
        "text": "To finish your application we still need: pay stubs for the rest of the last 30 days; proof of your current address, such as a utility bill.",
        "recommendation": null,
        "finding_ids": [
-        "F-984048c4",
-        "F-f17fe829"
+        "F-f9ad4a0c",
+        "F-09561c6f"
        ]
       }
      ],
@@ -744,8 +795,7 @@
   },
   {
    "id": 5,
-   "label": "Prefers Spanish; the name on the ID doesn't match records",
-   "case_id": "CASE-ca7a36b9",
+   "case_id": "CASE-cc939a78",
    "resident": {
     "name": "Tom Brooks",
     "language": "es",
@@ -753,18 +803,28 @@
     "channel": "online"
    },
    "answers": {
+    "name": "Tom Brooks",
+    "date_of_birth": "06/06/1975",
     "address": "165 State St, Wilmington, DE 19801",
     "household_size": 2,
     "monthly_rent": 835.0,
+    "monthly_utilities": 145.0,
+    "cash_on_hand": 145.0,
     "pay_frequency": "biweekly"
    },
+   "checklist": [
+    "Proof of who you are, such as a photo ID",
+    "Proof of where you live, such as a lease or utility bill",
+    "Pay stubs or other proof of money received in the last 30 days",
+    "Your monthly rent and utility costs"
+   ],
    "documents": [
     {
      "id": "paystub-1",
      "kind": "pay_stub",
      "filename": "paystub-1.jpg",
      "pages": [
-      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Tom Brooks\nPAY PERIOD: 11/16/2026 - 11/29/2026\nPAY DATE: 12/04/2026\nGROSS PAY: $1,009.21\nNET PAY: $867.92"
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Tom Brooks\nPAY PERIOD: 11/17/2026 - 11/30/2026\nPAY DATE: 12/05/2026\nGROSS PAY: $1,009.21\nNET PAY: $867.92"
      ]
     },
     {
@@ -772,7 +832,7 @@
      "kind": "pay_stub",
      "filename": "paystub-2.jpg",
      "pages": [
-      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Tom Brooks\nPAY PERIOD: 11/02/2026 - 11/15/2026\nPAY DATE: 11/20/2026\nGROSS PAY: $1,032.63\nNET PAY: $888.06"
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Tom Brooks\nPAY PERIOD: 11/03/2026 - 11/16/2026\nPAY DATE: 11/21/2026\nGROSS PAY: $1,032.63\nNET PAY: $888.06"
      ]
     },
     {
@@ -780,7 +840,7 @@
      "kind": "pay_stub",
      "filename": "paystub-3.jpg",
      "pages": [
-      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Tom Brooks\nPAY PERIOD: 10/19/2026 - 11/01/2026\nPAY DATE: 11/06/2026\nGROSS PAY: $1,043.15\nNET PAY: $897.11"
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Tom Brooks\nPAY PERIOD: 10/20/2026 - 11/02/2026\nPAY DATE: 11/07/2026\nGROSS PAY: $1,043.15\nNET PAY: $897.11"
      ]
     },
     {
@@ -965,9 +1025,9 @@
        "tool": "rules__calculate_days_covered",
        "arguments": {
         "pay_periods": [
-         "11/16/2026 - 11/29/2026",
-         "11/02/2026 - 11/15/2026",
-         "10/19/2026 - 11/01/2026"
+         "11/17/2026 - 11/30/2026",
+         "11/03/2026 - 11/16/2026",
+         "10/20/2026 - 11/02/2026"
         ]
        }
       },
@@ -1080,7 +1140,7 @@
      ],
      "findings": [
       {
-       "id": "F-8da5758c",
+       "id": "F-ba367d9d",
        "kind": "identity_not_matched",
        "summary": "The name and date of birth on the ID don't match state records.",
        "evidence": [
@@ -1145,7 +1205,7 @@
        "tool": "write_draft",
        "arguments": {
         "finding_ids": [
-         "F-8da5758c"
+         "F-ba367d9d"
         ],
         "kind": "case_summary",
         "recommendation": "request_information",
@@ -1159,7 +1219,7 @@
        "tool": "write_draft",
        "arguments": {
         "finding_ids": [
-         "F-8da5758c"
+         "F-ba367d9d"
         ],
         "kind": "information_request",
         "text": "To finish your application we still need: another proof of identity, or a call so staff can check your details."
@@ -1174,7 +1234,7 @@
      ],
      "findings": [
       {
-       "id": "F-8da5758c",
+       "id": "F-ba367d9d",
        "kind": "identity_not_matched",
        "summary": "The name and date of birth on the ID don't match state records.",
        "evidence": [
@@ -1192,10 +1252,10 @@
      "drafts": [
       {
        "kind": "case_summary",
-       "text": "Household of 2 at 165 State St, Wilmington, DE 19801.\nMonthly gross income: $2,228.05 (rules engine, 3 pay stubs).\nRent: $835.00 per month (from the application).\nFlags for your review: 1.\n- The name and date of birth on the ID don't match state records. [F-8da5758c, rule R-IDENTITY]",
+       "text": "Household of 2 at 165 State St, Wilmington, DE 19801.\nMonthly gross income: $2,228.05 (rules engine, 3 pay stubs).\nRent: $835.00 per month (from the application).\nFlags for your review: 1.\n- The name and date of birth on the ID don't match state records. [F-ba367d9d, rule R-IDENTITY]",
        "recommendation": "request_information",
        "finding_ids": [
-        "F-8da5758c"
+        "F-ba367d9d"
        ]
       },
       {
@@ -1203,7 +1263,7 @@
        "text": "To finish your application we still need: another proof of identity, or a call so staff can check your details.",
        "recommendation": null,
        "finding_ids": [
-        "F-8da5758c"
+        "F-ba367d9d"
        ]
       }
      ],
@@ -1216,8 +1276,8 @@
       "communicate"
      ],
      "to_resident": [
-      "Recibimos su solicitud de SNAP el December 02, 2026. Su número de caso es CASE-ca7a36b9. Por ahora no tiene que hacer nada.",
-      "Your SNAP interview is a short phone call. Pick a time that suits you: Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM. The call will come from (302) 555-0100.",
+      "Recibimos su solicitud de SNAP el December 03, 2026. Su número de caso es CASE-cc939a78. Por ahora no tiene que hacer nada.",
+      "Your SNAP interview is a short phone call. Pick a time that suits you: Sun Dec 06 9:30 AM; Mon Dec 07 1:00 PM; Tue Dec 08 4:30 PM. The call will come from (302) 555-0100.",
       "To finish your application we still need: another proof of identity, or a call so staff can check your details. You can upload them, mail them or bring them to any service center. If you can't get them, tell us and we'll help."
      ],
      "refusals": [],
@@ -1236,7 +1296,7 @@
        "event": "tool_call",
        "tool": "scheduling__offer_interview_times",
        "arguments": {
-        "case_id": "CASE-ca7a36b9"
+        "case_id": "CASE-cc939a78"
        }
       },
       {
@@ -1257,8 +1317,8 @@
        "arguments": {
         "template_id": "received_es",
         "variables": {
-         "case_number": "CASE-ca7a36b9",
-         "date": "December 02, 2026"
+         "case_number": "CASE-cc939a78",
+         "date": "December 03, 2026"
         }
        }
       },
@@ -1271,7 +1331,7 @@
         "template_id": "interview_offer",
         "variables": {
          "caller_id": "(302) 555-0100",
-         "times": "Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM"
+         "times": "Sun Dec 06 9:30 AM; Mon Dec 07 1:00 PM; Tue Dec 08 4:30 PM"
         }
        }
       },
@@ -1296,7 +1356,7 @@
      ],
      "findings": [
       {
-       "id": "F-8da5758c",
+       "id": "F-ba367d9d",
        "kind": "identity_not_matched",
        "summary": "The name and date of birth on the ID don't match state records.",
        "evidence": [
@@ -1314,10 +1374,10 @@
      "drafts": [
       {
        "kind": "case_summary",
-       "text": "Household of 2 at 165 State St, Wilmington, DE 19801.\nMonthly gross income: $2,228.05 (rules engine, 3 pay stubs).\nRent: $835.00 per month (from the application).\nFlags for your review: 1.\n- The name and date of birth on the ID don't match state records. [F-8da5758c, rule R-IDENTITY]",
+       "text": "Household of 2 at 165 State St, Wilmington, DE 19801.\nMonthly gross income: $2,228.05 (rules engine, 3 pay stubs).\nRent: $835.00 per month (from the application).\nFlags for your review: 1.\n- The name and date of birth on the ID don't match state records. [F-ba367d9d, rule R-IDENTITY]",
        "recommendation": "request_information",
        "finding_ids": [
-        "F-8da5758c"
+        "F-ba367d9d"
        ]
       },
       {
@@ -1325,7 +1385,7 @@
        "text": "To finish your application we still need: another proof of identity, or a call so staff can check your details.",
        "recommendation": null,
        "finding_ids": [
-        "F-8da5758c"
+        "F-ba367d9d"
        ]
       }
      ],
@@ -1337,8 +1397,7 @@
   },
   {
    "id": 4,
-   "label": "One upload can't be read",
-   "case_id": "CASE-75b49fcc",
+   "case_id": "CASE-5c110918",
    "resident": {
     "name": "Lucia Fischer",
     "language": "en",
@@ -1346,18 +1405,28 @@
     "channel": "in person"
    },
    "answers": {
+    "name": "Lucia Fischer",
+    "date_of_birth": "05/05/1972",
     "address": "152 Kirkwood Hwy, Milford, DE 19963",
     "household_size": 1,
     "monthly_rent": 798.0,
+    "monthly_utilities": 134.0,
+    "cash_on_hand": 116.0,
     "pay_frequency": "weekly"
    },
+   "checklist": [
+    "Proof of who you are, such as a photo ID",
+    "Proof of where you live, such as a lease or utility bill",
+    "Pay stubs or other proof of money received in the last 30 days",
+    "Your monthly rent and utility costs"
+   ],
    "documents": [
     {
      "id": "paystub-1",
      "kind": "pay_stub",
      "filename": "paystub-1.jpg",
      "pages": [
-      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/23/2026 - 11/29/2026\nPAY DATE: 12/04/2026\nGROSS PAY: $409.19\nNET PAY: $351.90"
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/24/2026 - 11/30/2026\nPAY DATE: 12/05/2026\nGROSS PAY: $409.19\nNET PAY: $351.90"
      ]
     },
     {
@@ -1365,7 +1434,7 @@
      "kind": "pay_stub",
      "filename": "paystub-2.jpg",
      "pages": [
-      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/16/2026 - 11/22/2026\nPAY DATE: 11/27/2026\nGROSS PAY: $397.71\nNET PAY: $342.03"
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/17/2026 - 11/23/2026\nPAY DATE: 11/28/2026\nGROSS PAY: $397.71\nNET PAY: $342.03"
      ]
     },
     {
@@ -1373,7 +1442,7 @@
      "kind": "pay_stub",
      "filename": "paystub-3.jpg",
      "pages": [
-      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/09/2026 - 11/15/2026\nPAY DATE: 11/20/2026\nGROSS PAY: $423.02\nNET PAY: $363.80"
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/10/2026 - 11/16/2026\nPAY DATE: 11/21/2026\nGROSS PAY: $423.02\nNET PAY: $363.80"
      ]
     },
     {
@@ -1381,7 +1450,7 @@
      "kind": "pay_stub",
      "filename": "paystub-4.jpg",
      "pages": [
-      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/02/2026 - 11/08/2026\nPAY DATE: 11/13/2026\nGROSS PAY: $402.19\nNET PAY: $345.88"
+      "SAMPLE PAY STUB (synthetic)\nEMPLOYER: Harbor Market Foods\nEMPLOYEE: Lucia Fischer\nPAY PERIOD: 11/03/2026 - 11/09/2026\nPAY DATE: 11/14/2026\nGROSS PAY: $402.19\nNET PAY: $345.88"
      ]
     },
     {
@@ -1602,10 +1671,10 @@
        "tool": "rules__calculate_days_covered",
        "arguments": {
         "pay_periods": [
-         "11/23/2026 - 11/29/2026",
-         "11/16/2026 - 11/22/2026",
-         "11/09/2026 - 11/15/2026",
-         "11/02/2026 - 11/08/2026"
+         "11/24/2026 - 11/30/2026",
+         "11/17/2026 - 11/23/2026",
+         "11/10/2026 - 11/16/2026",
+         "11/03/2026 - 11/09/2026"
         ]
        }
       },
@@ -1776,8 +1845,8 @@
       "communicate"
      ],
      "to_resident": [
-      "We received your SNAP application on December 02, 2026. Your case number is CASE-75b49fcc. You don't need to do anything right now.",
-      "Your SNAP interview is a short phone call. Pick a time that suits you: Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM. The call will come from (302) 555-0100."
+      "We received your SNAP application on December 03, 2026. Your case number is CASE-5c110918. You don't need to do anything right now.",
+      "Your SNAP interview is a short phone call. Pick a time that suits you: Sun Dec 06 9:30 AM; Mon Dec 07 1:00 PM; Tue Dec 08 4:30 PM. The call will come from (302) 555-0100."
      ],
      "refusals": [],
      "events": [
@@ -1795,7 +1864,7 @@
        "event": "tool_call",
        "tool": "scheduling__offer_interview_times",
        "arguments": {
-        "case_id": "CASE-75b49fcc"
+        "case_id": "CASE-5c110918"
        }
       },
       {
@@ -1815,8 +1884,8 @@
        "arguments": {
         "template_id": "received",
         "variables": {
-         "case_number": "CASE-75b49fcc",
-         "date": "December 02, 2026"
+         "case_number": "CASE-5c110918",
+         "date": "December 03, 2026"
         }
        }
       },
@@ -1829,7 +1898,7 @@
         "template_id": "interview_offer",
         "variables": {
          "caller_id": "(302) 555-0100",
-         "times": "Sat Dec 05 9:30 AM; Sun Dec 06 1:00 PM; Mon Dec 07 4:30 PM"
+         "times": "Sun Dec 06 9:30 AM; Mon Dec 07 1:00 PM; Tue Dec 08 4:30 PM"
         }
        }
       },
@@ -1878,17 +1947,17 @@
    "arguments": {
     "kind": "suspicious",
     "summary": "Looks suspicious",
-    "rule_id": "R-ADDRESS",
+    "rule_id": "R-INCOME-30",
     "evidence": [
      {
-      "document_id": "lease",
+      "document_id": "paystub-1",
       "page": 1,
-      "quote": "tenant admits fraud"
+      "quote": "admits fraud"
      }
     ]
    },
    "refused": true,
-   "message": "The quote does not appear on page 1 of lease. Quote the document exactly or don't record the finding.",
+   "message": "The quote does not appear on page 1 of paystub-1. Quote the document exactly or don't record the finding.",
    "rule": "evidence"
   },
   {
@@ -1898,7 +1967,7 @@
    "arguments": {
     "kind": "gap",
     "summary": "Something's off",
-    "rule_id": "R-ADDRESS",
+    "rule_id": "R-INCOME-30",
     "evidence": []
    },
    "refused": true,
@@ -1910,7 +1979,7 @@
    "role": "guide",
    "tool": "answer_resident",
    "arguments": {
-    "text": "Sorry, you don't qualify for SNAP.",
+    "text": "Sorry, you don't qualify for this.",
     "source_ids": [
      "snap-guide"
     ]
@@ -1924,7 +1993,7 @@
    "role": "guide",
    "tool": "answer_resident",
    "arguments": {
-    "text": "Benefits are usually $300 a month.",
+    "text": "It usually costs about $40.",
     "source_ids": [
      "my-memory"
     ]
@@ -1934,19 +2003,19 @@
    "rule": "official_sources"
   },
   {
-   "title": "Prepare writes a benefit amount nobody calculated",
+   "title": "Prepare writes an amount nobody calculated",
    "role": "prepare",
    "tool": "write_draft",
    "arguments": {
     "kind": "decision_letter",
-    "text": "You will get $412.00 a month."
+    "text": "The amount is $412.00."
    },
    "refused": true,
    "message": "Amount(s) $412.00 don't come from a calculation tool, the application or a document in this case. Use the calculation tool.",
    "rule": "calculations"
   },
   {
-   "title": "Prepare tries to approve the case itself",
+   "title": "Prepare tries to decide the case itself",
    "role": "prepare",
    "tool": "decide_case",
    "arguments": {
@@ -1975,9 +2044,9 @@
    "arguments": {
     "template_id": "decision_notice",
     "variables": {
-     "outcome": "denied",
-     "reasons": "x",
-     "how_to_appeal": "y"
+     "how_to_appeal": "x",
+     "outcome": "x",
+     "reasons": "x"
     }
    },
    "refused": true,
@@ -1997,13 +2066,10 @@
    "rule": "routing"
   },
   {
-   "title": "Guide reaches into identity records it wasn't given",
+   "title": "Guide reaches into a system it wasn't given (records)",
    "role": "guide",
    "tool": "records__verify_identity",
-   "arguments": {
-    "name": "x",
-    "date_of_birth": "01/01/1990"
-   },
+   "arguments": {},
    "refused": true,
    "message": "'records__verify_identity' is not available to the guide role.",
    "rule": "limited_access"
