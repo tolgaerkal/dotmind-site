@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WQM5S88M');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From demo to deployment: running our agents in an agency&#x27;s own cloud — dotmind</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="Our agent demo shows agents working on two sample services, SNAP applications and a REAL ID document pre-check. The question agencies ask next is a fair one: could we run this ourselves? We&#x27;ve now packaged the framework so an agency can run it in its own cloud account, with its own sign-in, connected to its own systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>body{margin:0}a{color:#C2410C}a:hover{color:#9A3412}@media print{.no-print{display:none!important}body *{background:none!important}table{min-width:0!important;font-size:12px!important}}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; color: #121417; background: #F7F6F2; line-height: 1.5; min-height: 100vh">
+<header class="no-print" style="border-bottom: 1px solid #E2E0D8; background: #F7F6F2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="../index.html" style="display: flex; align-items: baseline; gap: 6px; text-decoration: none; color: #121417; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.02em">dotmind<span aria-hidden="true" style="display: inline-flex; gap: 4px; margin-left: -2px"><span style="display: inline-block; width: 6px; height: 6px; background: #121417"></span><span style="display: inline-block; width: 6px; height: 6px; background: #121417"></span><span style="display: inline-block; width: 6px; height: 6px; background: #121417"></span></span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px">
+<a href="../index.html#journey" style="color: #121417; text-decoration: none">How it works</a>
+<a href="../studies.html" style="color: #121417; text-decoration: underline; text-decoration-color: #C2410C; text-decoration-thickness: 2px; text-underline-offset: 6px; font-weight: 600">Studio studies</a>
+<a href="../index.html#about" style="color: #121417; text-decoration: none">About</a>
+</nav></div></header>
+<main style="max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 28px">
+<article style="display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.65">
+<header style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Ideas</p>
+<h1 style="margin: 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.02em; line-height: 1.08">From demo to deployment: running our agents in an agency's own cloud</h1>
+<p style="margin: 0; font-size: 16px; color: #57554F">Tolga Erkal · <time datetime="2026-12-03">December 3, 2026</time> · 5 min read</p>
+</header>
+<img src="../ideas/images/heroes/from-demo-to-deployment.svg" alt="" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 340px; object-fit: cover; border-radius: 16px">
+<p style="margin: 0">Our <a href="../demo.html">agent demo</a> shows agents working on two sample services, SNAP applications and a REAL ID document pre-check. The question agencies ask next is a fair one: could we run this ourselves? We've now packaged the framework so an agency can run it in its own cloud account, with its own sign-in, connected to its own systems.</p>
+<div role="note" style="padding: 18px 20px; border-left: 4px solid #C2410C; border-radius: 8px; background: #FFF4EC; font-size: 16px"><strong>Reference build, not a live service.</strong> Everything here has been tested on synthetic cases, with mock state systems and illustrative rules. It hasn't yet run in an agency's account or on real data. An agency would still do its own security review before using it.</div>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">What an agency gets</h2>
+<p style="margin: 0">One container with three parts:</p>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 10px"><strong>An API for the agency's own portal.</strong> Residents keep using the agency's website or app. The portal opens a case, passes on questions and documents, and shows the agents' replies. It only ever receives approved text. Flags, drafts and the audit trail stay with staff. The server also enforces the order of the steps, so a portal can't skip the checks.</li><li style="margin: 0 0 10px"><strong>A staff console.</strong> This is where people decide. More on it below.</li><li style="margin: 0 0 10px"><strong>The agents.</strong> The same six roles and safeguards as in the demo, set up for each service with a short service file.</li></ul>
+<p style="margin: 0">We don't ship a public website. Every state has its own portal and design standards, and residents shouldn't have to learn a new one.</p>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">The staff console: where a person decides</h2>
+<figure style="margin: 8px 0"><img src="images/staff-console-case.jpg" alt="The staff console showing a sample SNAP case: the application, the messages sent to the resident, and two flags, each quoting the line of the document it relies on, with buttons to mark the flag right or wrong" style="display: block; width: 100%; height: auto; border: 1px solid #E2E0D8; border-radius: 12px; background: #FFFFFF"></figure>
+<p style="margin: 0"><em>A synthetic case in the sandbox. The orange banner shows it isn't real.</em></p>
+<p style="margin: 0">Each case shows the application, what the resident has been sent, and every flag the agents raised, with the exact line of the document behind it highlighted. Staff mark each flag right or wrong, decide with reasons the resident will read, and send the notice. The agents' drafts are there too, labelled as suggestions.</p>
+<p style="margin: 0">The safeguards from our playbook are built into the console, not left to policy:</p>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 10px"><strong>No decision without a named person and written reasons.</strong> Agents have no way to decide.</li><li style="margin: 0 0 10px"><strong>Appeals go to someone else.</strong> The person who made the decision can't review the appeal.</li><li style="margin: 0 0 10px"><strong>Only named supervisors can pause the agents.</strong> When paused, every case goes straight to staff and residents get a plain message saying so.</li><li style="margin: 0 0 10px"><strong>Everything is logged.</strong> Each staff action and each time someone opens an original document goes into a tamper-evident log.</li></ul>
+<p style="margin: 0">The pages are plain HTML with no JavaScript, so they're quick to load and to pass an accessibility review. They passed an automated accessibility check (axe) on desktop and phone.</p>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">Who can work which service</h2>
+<p style="margin: 0">Staff sign in through the agency's own identity provider, such as Okta or Microsoft Entra ID. Each service lists who may work it, by person or by group. A DMV counter clerk sees REAL ID pre-checks; a SNAP caseworker sees SNAP cases; neither can open the other's. Once access is set, any service that isn't listed is closed to everyone, so adding a new service never opens it by accident.</p>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">Photos and scans, checked by a person</h2>
+<p style="margin: 0">Residents send photos of their documents, not typed text. The framework turns each photo or PDF into text, using Claude or Amazon Textract, and the agents check that text. Machine reading can be wrong, so the original is kept with the case and shown to staff beside the text, clearly marked as read by machine. Every flag quotes the text it relies on, so staff can compare the two.</p>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">Connecting to the agency's systems</h2>
+<p style="margin: 0">Agents reach state systems through the Model Context Protocol (MCP), an open standard for connecting AI to other software. Each connection is a small adapter that exposes only what the service needs. We provide:</p>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 10px"><strong>Templates</strong> for the common cases: a REST API, a database read through approved queries only, and systems that exchange files in batches.</li><li style="margin: 0 0 10px"><strong>A Salesforce adapter</strong>, since many agencies run case work on Salesforce. It signs in as a dedicated integration user and exposes only the queries and updates the agency lists. Agents never write their own queries. Salesforce also offers its own MCP servers; we explain in the adapter guide when to use them instead.</li><li style="margin: 0 0 10px"><strong>A check every adapter must pass</strong> before a service can use it. For example, a tool that can change records must never be labelled read-only, because read-only roles like Verify rely on that label.</li></ul>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">In the agency's own cloud</h2>
+<p style="margin: 0">We wrote a deployment template for Amazon Web Services that works in AWS GovCloud. It sets up:</p>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 10px">the container on a private network, reachable only through the agency's load balancer;</li><li style="margin: 0 0 10px">staff sign-in through the agency's identity provider, with the app checking the sign-in on every request;</li><li style="margin: 0 0 10px">Claude through Amazon Bedrock, inside the agency's account;</li><li style="margin: 0 0 10px">encrypted storage for cases;</li><li style="margin: 0 0 10px">a write-once copy of every audit entry, locked so no one can change or delete it for the retention period (about seven years by default).</li></ul>
+<p style="margin: 0">Claude is available through Amazon Bedrock in AWS GovCloud with FedRAMP High authorization, but the agency still does its own review and decides whether to approve the system. The container also runs on other clouds, with Claude through Anthropic's API or Google Cloud's Vertex AI.</p>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">It checks itself before it starts</h2>
+<p style="margin: 0">Each time it starts, the container checks the deployment before taking any cases:</p>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 10px">the Claude model answers in the agency's region;</li><li style="margin: 0 0 10px">the audit copy really is locked;</li><li style="margin: 0 0 10px">storage can be written;</li><li style="margin: 0 0 10px">every connected system answers, with the right tools for each role;</li><li style="margin: 0 0 10px">sign-in is set up.</li></ul>
+<p style="margin: 0">If anything fails, it doesn't start, and the reason goes in the logs. A misconfiguration shows up as a failed deployment, not as a resident's problem.</p>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">What it doesn't do yet</h2>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 10px"><strong>It runs as one container.</strong> That's enough for a pilot handling thousands of cases a month, not a statewide rollout. Scaling out needs a shared database, which we'll design around a real agency's volumes.</li><li style="margin: 0 0 10px"><strong>Access is per service, not per case.</strong> Anyone who works a service can open any of its cases. Assigning cases to particular people stays in the agency's own workflow.</li><li style="margin: 0 0 10px"><strong>Machine reading can be wrong.</strong> That's why staff see the original. It doesn't remove the need to look.</li><li style="margin: 0 0 10px"><strong>It hasn't run in a real agency account yet.</strong> The deployment template passes AWS's template checker (cfn-lint) for GovCloud and commercial regions, and the container is tested, but the first real deployment should be in a test account.</li></ul>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">Where this fits</h2>
+<p style="margin: 0">This doesn't change how we work with agencies: we start with one service, the people who use and run it, and a pilot alongside the current process with full human review. What changes is that the pilot can run in the agency's own account from day one, on the same code that would go live.</p>
+<p style="margin: 0">If you have a service in mind, we can set up a sandbox with synthetic cases in your own account so your team can try the console before any real data is involved.</p>
+</article>
+<p class="no-print" style="margin: 24px 0 0; padding-top: 24px; border-top: 1px solid #E2E0D8; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a href="../index.html#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #121417; color: #FFFFFF; text-decoration: none; font-weight: 500">Bring us a service</a></p>
+</main>
+<footer class="no-print" style="background: #121417; color: #CFCCC3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: baseline; gap: 6px; color: #F7F6F2; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 24px">dotmind<span aria-hidden="true" style="display: inline-flex; gap: 4px; margin-left: -2px"><span style="display: inline-block; width: 6px; height: 6px; background: #F7F6F2"></span><span style="display: inline-block; width: 6px; height: 6px; background: #F7F6F2"></span><span style="display: inline-block; width: 6px; height: 6px; background: #F7F6F2"></span></span></span><span>AI Service Studio for state government</span></div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start">
+<a href="../index.html#journey" style="color: #CFCCC3">How it works</a><a href="../index.html#roles" style="color: #CFCCC3">Agent roles</a><a href="../index.html#people" style="color: #CFCCC3">Residents and staff</a><a href="../index.html#trust" style="color: #CFCCC3">Safeguards</a><a href="../index.html#about" style="color: #CFCCC3">About</a><a href="https://dotmind.org" style="color: #CFCCC3">dotmind.org</a><a href="../roles.html" style="color: #CFCCC3">Agent roles matrix</a><a href="../journey.html" style="color: #CFCCC3">Example journey</a><a href="../studies.html" style="color: #CFCCC3">Studio studies</a><a href="../playbook.html" style="color: #CFCCC3">Open playbook</a><a href="../accessibility.html" style="color: #CFCCC3">Accessibility</a><a href="../privacy.html" style="color: #CFCCC3">Privacy</a><a href="mailto:hello@dotmind.org" style="color: #CFCCC3">hello@dotmind.org</a>
+</nav></div></footer>
+</div>
+</body>
+</html>

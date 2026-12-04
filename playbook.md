@@ -210,7 +210,8 @@ When a gap appears, the agent’s owner reviews it and fixes the cause, whether 
 
 - [Agent roles matrix](https://www.dotmind.org/roles.html): the six roles across every kind of resident interaction.
 - [Example journey](https://www.dotmind.org/journey.html): who does what at each step of applying for a service.
-- [Agent demo](https://www.dotmind.org/demo.html): one sample SNAP application, start to finish, run by our open agent framework.
+- [Agent demo](https://www.dotmind.org/demo.html): one sample SNAP application, start to finish, then the same roles running a REAL ID pre-check.
+- [From demo to deployment](https://www.dotmind.org/ideas/from-demo-to-deployment.html): what it takes to run the agents in an agency's own cloud, with a staff console where people decide.
 - [Studio studies](https://www.dotmind.org/studies.html): studies of real services, and posts on where to start, fairness, and what happens when an agent gets it wrong.
 
 Want help working through it for one of your services? Discovery with us is free. [Bring us a service](https://www.dotmind.org/index.html#contact).
