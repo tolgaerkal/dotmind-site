@@ -314,6 +314,7 @@ def render_body(data: dict, second: dict | None = None) -> str:
 <li><b>Guardrails in code.</b> Limited access, evidence on every flag, approved messages, amounts from calculations and no agent path to a decision are enforced by the framework, whatever the model says.</li>
 <li><b>State systems through MCP.</b> Identity records, the rules engine and scheduling are separate systems the agents reach through a standard connector, so a mock can be swapped for the real system.</li>
 <li><b>Everything logged.</b> {h["audit_entries"]} audit log entries for {e(n)}'s application alone. Each entry carries the fingerprint of the one before, so a changed entry shows.</li>
+<li><b>Ready to run in an agency's own cloud.</b> The same framework comes as one container: an API for the agency's portal, a staff console where people decide, and the agents. It runs in the agency's own account, including AWS GovCloud, with their sign-in and their systems. <a href="ideas/from-demo-to-deployment.html">From demo to deployment</a> shows how.</li>
 </ul>
 <p style="font-size: 17px">Read the <a href="playbook.html">open playbook</a> this framework is built from, and <a href="ideas/what-happens-when-an-agent-gets-it-wrong.html">what happens when an agent gets it wrong</a>.</p></section>
 </div>''')
