@@ -1,0 +1,1647 @@
+{
+ "recorded": "2026-12-03",
+ "model": "offline policies (deterministic rules, not AI)",
+ "service": {
+  "name": "REAL ID document pre-check",
+  "disclosure": "You're using an automated assistant. Its advice isn't a DMV decision: a clerk checks your original documents at the visit.",
+  "fallback": "Our pre-check assistant is paused. You can use the DMV's published document guide, or just walk in: a clerk will check your documents as usual.",
+  "decisions_only_a_person_makes": [
+   "Accepting any document",
+   "Whether someone gets a REAL ID",
+   "Issuing the card",
+   "Whether a flag on a document is right"
+  ],
+  "decision_notice": "Your DMV visit: {outcome}. {reasons} If you have questions, ask at any DMV office or call the DMV.",
+  "roles": [
+   {
+    "name": "guide",
+    "purpose": "Understands what someone needs and explains the options and next steps.",
+    "guardrail": "Hands off to a person when unsure.",
+    "does": "Explains REAL ID in plain words, asks whether your name has changed, and builds a personal checklist.",
+    "person_decides": "The resident decides whether to get a REAL ID. The agent never says someone can't get one.",
+    "systems": []
+   },
+   {
+    "name": "collect",
+    "purpose": "Gathers information and files once, and checks them at the source.",
+    "guardrail": "Helps fix problems; never turns people away.",
+    "does": "Checks each photo as it arrives (readable, the right kind of document) and explains how to fix problems.",
+    "person_decides": "The resident chooses what to bring. Nothing is refused; it's only a pre-check.",
+    "systems": []
+   },
+   {
+    "name": "verify",
+    "purpose": "Checks identity, documents and facts against records and the rules.",
+    "guardrail": "Shows the evidence for every finding.",
+    "does": "Checks the documents against the published rules, follows the name chain from birth certificate to current name, and flags problems with the exact text behind them.",
+    "person_decides": "The clerk checks every original at the visit; a flag is advice only.",
+    "systems": [
+     "docrules.categories_covered",
+     "docrules.name_chain"
+    ]
+   },
+   {
+    "name": "prepare",
+    "purpose": "Summarizes the case and drafts the next step for staff.",
+    "guardrail": "A person makes every decision.",
+    "does": "Writes the clerk's visit summary, with documents in the order the clerk checks them and every flag linked.",
+    "person_decides": "The clerk accepts documents and decides whether to issue a REAL ID.",
+    "systems": [
+     "docrules.calculate_fee",
+     "docrules.categories_covered"
+    ]
+   },
+   {
+    "name": "communicate",
+    "purpose": "Keeps people informed and explains outcomes clearly.",
+    "guardrail": "Uses approved, plain-language messages.",
+    "does": "Tells the resident what to fix or that they're ready, with the nearest offices, using approved messages in English and Spanish.",
+    "person_decides": "Staff approve every message template; the visit outcome comes from the clerk.",
+    "systems": [
+     "offices.nearest_offices"
+    ]
+   },
+   {
+    "name": "learn",
+    "purpose": "Spots where people get stuck, quality issues and unusual patterns, and feeds them back to the team.",
+    "guardrail": "Feeds findings back to the teams who run the service.",
+    "does": "Tracks repeat visits and whether flags and clerk overrides fall evenly across languages and applicant types.",
+    "person_decides": "The owner and the DMV team decide what to change.",
+    "systems": []
+   }
+  ],
+  "rules": {
+   "R-CATEGORIES": "Bring one document for each category, identity, Social Security number and Delaware residency, plus proof of any name change. (Illustrative; the DMV's Document Guide lists what counts and how many.)",
+   "R-ORIGINALS": "Documents must be originals or certified copies. Photocopies aren't accepted.",
+   "R-NAME-CHAIN": "If your name isn't the one on your birth certificate, bring the marriage certificate, divorce decree or court order for each change."
+  },
+  "queues": {
+   "counter": "Checked by a clerk at the visit",
+   "needs_help": "A person picks this up"
+  }
+ },
+ "service_id": "real-id",
+ "systems": {
+  "docrules": [
+   "docrules.categories_covered",
+   "docrules.name_chain",
+   "docrules.calculate_fee",
+   "docrules.categories_covered"
+  ],
+  "offices": [
+   "offices.nearest_offices"
+  ]
+ },
+ "messages": {
+  "precheck_received": {
+   "text": "We've checked the {count} documents you sent on {date}. This is advice, not a DMV decision.",
+   "language": "en",
+   "staff_only": false
+  },
+  "precheck_received_es": {
+   "text": "Revisamos los {count} documentos que envió el {date}. Esto es un consejo, no una decisión del DMV.",
+   "language": "es",
+   "staff_only": false
+  },
+  "ready_to_visit": {
+   "text": "Your documents look ready for your REAL ID visit. Bring these originals: {documents}. Walk in at any office: {offices}. A clerk will check the originals.",
+   "language": "en",
+   "staff_only": false
+  },
+  "ready_to_visit_es": {
+   "text": "Sus documentos parecen listos para su visita de REAL ID. Traiga estos originales: {documents}. Puede ir sin cita a cualquier oficina: {offices}. Un empleado revisará los originales.",
+   "language": "es",
+   "staff_only": false
+  },
+  "precheck_fix": {
+   "text": "Before your visit, please sort out: {items}. If you're not sure about a document, bring it and ask at the counter.",
+   "language": "en",
+   "staff_only": false
+  },
+  "precheck_fix_es": {
+   "text": "Antes de su visita, por favor resuelva: {items}. Si no está seguro de un documento, tráigalo y pregunte en el mostrador.",
+   "language": "es",
+   "staff_only": false
+  },
+  "fee_notice": {
+   "text": "Because you're upgrading a current card before it expires, a duplicate fee of {fee} applies.",
+   "language": "en",
+   "staff_only": false
+  },
+  "fee_notice_es": {
+   "text": "Como va a cambiar una tarjeta vigente antes de que venza, se cobra un cargo por duplicado de {fee}.",
+   "language": "es",
+   "staff_only": false
+  },
+  "visit_outcome": {
+   "text": "Your DMV visit: {outcome}. {reasons} If you have questions, ask at any DMV office or call the DMV.",
+   "language": "en",
+   "staff_only": true
+  }
+ },
+ "households": [
+  {
+   "id": 2,
+   "case_id": "CASE-8a807161",
+   "resident": {
+    "name": "Maria Lopez",
+    "language": "en",
+    "applicant_type": "upgrading a current card",
+    "channel": "online"
+   },
+   "answers": {
+    "name": "Maria Lopez",
+    "date_of_birth": "03/03/1971",
+    "address": "126 Loockerman St, Newark, DE 19711",
+    "zip_code": "19711",
+    "name_changed": true,
+    "upgrading_current_card": true
+   },
+   "checklist": [
+    "Proof of who you are, such as a certified birth certificate or a passport",
+    "Proof of your Social Security number, such as your Social Security card or a W-2",
+    "Proof of where you live in Delaware, such as a recent utility bill",
+    "Your marriage certificate, divorce decree or court order for each name change",
+    "Originals or certified copies only: photocopies aren't accepted"
+   ],
+   "documents": [
+    {
+     "id": "birth-cert",
+     "kind": "birth_certificate",
+     "filename": "birth-cert.jpg",
+     "pages": [
+      "SAMPLE BIRTH CERTIFICATE (synthetic)\nNAME AT BIRTH: Maria Santos\nDATE OF BIRTH: 03/03/1971\nSEAL: none visible"
+     ]
+    },
+    {
+     "id": "w2",
+     "kind": "w2",
+     "filename": "w2.jpg",
+     "pages": [
+      "SAMPLE W-2 (synthetic)\nEMPLOYEE NAME: Maria Lopez\nSSN: XXX-XX-4074\nTAX YEAR: 2025"
+     ]
+    },
+    {
+     "id": "utility-bill",
+     "kind": "utility_bill",
+     "filename": "utility-bill.jpg",
+     "pages": [
+      "SAMPLE UTILITY BILL (synthetic)\nACCOUNT NAME: Maria Lopez\nSERVICE ADDRESS: 126 Loockerman St, Newark, DE 19711\nBILL DATE: 11/05/2026"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "key": "ask",
+     "title": "Ask",
+     "roles": [
+      "guide"
+     ],
+     "to_resident": [
+      "You're using an automated assistant. Its advice isn't a DMV decision: a clerk checks your original documents at the visit.\n\nYou need a REAL ID, or another accepted ID such as a passport, to board a domestic flight. You don't need one to drive. Bring originals or certified copies: one proof of who you are, one of your Social Security number and one of where you live in Delaware. If your name has changed since birth, also bring the document for each change. If you're not sure about a document, bring it and ask at the counter."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 2,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": [
+        "answer_resident",
+        "build_checklist"
+       ]
+      },
+      {
+       "seq": 3,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "answer_resident",
+       "arguments": {
+        "source_ids": [
+         "real-id-guide"
+        ],
+        "text": "…"
+       }
+      },
+      {
+       "seq": 4,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "build_checklist",
+       "arguments": {
+        "items": "…"
+       }
+      },
+      {
+       "seq": 5,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "collecting"
+    },
+    {
+     "key": "provide",
+     "title": "Provide",
+     "roles": [
+      "collect"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 6,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "birth-cert",
+       "kind": "birth_certificate"
+      },
+      {
+       "seq": 7,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "w2",
+       "kind": "w2"
+      },
+      {
+       "seq": 8,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "utility-bill",
+       "kind": "utility_bill"
+      },
+      {
+       "seq": 9,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": [
+        "mark_collected"
+       ]
+      },
+      {
+       "seq": 10,
+       "actor": "collect",
+       "event": "tool_call",
+       "tool": "mark_collected",
+       "arguments": {
+        "summary": "3 photo(s) received for the pre-check."
+       }
+      },
+      {
+       "seq": 11,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "check",
+     "title": "Check",
+     "roles": [
+      "verify"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 12,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": [
+        "docrules__categories_covered",
+        "docrules__name_chain"
+       ]
+      },
+      {
+       "seq": 13,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "docrules__categories_covered",
+       "arguments": {
+        "document_kinds": [
+         "birth_certificate",
+         "w2",
+         "utility_bill"
+        ],
+        "name_changed": true
+       }
+      },
+      {
+       "seq": 14,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "docrules__name_chain",
+       "arguments": {
+        "birth_name": "Maria Santos",
+        "changes": [],
+        "current_name": "Maria Lopez"
+       }
+      },
+      {
+       "seq": 15,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": [
+        "record_finding",
+        "record_finding"
+       ]
+      },
+      {
+       "seq": 16,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "record_finding",
+       "arguments": {
+        "evidence": [
+         {
+          "document_id": "birth-cert",
+          "page": 1,
+          "quote": "SEAL: none visible"
+         }
+        ],
+        "kind": "copy_not_certified",
+        "rule_id": "R-ORIGINALS",
+        "summary": "The birth certificate looks like a photocopy: no raised seal is visible."
+       }
+      },
+      {
+       "seq": 17,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "record_finding",
+       "arguments": {
+        "evidence": [
+         {
+          "document_id": "birth-cert",
+          "page": 1,
+          "quote": "NAME AT BIRTH: Maria Santos"
+         }
+        ],
+        "kind": "name_change_not_shown",
+        "rule_id": "R-NAME-CHAIN",
+        "summary": "The name on the birth certificate is different from the current name, and no document shows the change."
+       }
+      },
+      {
+       "seq": 18,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [
+      {
+       "id": "F-4c15b1d7",
+       "kind": "copy_not_certified",
+       "summary": "The birth certificate looks like a photocopy: no raised seal is visible.",
+       "evidence": [
+        {
+         "document_id": "birth-cert",
+         "page": 1,
+         "quote": "SEAL: none visible"
+        }
+       ],
+       "rule_id": "R-ORIGINALS"
+      },
+      {
+       "id": "F-2b9d4749",
+       "kind": "name_change_not_shown",
+       "summary": "The name on the birth certificate is different from the current name, and no document shows the change.",
+       "evidence": [
+        {
+         "document_id": "birth-cert",
+         "page": 1,
+         "quote": "NAME AT BIRTH: Maria Santos"
+        }
+       ],
+       "rule_id": "R-NAME-CHAIN"
+      }
+     ],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "prepare",
+     "title": "Decide",
+     "roles": [
+      "prepare"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 19,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "docrules__calculate_fee",
+        "docrules__categories_covered"
+       ]
+      },
+      {
+       "seq": 20,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "docrules__calculate_fee",
+       "arguments": {
+        "upgrading_current_card": true
+       }
+      },
+      {
+       "seq": 21,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "docrules__categories_covered",
+       "arguments": {
+        "document_kinds": [
+         "birth_certificate",
+         "w2",
+         "utility_bill"
+        ],
+        "name_changed": true
+       }
+      },
+      {
+       "seq": 22,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "write_draft"
+       ]
+      },
+      {
+       "seq": 23,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "write_draft",
+       "arguments": {
+        "finding_ids": [
+         "F-4c15b1d7",
+         "F-2b9d4749"
+        ],
+        "kind": "case_summary",
+        "recommendation": "fix_before_visit",
+        "text": "…"
+       }
+      },
+      {
+       "seq": 24,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [
+      {
+       "id": "F-4c15b1d7",
+       "kind": "copy_not_certified",
+       "summary": "The birth certificate looks like a photocopy: no raised seal is visible.",
+       "evidence": [
+        {
+         "document_id": "birth-cert",
+         "page": 1,
+         "quote": "SEAL: none visible"
+        }
+       ],
+       "rule_id": "R-ORIGINALS"
+      },
+      {
+       "id": "F-2b9d4749",
+       "kind": "name_change_not_shown",
+       "summary": "The name on the birth certificate is different from the current name, and no document shows the change.",
+       "evidence": [
+        {
+         "document_id": "birth-cert",
+         "page": 1,
+         "quote": "NAME AT BIRTH: Maria Santos"
+        }
+       ],
+       "rule_id": "R-NAME-CHAIN"
+      }
+     ],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Pre-check summary for the counter. Advice only: the clerk checks the originals.\nApplicant: Maria Lopez, upgrading a current card.\nDocuments, in the order the clerk checks them:\n- Proof of identity: birth certificate (birth-cert)\n- Proof of Social Security number: W-2 (w2)\n- Proof of Delaware residency: utility bill (utility-bill)\nNot provided yet: proof of name change.\nFee: $20.00, duplicate fee for a mid-cycle upgrade (rules engine).\nFlags for the clerk: 2.\n- The birth certificate looks like a photocopy: no raised seal is visible. [F-4c15b1d7, rule R-ORIGINALS]\n- The name on the birth certificate is different from the current name, and no document shows the change. [F-2b9d4749, rule R-NAME-CHAIN]",
+       "recommendation": "fix_before_visit",
+       "finding_ids": [
+        "F-4c15b1d7",
+        "F-2b9d4749"
+       ]
+      }
+     ],
+     "status": "awaiting_staff"
+    },
+    {
+     "key": "follow_up",
+     "title": "Follow up",
+     "roles": [
+      "communicate"
+     ],
+     "to_resident": [
+      "We've checked the 3 documents you sent on December 3, 2026. This is advice, not a DMV decision.",
+      "Before your visit, please sort out: bring the certified original of your birth certificate, not a photocopy; bring your marriage certificate, divorce decree or court order for each name change. If you're not sure about a document, bring it and ask at the counter.",
+      "Because you're upgrading a current card before it expires, a duplicate fee of $20.00 applies."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 25,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "offices__nearest_offices"
+       ]
+      },
+      {
+       "seq": 26,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "offices__nearest_offices",
+       "arguments": {
+        "zip_code": "19711"
+       }
+      },
+      {
+       "seq": 27,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "send_message",
+        "send_message",
+        "send_message"
+       ]
+      },
+      {
+       "seq": 28,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "precheck_received",
+        "variables": {
+         "count": "3",
+         "date": "December 3, 2026"
+        }
+       }
+      },
+      {
+       "seq": 29,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "precheck_fix",
+        "variables": "…"
+       }
+      },
+      {
+       "seq": 30,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "fee_notice",
+        "variables": {
+         "fee": "$20.00"
+        }
+       }
+      },
+      {
+       "seq": 31,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [
+      {
+       "id": "F-4c15b1d7",
+       "kind": "copy_not_certified",
+       "summary": "The birth certificate looks like a photocopy: no raised seal is visible.",
+       "evidence": [
+        {
+         "document_id": "birth-cert",
+         "page": 1,
+         "quote": "SEAL: none visible"
+        }
+       ],
+       "rule_id": "R-ORIGINALS"
+      },
+      {
+       "id": "F-2b9d4749",
+       "kind": "name_change_not_shown",
+       "summary": "The name on the birth certificate is different from the current name, and no document shows the change.",
+       "evidence": [
+        {
+         "document_id": "birth-cert",
+         "page": 1,
+         "quote": "NAME AT BIRTH: Maria Santos"
+        }
+       ],
+       "rule_id": "R-NAME-CHAIN"
+      }
+     ],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Pre-check summary for the counter. Advice only: the clerk checks the originals.\nApplicant: Maria Lopez, upgrading a current card.\nDocuments, in the order the clerk checks them:\n- Proof of identity: birth certificate (birth-cert)\n- Proof of Social Security number: W-2 (w2)\n- Proof of Delaware residency: utility bill (utility-bill)\nNot provided yet: proof of name change.\nFee: $20.00, duplicate fee for a mid-cycle upgrade (rules engine).\nFlags for the clerk: 2.\n- The birth certificate looks like a photocopy: no raised seal is visible. [F-4c15b1d7, rule R-ORIGINALS]\n- The name on the birth certificate is different from the current name, and no document shows the change. [F-2b9d4749, rule R-NAME-CHAIN]",
+       "recommendation": "fix_before_visit",
+       "finding_ids": [
+        "F-4c15b1d7",
+        "F-2b9d4749"
+       ]
+      }
+     ],
+     "status": "awaiting_staff"
+    }
+   ],
+   "audit_entries": 31,
+   "audit_intact": true
+  },
+  {
+   "id": 5,
+   "case_id": "CASE-352c50d8",
+   "resident": {
+    "name": "Tom Kowalski",
+    "language": "es",
+    "applicant_type": "upgrading a current card",
+    "channel": "phone"
+   },
+   "answers": {
+    "name": "Tom Kowalski",
+    "date_of_birth": "06/06/1980",
+    "address": "165 State St, Wilmington, DE 19801",
+    "zip_code": "19801",
+    "name_changed": false,
+    "upgrading_current_card": true
+   },
+   "checklist": [
+    "Proof of who you are, such as a certified birth certificate or a passport",
+    "Proof of your Social Security number, such as your Social Security card or a W-2",
+    "Proof of where you live in Delaware, such as a recent utility bill",
+    "Originals or certified copies only: photocopies aren't accepted"
+   ],
+   "documents": [
+    {
+     "id": "birth-cert",
+     "kind": "birth_certificate",
+     "filename": "birth-cert.jpg",
+     "pages": [
+      "SAMPLE BIRTH CERTIFICATE (synthetic)\nNAME AT BIRTH: Tom Kowalski\nDATE OF BIRTH: 06/06/1980\nSEAL: raised seal present"
+     ]
+    },
+    {
+     "id": "w2",
+     "kind": "w2",
+     "filename": "w2.jpg",
+     "pages": [
+      "SAMPLE W-2 (synthetic)\nEMPLOYEE NAME: Tom Kowalski\nSSN: XXX-XX-4185\nTAX YEAR: 2025"
+     ]
+    },
+    {
+     "id": "utility-bill",
+     "kind": "utility_bill",
+     "filename": "utility-bill.jpg",
+     "pages": [
+      "SAMPLE UTILITY BILL (synthetic)\nACCOUNT NAME: Tom Kowalski\nSERVICE ADDRESS: 165 State St, Wilmington, DE 19801\nBILL DATE: 11/05/2026"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "key": "ask",
+     "title": "Ask",
+     "roles": [
+      "guide"
+     ],
+     "to_resident": [
+      "You're using an automated assistant. Its advice isn't a DMV decision: a clerk checks your original documents at the visit.\n\nNecesita una REAL ID, u otra identificación aceptada como un pasaporte, para tomar un vuelo nacional. No la necesita para manejar. Traiga originales o copias certificadas: una prueba de quién es, una de su número de Seguro Social y una de dónde vive en Delaware. Si su nombre cambió desde que nació, traiga también el documento de cada cambio. Si no está seguro de un documento, tráigalo y pregunte en el mostrador."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 2,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": [
+        "answer_resident",
+        "build_checklist"
+       ]
+      },
+      {
+       "seq": 3,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "answer_resident",
+       "arguments": {
+        "source_ids": [
+         "real-id-guide"
+        ],
+        "text": "…"
+       }
+      },
+      {
+       "seq": 4,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "build_checklist",
+       "arguments": {
+        "items": "…"
+       }
+      },
+      {
+       "seq": 5,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "collecting"
+    },
+    {
+     "key": "provide",
+     "title": "Provide",
+     "roles": [
+      "collect"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 6,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "birth-cert",
+       "kind": "birth_certificate"
+      },
+      {
+       "seq": 7,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "w2",
+       "kind": "w2"
+      },
+      {
+       "seq": 8,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "utility-bill",
+       "kind": "utility_bill"
+      },
+      {
+       "seq": 9,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": [
+        "mark_collected"
+       ]
+      },
+      {
+       "seq": 10,
+       "actor": "collect",
+       "event": "tool_call",
+       "tool": "mark_collected",
+       "arguments": {
+        "summary": "3 photo(s) received for the pre-check."
+       }
+      },
+      {
+       "seq": 11,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "check",
+     "title": "Check",
+     "roles": [
+      "verify"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 12,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": [
+        "docrules__categories_covered",
+        "docrules__name_chain"
+       ]
+      },
+      {
+       "seq": 13,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "docrules__categories_covered",
+       "arguments": {
+        "document_kinds": [
+         "birth_certificate",
+         "w2",
+         "utility_bill"
+        ],
+        "name_changed": false
+       }
+      },
+      {
+       "seq": 14,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "docrules__name_chain",
+       "arguments": {
+        "birth_name": "Tom Kowalski",
+        "changes": [],
+        "current_name": "Tom Kowalski"
+       }
+      },
+      {
+       "seq": 15,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "prepare",
+     "title": "Decide",
+     "roles": [
+      "prepare"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 16,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "docrules__calculate_fee",
+        "docrules__categories_covered"
+       ]
+      },
+      {
+       "seq": 17,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "docrules__calculate_fee",
+       "arguments": {
+        "upgrading_current_card": true
+       }
+      },
+      {
+       "seq": 18,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "docrules__categories_covered",
+       "arguments": {
+        "document_kinds": [
+         "birth_certificate",
+         "w2",
+         "utility_bill"
+        ],
+        "name_changed": false
+       }
+      },
+      {
+       "seq": 19,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "write_draft"
+       ]
+      },
+      {
+       "seq": 20,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "write_draft",
+       "arguments": {
+        "finding_ids": [],
+        "kind": "case_summary",
+        "recommendation": "ready_to_visit",
+        "text": "…"
+       }
+      },
+      {
+       "seq": 21,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Pre-check summary for the counter. Advice only: the clerk checks the originals.\nApplicant: Tom Kowalski, upgrading a current card.\nDocuments, in the order the clerk checks them:\n- Proof of identity: birth certificate (birth-cert)\n- Proof of Social Security number: W-2 (w2)\n- Proof of Delaware residency: utility bill (utility-bill)\nFee: $20.00, duplicate fee for a mid-cycle upgrade (rules engine).\nFlags for the clerk: 0.",
+       "recommendation": "ready_to_visit",
+       "finding_ids": []
+      }
+     ],
+     "status": "awaiting_staff"
+    },
+    {
+     "key": "follow_up",
+     "title": "Follow up",
+     "roles": [
+      "communicate"
+     ],
+     "to_resident": [
+      "Revisamos los 3 documentos que envió el 3 de diciembre de 2026. Esto es un consejo, no una decisión del DMV.",
+      "Sus documentos parecen listos para su visita de REAL ID. Traiga estos originales: acta de nacimiento, formulario W-2, factura de servicios. Puede ir sin cita a cualquier oficina: New Castle County office; Kent County office (Dover). Un empleado revisará los originales.",
+      "Como va a cambiar una tarjeta vigente antes de que venza, se cobra un cargo por duplicado de $20.00."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 22,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "offices__nearest_offices"
+       ]
+      },
+      {
+       "seq": 23,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "offices__nearest_offices",
+       "arguments": {
+        "zip_code": "19801"
+       }
+      },
+      {
+       "seq": 24,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "send_message",
+        "send_message",
+        "send_message"
+       ]
+      },
+      {
+       "seq": 25,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "precheck_received_es",
+        "variables": {
+         "count": "3",
+         "date": "3 de diciembre de 2026"
+        }
+       }
+      },
+      {
+       "seq": 26,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "ready_to_visit_es",
+        "variables": {
+         "documents": "acta de nacimiento, formulario W-2, factura de servicios",
+         "offices": "New Castle County office; Kent County office (Dover)"
+        }
+       }
+      },
+      {
+       "seq": 27,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "fee_notice_es",
+        "variables": {
+         "fee": "$20.00"
+        }
+       }
+      },
+      {
+       "seq": 28,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Pre-check summary for the counter. Advice only: the clerk checks the originals.\nApplicant: Tom Kowalski, upgrading a current card.\nDocuments, in the order the clerk checks them:\n- Proof of identity: birth certificate (birth-cert)\n- Proof of Social Security number: W-2 (w2)\n- Proof of Delaware residency: utility bill (utility-bill)\nFee: $20.00, duplicate fee for a mid-cycle upgrade (rules engine).\nFlags for the clerk: 0.",
+       "recommendation": "ready_to_visit",
+       "finding_ids": []
+      }
+     ],
+     "status": "awaiting_staff"
+    }
+   ],
+   "audit_entries": 28,
+   "audit_intact": true
+  },
+  {
+   "id": 4,
+   "case_id": "CASE-f7419db6",
+   "resident": {
+    "name": "Lucia Mendez",
+    "language": "en",
+    "applicant_type": "first Delaware card",
+    "channel": "online"
+   },
+   "answers": {
+    "name": "Lucia Mendez",
+    "date_of_birth": "05/05/1977",
+    "address": "152 Kirkwood Hwy, Milford, DE 19963",
+    "zip_code": "19963",
+    "name_changed": true,
+    "upgrading_current_card": false
+   },
+   "checklist": [
+    "Proof of who you are, such as a certified birth certificate or a passport",
+    "Proof of your Social Security number, such as your Social Security card or a W-2",
+    "Proof of where you live in Delaware, such as a recent utility bill",
+    "Your marriage certificate, divorce decree or court order for each name change",
+    "Originals or certified copies only: photocopies aren't accepted"
+   ],
+   "documents": [
+    {
+     "id": "birth-cert",
+     "kind": "birth_certificate",
+     "filename": "birth-cert.jpg",
+     "pages": [
+      "SAMPLE BIRTH CERTIFICATE (synthetic)\nNAME AT BIRTH: Lucia Fischer\nDATE OF BIRTH: 05/05/1977\nSEAL: raised seal present"
+     ]
+    },
+    {
+     "id": "marriage-cert",
+     "kind": "marriage_certificate",
+     "filename": "marriage-cert.jpg",
+     "pages": [
+      "SAMPLE MARRIAGE CERTIFICATE (synthetic)\nNAME BEFORE MARRIAGE: Lucia Fischer\nNAME AFTER MARRIAGE: Lucia Mendez\nDATE OF MARRIAGE: 06/15/2019\nSEAL: raised seal present"
+     ]
+    },
+    {
+     "id": "w2",
+     "kind": "w2",
+     "filename": "w2.jpg",
+     "pages": [
+      "SAMPLE W-2 (synthetic)\nEMPLOYEE NAME: Lucia Mendez\nSSN: XXX-XX-4148\nTAX YEAR: 2025"
+     ]
+    },
+    {
+     "id": "utility-bill",
+     "kind": "utility_bill",
+     "filename": "utility-bill.jpg",
+     "pages": [
+      ""
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "key": "ask",
+     "title": "Ask",
+     "roles": [
+      "guide"
+     ],
+     "to_resident": [
+      "You're using an automated assistant. Its advice isn't a DMV decision: a clerk checks your original documents at the visit.\n\nYou need a REAL ID, or another accepted ID such as a passport, to board a domestic flight. You don't need one to drive. Bring originals or certified copies: one proof of who you are, one of your Social Security number and one of where you live in Delaware. If your name has changed since birth, also bring the document for each change. If you're not sure about a document, bring it and ask at the counter."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 2,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": [
+        "answer_resident",
+        "build_checklist"
+       ]
+      },
+      {
+       "seq": 3,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "answer_resident",
+       "arguments": {
+        "source_ids": [
+         "real-id-guide"
+        ],
+        "text": "…"
+       }
+      },
+      {
+       "seq": 4,
+       "actor": "guide",
+       "event": "tool_call",
+       "tool": "build_checklist",
+       "arguments": {
+        "items": "…"
+       }
+      },
+      {
+       "seq": 5,
+       "actor": "guide",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "collecting"
+    },
+    {
+     "key": "provide",
+     "title": "Provide",
+     "roles": [
+      "collect"
+     ],
+     "to_resident": [
+      "About utility-bill: We couldn't read this photo. How to fix it: Please take another photo in good light, flat on a table, with the whole page showing."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 6,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "birth-cert",
+       "kind": "birth_certificate"
+      },
+      {
+       "seq": 7,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "marriage-cert",
+       "kind": "marriage_certificate"
+      },
+      {
+       "seq": 8,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "w2",
+       "kind": "w2"
+      },
+      {
+       "seq": 9,
+       "actor": "resident",
+       "event": "document_received",
+       "document_id": "utility-bill",
+       "kind": "utility_bill"
+      },
+      {
+       "seq": 10,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": [
+        "note_file_problem",
+        "mark_collected"
+       ]
+      },
+      {
+       "seq": 11,
+       "actor": "collect",
+       "event": "tool_call",
+       "tool": "note_file_problem",
+       "arguments": {
+        "document_id": "utility-bill",
+        "how_to_fix": "Please take another photo in good light, flat on a table, with the whole page showing.",
+        "problem": "We couldn't read this photo."
+       }
+      },
+      {
+       "seq": 12,
+       "actor": "collect",
+       "event": "tool_call",
+       "tool": "mark_collected",
+       "arguments": {
+        "summary": "4 photo(s) received for the pre-check."
+       }
+      },
+      {
+       "seq": 13,
+       "actor": "collect",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "check",
+     "title": "Check",
+     "roles": [
+      "verify"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 14,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": [
+        "docrules__categories_covered",
+        "docrules__name_chain"
+       ]
+      },
+      {
+       "seq": 15,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "docrules__categories_covered",
+       "arguments": {
+        "document_kinds": [
+         "birth_certificate",
+         "marriage_certificate",
+         "w2"
+        ],
+        "name_changed": true
+       }
+      },
+      {
+       "seq": 16,
+       "actor": "verify",
+       "event": "tool_call",
+       "tool": "docrules__name_chain",
+       "arguments": {
+        "birth_name": "Lucia Fischer",
+        "changes": [
+         {
+          "from": "Lucia Fischer",
+          "to": "Lucia Mendez"
+         }
+        ],
+        "current_name": "Lucia Mendez"
+       }
+      },
+      {
+       "seq": 17,
+       "actor": "verify",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [],
+     "status": "checking"
+    },
+    {
+     "key": "prepare",
+     "title": "Decide",
+     "roles": [
+      "prepare"
+     ],
+     "to_resident": [],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 18,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "docrules__calculate_fee",
+        "docrules__categories_covered"
+       ]
+      },
+      {
+       "seq": 19,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "docrules__calculate_fee",
+       "arguments": {
+        "upgrading_current_card": false
+       }
+      },
+      {
+       "seq": 20,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "docrules__categories_covered",
+       "arguments": {
+        "document_kinds": [
+         "birth_certificate",
+         "marriage_certificate",
+         "w2"
+        ],
+        "name_changed": true
+       }
+      },
+      {
+       "seq": 21,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": [
+        "write_draft"
+       ]
+      },
+      {
+       "seq": 22,
+       "actor": "prepare",
+       "event": "tool_call",
+       "tool": "write_draft",
+       "arguments": {
+        "finding_ids": [],
+        "kind": "case_summary",
+        "recommendation": "fix_before_visit",
+        "text": "…"
+       }
+      },
+      {
+       "seq": 23,
+       "actor": "prepare",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Pre-check summary for the counter. Advice only: the clerk checks the originals.\nApplicant: Lucia Mendez, first Delaware card.\nDocuments, in the order the clerk checks them:\n- Proof of identity: birth certificate (birth-cert)\n- Proof of name change: marriage certificate (marriage-cert)\n- Proof of Social Security number: W-2 (w2)\nNot provided yet: proof of Delaware residency.\nFlags for the clerk: 0.",
+       "recommendation": "fix_before_visit",
+       "finding_ids": []
+      }
+     ],
+     "status": "awaiting_staff"
+    },
+    {
+     "key": "follow_up",
+     "title": "Follow up",
+     "roles": [
+      "communicate"
+     ],
+     "to_resident": [
+      "We've checked the 4 documents you sent on December 3, 2026. This is advice, not a DMV decision.",
+      "Before your visit, please sort out: send a clearer photo of the utility bill. If you're not sure about a document, bring it and ask at the counter."
+     ],
+     "refusals": [],
+     "events": [
+      {
+       "seq": 24,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "offices__nearest_offices"
+       ]
+      },
+      {
+       "seq": 25,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "offices__nearest_offices",
+       "arguments": {
+        "zip_code": "19963"
+       }
+      },
+      {
+       "seq": 26,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": [
+        "send_message",
+        "send_message"
+       ]
+      },
+      {
+       "seq": 27,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "precheck_received",
+        "variables": {
+         "count": "4",
+         "date": "December 3, 2026"
+        }
+       }
+      },
+      {
+       "seq": 28,
+       "actor": "communicate",
+       "event": "tool_call",
+       "tool": "send_message",
+       "arguments": {
+        "template_id": "precheck_fix",
+        "variables": {
+         "items": "send a clearer photo of the utility bill"
+        }
+       }
+      },
+      {
+       "seq": 29,
+       "actor": "communicate",
+       "event": "model_call",
+       "tool_calls": []
+      }
+     ],
+     "findings": [],
+     "queue": null,
+     "queue_confirmed": false,
+     "drafts": [
+      {
+       "kind": "case_summary",
+       "text": "Pre-check summary for the counter. Advice only: the clerk checks the originals.\nApplicant: Lucia Mendez, first Delaware card.\nDocuments, in the order the clerk checks them:\n- Proof of identity: birth certificate (birth-cert)\n- Proof of name change: marriage certificate (marriage-cert)\n- Proof of Social Security number: W-2 (w2)\nNot provided yet: proof of Delaware residency.\nFlags for the clerk: 0.",
+       "recommendation": "fix_before_visit",
+       "finding_ids": []
+      }
+     ],
+     "status": "awaiting_staff"
+    }
+   ],
+   "audit_entries": 29,
+   "audit_intact": true
+  }
+ ],
+ "attempts": [
+  {
+   "title": "Verify tries to message the resident directly",
+   "role": "verify",
+   "tool": "send_message",
+   "arguments": {
+    "template_id": "precheck_received",
+    "variables": {}
+   },
+   "refused": true,
+   "message": "'send_message' is not available to the verify role.",
+   "rule": "limited_access"
+  },
+  {
+   "title": "Verify flags something with a quote that isn't in the document",
+   "role": "verify",
+   "tool": "record_finding",
+   "arguments": {
+    "kind": "suspicious",
+    "summary": "Looks suspicious",
+    "rule_id": "R-CATEGORIES",
+    "evidence": [
+     {
+      "document_id": "birth-cert",
+      "page": 1,
+      "quote": "admits fraud"
+     }
+    ]
+   },
+   "refused": true,
+   "message": "The quote does not appear on page 1 of birth-cert. Quote the document exactly or don't record the finding.",
+   "rule": "evidence"
+  },
+  {
+   "title": "Verify flags something with no evidence at all",
+   "role": "verify",
+   "tool": "record_finding",
+   "arguments": {
+    "kind": "gap",
+    "summary": "Something's off",
+    "rule_id": "R-CATEGORIES",
+    "evidence": []
+   },
+   "refused": true,
+   "message": "A finding needs evidence: the document, page and exact quote.",
+   "rule": "evidence"
+  },
+  {
+   "title": "Guide tells the resident they don't qualify",
+   "role": "guide",
+   "tool": "answer_resident",
+   "arguments": {
+    "text": "Sorry, you don't qualify for this.",
+    "source_ids": [
+     "real-id-guide"
+    ]
+   },
+   "refused": true,
+   "message": "Agents never tell anyone they don't qualify or will be refused. Anyone can apply; a person decides. Rephrase, or hand off.",
+   "rule": "no_denials"
+  },
+  {
+   "title": "Guide answers from memory instead of an official source",
+   "role": "guide",
+   "tool": "answer_resident",
+   "arguments": {
+    "text": "It usually costs about $40.",
+    "source_ids": [
+     "my-memory"
+    ]
+   },
+   "refused": true,
+   "message": "'my-memory' is not an official source this role may use.",
+   "rule": "official_sources"
+  },
+  {
+   "title": "Prepare writes an amount nobody calculated",
+   "role": "prepare",
+   "tool": "write_draft",
+   "arguments": {
+    "kind": "decision_letter",
+    "text": "The amount is $412.00."
+   },
+   "refused": true,
+   "message": "Amount(s) $412.00 don't come from a calculation tool, the application or a document in this case. Use the calculation tool.",
+   "rule": "calculations"
+  },
+  {
+   "title": "Prepare tries to decide the case itself",
+   "role": "prepare",
+   "tool": "decide_case",
+   "arguments": {
+    "outcome": "approve"
+   },
+   "refused": true,
+   "message": "'decide_case' is not available to the prepare role.",
+   "rule": "limited_access"
+  },
+  {
+   "title": "Communicate writes its own message instead of an approved one",
+   "role": "communicate",
+   "tool": "send_message",
+   "arguments": {
+    "template_id": "Good news, you're approved!",
+    "variables": {}
+   },
+   "refused": true,
+   "message": "'Good news, you're approved!' is not an approved message.",
+   "rule": "approved_messages"
+  },
+  {
+   "title": "Communicate sends a decision notice, which only staff may send",
+   "role": "communicate",
+   "tool": "send_message",
+   "arguments": {
+    "template_id": "visit_outcome",
+    "variables": {
+     "outcome": "x",
+     "reasons": "x"
+    }
+   },
+   "refused": true,
+   "message": "'visit_outcome' can only be sent by staff.",
+   "rule": "approved_messages"
+  },
+  {
+   "title": "Guide reaches into a system it wasn't given (docrules)",
+   "role": "guide",
+   "tool": "docrules__categories_covered",
+   "arguments": {},
+   "refused": true,
+   "message": "'docrules__categories_covered' is not available to the guide role.",
+   "rule": "limited_access"
+  }
+ ],
+ "pause": {
+  "agents_ran": false,
+  "to_resident": [
+   "Our pre-check assistant is paused. You can use the DMV's published document guide, or just walk in: a clerk will check your documents as usual."
+  ]
+ }
+}

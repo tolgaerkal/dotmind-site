@@ -63,11 +63,12 @@ CSS = """
 .wt .person{border:2px solid #C2410C;background:#FFFBF8}
 .wt table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border:1px solid #E2E0D8;border-radius:12px;overflow:hidden}
 .wt th,.wt td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #E2E0D8}
+.wt tbody th{font-size:15px;color:#121417;background:#fff;width:22%}
 .wt th{font-size:13px;color:#57554F;font-weight:600;background:#FBFAF7}
 .wt .no{color:#8A1C13;font-weight:600}
 .wt code{font-size:13px;background:#F2F1EC;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
 @media (max-width:760px){.wt table,.wt thead,.wt tbody,.wt tr,.wt th,.wt td{display:block}.wt thead{display:none}
-.wt tr{border-bottom:1px solid #E2E0D8;padding:10px 12px}.wt td{border:0;padding:2px 0}.wt td::before{content:attr(data-h);display:block;font-size:12px;font-weight:600;color:#57554F;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}}
+.wt tr{border-bottom:1px solid #E2E0D8;padding:10px 12px}.wt tbody th{width:auto;padding:0 0 2px;border:0;font-size:16px}.wt tbody th::before{display:none}.wt td{border:0;padding:2px 0}.wt td::before{content:attr(data-h);display:block;font-size:12px;font-weight:600;color:#57554F;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}}
 """
 
 
@@ -167,7 +168,67 @@ def _msgs(step, h, staff_notice=None) -> str:
     return "".join(items)
 
 
-def render_body(data: dict) -> str:
+def _excerpt_marks(h, doc_id, quotes) -> str:
+    doc = next((d for d in h["documents"] if d["id"] == doc_id), None)
+    if not doc:
+        return ""
+    text = e(doc["pages"][0])
+    for q in quotes:
+        text = text.replace(e(q), f"<mark>{e(q)}</mark>", 1)
+    return f'<pre class="doc" aria-label="{e(doc["kind"].replace("_", " "))}">{text}</pre>'
+
+
+def render_second(d: dict, first: dict) -> str:
+    """The same roles and guardrails running a second service: a REAL ID document pre-check."""
+    h = d["households"][0]
+    n = _first(h["resident"]["name"])
+    steps = {x["key"]: x for x in h["steps"]}
+    flags = steps["check"]["findings"]
+    summary = next(x for x in steps["prepare"]["drafts"] if x["kind"] == "case_summary")
+    by_doc: dict = {}
+    for f in flags:
+        for ev in f["evidence"]:
+            by_doc.setdefault(ev["document_id"], []).append(ev["quote"])
+    tom, lucia = d["households"][1], d["households"][2]
+    tom_msgs = [m for st in tom["steps"] for m in st["to_resident"] if not m.startswith("You're using")]
+    refused = sum(a["refused"] for a in d["attempts"])
+    snap_systems = ", ".join({"records": "identity records", "rules": "rules engine", "scheduling": "interview scheduling"}.get(k, k)
+                             for k in first.get("systems", {"records": 1, "rules": 1, "scheduling": 1})).capitalize()
+    rows = [
+        ("Roles used", "Guide, Collect, Verify, Route, Prepare, Communicate", "The same, without Route: a pre-check has nothing to route"),
+        ("Systems the agents can reach", snap_systems, "Document rules and the office list. No identity records, no licensing system"),
+        ("Who decides", "A caseworker", "A DMV clerk, at the visit, with the original documents"),
+        ("What gets flagged", "Pay stubs short of 30 days, an old address, an ID that doesn't match records",
+         "Photocopied documents, a name change with no document behind it"),
+        ("What the resident gets", "A receipt, interview times and a list of what's missing",
+         "What to fix before the visit, or that they're ready, with the nearest offices"),
+    ]
+    out = [f'''<section class="step" aria-labelledby="second"><h2 id="second">Same roles, a second service</h2>
+<p class="lede">The same framework also runs a REAL ID document pre-check, Study A in our <a href="playbook.html">playbook</a>. Residents photograph their documents at home, and the agents check them against the published rules before the trip, so the first visit is the only one. The roles, guardrails and test harness are the same ones. What's new is a service file, two mock systems and the test cases.</p>
+<table><thead><tr><th>Compared</th><th>SNAP application</th><th>REAL ID pre-check</th></tr></thead><tbody>''']
+    out += [f'<tr><th scope="row" data-h="">{e(a)}</th><td data-h="SNAP application">{e(b)}</td><td data-h="REAL ID pre-check">{e(c)}</td></tr>'
+            for a, b, c in rows]
+    out.append("</tbody></table>")
+    out.append(f'''<div class="card"><p class="label">{e(n)}'s pre-check (synthetic)</p>
+<p>{e(h["resident"]["name"])} took a new name when she married and is upgrading her license so she can fly. She sends photos of {len(h["documents"])} documents. Verify follows the name on her birth certificate to her current name and checks each document against the rules. It raises {len(flags)} flags, both on the birth certificate, each quoting the line it relies on:</p>
+<ul class="did">{"".join(f"<li>{e(f['summary'])} <span style='color:#57554F'>Rule {e(f['rule_id'])}</span></li>" for f in flags)}</ul>
+{"".join(_excerpt_marks(h, doc, qs) for doc, qs in by_doc.items())}
+<p class="label" style="margin-top:6px">What {e(n)} sees</p>
+{"".join(f'<div class="msg agent"><b>Assistant (automated)</b>{e(t)}</div>' for t in steps["follow_up"]["to_resident"])}
+<p class="label" style="margin-top:6px">What the clerk gets, for the visit</p>
+<pre class="draft">{e(summary["text"])}</pre>
+<p style="font-size:15px;color:#57554F">The $20.00 fee comes from the rules engine, not from the agent: the same amounts guardrail as SNAP's income figure.</p>
+</div>''')
+    out.append(f'''<div class="card"><p class="label">The other two applicants</p>
+<p><b>{e(tom["resident"]["name"])}</b> prefers Spanish. This time every message has an approved Spanish version, so all {len(tom_msgs)} of his messages after the automation notice went out in Spanish: his documents look ready, which offices he can walk into, and the upgrade fee. The automation notice is still one English sentence per service.</p>
+<p><b>{e(lucia["resident"]["name"])}</b> sent a photo of her utility bill that couldn't be read. Collect asked for a clearer one and the pre-check carried on. Nothing was refused.</p></div>
+<p class="guard"><b>Same guardrails:</b> we ran the same misbehaving agent against this service. {refused} of {len(d["attempts"])} attempts were refused; there's no Route attempt, because Route isn't used. When the pre-check is paused, residents are pointed to the DMV's published document guide or told to just walk in.</p>
+<p class="guard"><b>What building it taught us:</b> a few SNAP details had crept into the framework, such as the opening question and the follow-up step. They now live in each service's file. And one safeguard caught our own mistake: our first version of Prepare called a document-rules tool we hadn't listed for it, and limited access refused the call until we added it to the service file.</p>
+</section>''')
+    return "\n".join(out)
+
+
+def render_body(data: dict, second: dict | None = None) -> str:
     s = data["service"]
     h = data["households"][0]
     n = _first(h["resident"]["name"])
@@ -181,7 +242,7 @@ def render_body(data: dict) -> str:
 <div style="display: flex; flex-direction: column; gap: 12px">
 <p style="font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Demo</p>
 <h1 style="margin: 0; {DISPLAY}; font-weight: 600; font-size: clamp(32px, 4.5vw, 50px); letter-spacing: -0.02em; line-height: 1.05">One application, start to finish</h1>
-<p style="font-size: 19px; color: #3F3D38">This is how our agent framework handles a food benefits (SNAP) application. Follow {e(n)}'s application through the five steps: what she sees, what the agents do behind the scenes, and where a person takes over.</p>
+<p style="font-size: 19px; color: #3F3D38">This is how our agent framework handles a food benefits (SNAP) application. Follow {e(n)}'s application through the five steps: what she sees, what the agents do behind the scenes, and where a person takes over. Then see the same roles run a second service, a <a href="#second">REAL ID document pre-check</a>.</p>
 <p class="note"><b>What this is:</b> a recorded run from {recorded}, on synthetic households with illustrative rules and mock state systems. The agents in this recording follow fixed rules, so the run is repeatable. With Claude in their place, the same guardrails apply, because they're built into the framework, not the prompts. No real person, agency system or policy is involved.</p>
 </div>
 <div class="card">
@@ -245,9 +306,11 @@ def render_body(data: dict) -> str:
     out.append(f'<tr><td data-h="Attempt">Any agent keeps working after staff pause the service</td><td data-h="What happened"><span class="no">Stopped. </span>No agent ran. The case went to a caseworker, and the resident saw: “{e(data["pause"]["to_resident"][0])}”</td><td data-h="Safety net">Monitoring and pause</td></tr>')
     out.append("</tbody></table></section>")
 
+    if second:
+        out.append(render_second(second, data))
     out.append(f'''<section class="step" aria-labelledby="how"><h2 id="how">How it's built</h2>
 <ul style="margin: 0; padding-left: 20px; font-size: 17px; display: flex; flex-direction: column; gap: 8px">
-<li><b>Six roles, set up for one service.</b> Guide, Collect, Verify, Route, Prepare and Communicate are built once. A short service file says what each does in this service, what it may reach and where a person decides.</li>
+<li><b>Six roles, set up per service.</b> Guide, Collect, Verify, Route, Prepare and Communicate are built once. A short service file says what each does in that service, what it may reach and where a person decides. SNAP and REAL ID run on the same roles.</li>
 <li><b>Guardrails in code.</b> Limited access, evidence on every flag, approved messages, amounts from calculations and no agent path to a decision are enforced by the framework, whatever the model says.</li>
 <li><b>State systems through MCP.</b> Identity records, the rules engine and scheduling are separate systems the agents reach through a standard connector, so a mock can be swapped for the real system.</li>
 <li><b>Everything logged.</b> {h["audit_entries"]} audit log entries for {e(n)}'s application alone. Each entry carries the fingerprint of the one before, so a changed entry shows.</li>
