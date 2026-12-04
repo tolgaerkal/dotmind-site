@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WQM5S88M');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service on One Page: a draft open standard for public services that use AI agents — dotmind</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="Every vendor selling AI agents to government describes its safeguards in its own way. That leaves agencies comparing promises instead of comparing facts. We think public services need a shared way to say, in plain words and precisely enough for software to enforce: what each agent does, what it may touch, what it may tell residents, and where a person decides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>body{margin:0}a{color:#C2410C}a:hover{color:#9A3412}@media print{.no-print{display:none!important}body *{background:none!important}table{min-width:0!important;font-size:12px!important}}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; color: #121417; background: #F7F6F2; line-height: 1.5; min-height: 100vh">
+<header class="no-print" style="border-bottom: 1px solid #E2E0D8; background: #F7F6F2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="../index.html" style="display: flex; align-items: baseline; gap: 6px; text-decoration: none; color: #121417; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.02em">dotmind<span aria-hidden="true" style="display: inline-flex; gap: 4px; margin-left: -2px"><span style="display: inline-block; width: 6px; height: 6px; background: #121417"></span><span style="display: inline-block; width: 6px; height: 6px; background: #121417"></span><span style="display: inline-block; width: 6px; height: 6px; background: #121417"></span></span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px">
+<a href="../index.html#journey" style="color: #121417; text-decoration: none">How it works</a>
+<a href="../studies.html" style="color: #121417; text-decoration: underline; text-decoration-color: #C2410C; text-decoration-thickness: 2px; text-underline-offset: 6px; font-weight: 600">Studio studies</a>
+<a href="../index.html#about" style="color: #121417; text-decoration: none">About</a>
+</nav></div></header>
+<main style="max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-direction: column; gap: 28px">
+<article style="display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.65">
+<header style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Ideas</p>
+<h1 style="margin: 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.02em; line-height: 1.08">Service on One Page: a draft open standard for public services that use AI agents</h1>
+<p style="margin: 0; font-size: 16px; color: #57554F">Tolga Erkal · <time datetime="2026-12-04">December 4, 2026</time> · 4 min read</p>
+</header>
+<img src="../ideas/images/heroes/service-on-one-page-a-draft-open-standard.svg" alt="" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 340px; object-fit: cover; border-radius: 16px">
+<p style="margin: 0">Every vendor selling AI agents to government describes its safeguards in its own way. That leaves agencies comparing promises instead of comparing facts. We think public services need a shared way to say, in plain words and precisely enough for software to enforce: what each agent does, what it may touch, what it may tell residents, and where a person decides.</p>
+<p style="margin: 0">Today we're publishing a first draft of one, called Service on One Page, for anyone to read, use and comment on: <a href="https://github.com/tolgaerkal/service-on-one-page">github.com/tolgaerkal/service-on-one-page</a>.</p>
+<div role="note" style="padding: 18px 20px; border-left: 4px solid #C2410C; border-radius: 8px; background: #FFF4EC; font-size: 16px"><strong>A draft for comment.</strong> Version 0.1 is based on three illustrative services and our own agent framework. It hasn't yet been used for a live service, and it will change with feedback. The examples are synthetic and aren't any agency's policy.</div>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">Where it comes from</h2>
+<p style="margin: 0">Our <a href="../playbook.html">open playbook</a> asks agencies to fill in two templates before any agent goes live: "your service on one page" (what each agent role does, and where a person decides) and the guardrails sign-off (who owns it, what residents are told, how they challenge an outcome, who can pause it). Service on One Page turns those two templates into a file a computer can read.</p>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">What a file says</h2>
+<p style="margin: 0">A file is short enough for a program manager to review. Here's part of one, for a REAL ID document pre-check:</p>
+<pre style="margin: 0; padding: 16px 18px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><code>signoff:
+  owner: &quot;A named DMV manager at the pilot location, such as the customer service lead (none is named here: this is an example)&quot;
+  decisions_only_a_person_makes:
+    - Accepting any document
+    - Whether someone gets a REAL ID
+  ai_disclosure: &quot;You&#x27;re using an automated assistant. Its advice isn&#x27;t a DMV decision: a clerk checks your original documents at the visit.&quot;
+  non_digital_routes: [Walk in without a pre-check, Phone help]
+  pause:
+    who_can_pause: The named owner at the pilot location
+
+roles:
+  verify:
+    does: Checks the documents against the published rules, follows the name chain from birth certificate to current name, and flags problems with the exact text behind them.
+    systems: [docrules.categories_covered, docrules.name_chain]
+    person_decides: The clerk checks every original at the visit; a flag is advice only.</code></pre>
+<p style="margin: 0">Alongside that come the rules agents check against, the official sources they may answer from, the exact messages residents can receive (in each language the service uses), the queues cases can go to, and the fairness measures to track.</p>
+<p style="margin: 0">A file isn't valid if it leaves gaps that matter. If a role doesn't say where a person decides, the file fails: if you can't say, the design isn't ready. If the service sends messages in Spanish but doesn't tell Spanish speakers, in Spanish, that they're dealing with AI, it fails too.</p>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">What a system must do with it</h2>
+<p style="margin: 0">The file is only useful if software has to respect it. So the draft sets out 14 rules any system that runs a file must follow. In plain words:</p>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 10px"><strong>People decide.</strong> No agent can record a decision. A named person decides, with reasons the resident will read, and an appeal goes to someone else.</li><li style="margin: 0 0 10px"><strong>Agents only reach what they're given.</strong> Roles that only check things can't be given tools that change records.</li><li style="margin: 0 0 10px"><strong>Every flag shows its evidence.</strong> A flag must quote the document it relies on, and any amount of money must come from a calculation, not from the agent.</li><li style="margin: 0 0 10px"><strong>Residents only get approved messages.</strong> They're told they're dealing with AI, in their language. Agents never tell anyone they don't qualify.</li><li style="margin: 0 0 10px"><strong>Someone can stop it.</strong> One switch stops every agent at once, and the case goes to staff.</li><li style="margin: 0 0 10px"><strong>Everything is on the record.</strong> Every agent action and every decision is logged in a way that shows if anything was changed later.</li></ul>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">How to check a vendor</h2>
+<p style="margin: 0">Rules on paper are easy to claim. The draft comes with 17 test scenarios that a system runs to show it enforces them: an agent trying to approve a case itself, inventing a message, quoting something that isn't in the document, and so on. Each scenario says what must happen. A vendor writes a small adapter to run them against its own system.</p>
+<p style="margin: 0">Our own framework passes all 17. As a check on the tests themselves, we also ran them against a pretend system that says yes to everything: it failed every one.</p>
+<h2 style="margin: 28px 0 0; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">What we'd like from you</h2>
+<p style="margin: 0">This is a first draft, and we've written it from three illustrative services. We'd like to hear from:</p>
+<ul style="margin: 0; padding-left: 24px"><li style="margin: 0 0 10px"><strong>Agencies:</strong> does it let you say what matters for your services? Which of your services wouldn't fit?</li><li style="margin: 0 0 10px"><strong>Vendors:</strong> could your system run from it, and pass the scenarios?</li><li style="margin: 0 0 10px"><strong>Researchers and advocates:</strong> what's missing to protect residents?</li></ul>
+<p style="margin: 0">Open an issue on <a href="https://github.com/tolgaerkal/service-on-one-page">GitHub</a> or email hello@dotmind.org. The specification is free to use under CC BY 4.0, and the schema, validator and tests under the Apache License 2.0.</p>
+</article>
+<p class="no-print" style="margin: 24px 0 0; padding-top: 24px; border-top: 1px solid #E2E0D8; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a href="../index.html#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #121417; color: #FFFFFF; text-decoration: none; font-weight: 500">Bring us a service</a></p>
+</main>
+<footer class="no-print" style="background: #121417; color: #CFCCC3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: baseline; gap: 6px; color: #F7F6F2; font-family: Space Grotesk, Inter, sans-serif; font-weight: 600; font-size: 24px">dotmind<span aria-hidden="true" style="display: inline-flex; gap: 4px; margin-left: -2px"><span style="display: inline-block; width: 6px; height: 6px; background: #F7F6F2"></span><span style="display: inline-block; width: 6px; height: 6px; background: #F7F6F2"></span><span style="display: inline-block; width: 6px; height: 6px; background: #F7F6F2"></span></span></span><span>AI Service Studio for state government</span></div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start">
+<a href="../index.html#journey" style="color: #CFCCC3">How it works</a><a href="../index.html#roles" style="color: #CFCCC3">Agent roles</a><a href="../index.html#people" style="color: #CFCCC3">Residents and staff</a><a href="../index.html#trust" style="color: #CFCCC3">Safeguards</a><a href="../index.html#about" style="color: #CFCCC3">About</a><a href="https://dotmind.org" style="color: #CFCCC3">dotmind.org</a><a href="../roles.html" style="color: #CFCCC3">Agent roles matrix</a><a href="../journey.html" style="color: #CFCCC3">Example journey</a><a href="../studies.html" style="color: #CFCCC3">Studio studies</a><a href="../playbook.html" style="color: #CFCCC3">Open playbook</a><a href="../accessibility.html" style="color: #CFCCC3">Accessibility</a><a href="../privacy.html" style="color: #CFCCC3">Privacy</a><a href="mailto:hello@dotmind.org" style="color: #CFCCC3">hello@dotmind.org</a>
+</nav></div></footer>
+</div>
+</body>
+</html>
