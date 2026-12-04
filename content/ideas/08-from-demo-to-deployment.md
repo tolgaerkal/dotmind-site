@@ -73,15 +73,8 @@ Each time it starts, the container checks the deployment before taking any cases
 
 If anything fails, it doesn't start, and the reason goes in the logs. A misconfiguration shows up as a failed deployment, not as a resident's problem.
 
-## What it doesn't do yet
-
-- **It runs as one container.** That's enough for a pilot handling thousands of cases a month, not a statewide rollout. Scaling out needs a shared database, which we'll design around a real agency's volumes.
-- **Access is per service, not per case.** Anyone who works a service can open any of its cases. Assigning cases to particular people stays in the agency's own workflow.
-- **Machine reading can be wrong.** That's why staff see the original. It doesn't remove the need to look.
-- **It hasn't run in a real agency account yet.** The deployment template passes AWS's template checker (cfn-lint) for GovCloud and commercial regions, and the container is tested, but the first real deployment should be in a test account.
-
 ## Where this fits
 
-This doesn't change how we work with agencies: we start with one service, the people who use and run it, and a pilot alongside the current process with full human review. What changes is that the pilot can run in the agency's own account from day one, on the same code that would go live.
+This doesn't change how we work with agencies: we start with one service, the people who use and run it, and a pilot alongside the current process with full human review. What changes is that the pilot can run in the agency's own account from day one, on the same code that would go live. It's sized for a pilot, and we design the step up to a full rollout with the agency, around its real volumes.
 
 If you have a service in mind, we can set up a sandbox with synthetic cases in your own account so your team can try the console before any real data is involved.
