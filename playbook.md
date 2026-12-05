@@ -56,6 +56,8 @@ Start where the work is high-volume, rule-based and already digital, not where t
 
 Good first candidates usually look like answering questions from official guidance, booking appointments, or checking documents at upload. Policy planning and workforce changes are better left until you have experience.
 
+Once you've picked a service, the steps below turn it into an AI Service Charter: one file that says how the agents work there and where a person decides, in the format of our draft open standard, [Common Agent Roles](https://www.dotmind.org/ideas/common-agent-roles-a-draft-open-standard.html).
+
 ## Step 2. Map the service to agent roles
 
 Don’t build one agent per service. Almost every resident interaction uses the same few jobs, so build them as roles and set each one up for the service. A second service then launches faster and inherits tested safeguards.

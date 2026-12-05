@@ -18,6 +18,8 @@ The roles are defined once, in the standard, so "Verify" means the same job with
 
 Our [open playbook](../playbook.html) asks agencies to fill in two templates before any agent goes live: "your service on one page" (what each agent role does, and where a person decides) and the guardrails sign-off (who owns it, what residents are told, how they challenge an outcome, who can pause it). The standard turns those two templates into an **AI Service Charter**: one short file per service that a computer can read.
 
+It also picks up where the World Economic Forum's [readiness framework for agentic AI in government](https://reports.weforum.org/docs/WEF_Making_Agentic_AI_Work_for_Government_A_Readiness_Framework_2026.pdf) leaves off. The framework helps a government decide where to start, by scoring each kind of work on potential against complexity, and asks for agents to work within bounded autonomy: a defined scope, human oversight and transparency. A charter is where an agency writes down that bounded autonomy for the service it chose, and the tests below check that a system keeps to it. The standard [sets out how the two fit](https://github.com/dotmind-org/common-agent-roles/blob/main/SPEC.md#how-this-relates-to-other-work), step by step.
+
 ## What a charter says
 
 A charter is short enough for a program manager to review. It says how each role is set up for that service. Here's part of one, for a REAL ID document pre-check:
