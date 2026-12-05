@@ -11,7 +11,7 @@ So we've started an open catalog that describes those services once and lets eac
 ## What's in it
 
 - **Blueprints for five services every state runs:** requesting a birth certificate, filing an unemployment claim, renewing a vehicle registration, asking for public records, and making a complaint about a child care provider. Each blueprint writes down what states share (what's needed, the decisions only a person makes, the safeguards) and leaves what differs as gaps to fill in: the agency, the fees, the phone numbers, the state's law.
-- **Delaware, as the first state:** an inventory of 318 services from the State's public listings, and draft charters for 16 of them, from unemployment claims to a state park booking.
+- **Delaware, as the first state:** an inventory of 391 services across every State agency and the courts, and draft charters for 16 of them, from unemployment claims to a state park booking.
 - **A US state profile of CPSV-AP,** the European model for describing public services. It sets out what states can use as it is, and what a state adds: eligibility, state law, languages, and where to get help, such as 211.
 
 Each service is an AI Service Charter, the file defined by our draft open standard, [Common Agent Roles](common-agent-roles-a-draft-open-standard.html). A charter can be read by people, checked automatically, run by any system that follows the standard, and exported as CPSV-AP linked data that passes Europe's published checks. Every change to the catalog is checked the same way.
