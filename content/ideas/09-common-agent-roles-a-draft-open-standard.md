@@ -6,7 +6,7 @@ Every vendor selling AI agents to government describes its agents and safeguards
 
 Today we're publishing a first draft of one, called Common Agent Roles, for anyone to read, use and comment on: [github.com/dotmind-org/common-agent-roles](https://github.com/dotmind-org/common-agent-roles).
 
-> **A draft for comment.** Version 0.1 is based on three illustrative services and our own agent framework. It hasn't yet been used for a live service, and it will change with feedback. The examples are synthetic and aren't any agency's policy.
+> **A draft for comment.** The current version is 0.3. It's based on four illustrative services and our own agent framework. It hasn't yet been used for a live service, and it will change with feedback. The examples are synthetic and aren't any agency's policy. [What's changed](#whats-changed) since the first draft is listed at the end.
 
 ## Seven roles, defined once
 
@@ -48,7 +48,7 @@ A charter isn't valid if it leaves gaps that matter. If a role doesn't say where
 
 ## What a system must do with it
 
-The charter is only useful if software has to respect it. So the draft sets out 14 rules any system that runs a charter must follow. In plain words:
+The charter is only useful if software has to respect it. So the draft sets out 18 rules any system that runs a charter must follow. In plain words:
 
 - **People decide.** No agent can record a decision. A named person decides, with reasons the resident will read, and an appeal goes to someone else.
 - **Agents only reach what they're given.** Roles that only check things can't be given tools that change records.
@@ -56,19 +56,43 @@ The charter is only useful if software has to respect it. So the draft sets out 
 - **Residents only get approved messages.** They're told they're dealing with AI, in their language. Agents never tell anyone they don't qualify.
 - **Someone can stop it.** One switch stops every agent at once, and the case goes to staff.
 - **Everything is on the record.** Every agent action and every decision is logged in a way that shows if anything was changed later.
+- **Agents never move money.** Payments, refunds and waivers are staff decisions, and card numbers never reach an agent.
+- **Problems are reported.** Staff can report something that went wrong, and it goes to the people the charter names, within the time it sets. Resident-facing pages meet WCAG 2.1 AA.
 
 ## How to check a vendor
 
-Rules on paper are easy to claim. The draft comes with 17 test scenarios that a system runs to show it enforces them: an agent trying to approve a case itself, inventing a message, quoting something that isn't in the document, and so on. Each scenario says what must happen. A vendor writes a small adapter to run them against its own system.
+Rules on paper are easy to claim. The draft comes with 21 test scenarios that a system runs to show it enforces them: an agent trying to approve a case itself, inventing a message, quoting something that isn't in the document, and so on. Each scenario says what must happen. A vendor writes a small adapter to run them against its own system.
 
-Our own framework passes all 17. As a check on the tests themselves, we also ran them against a pretend system that says yes to everything: it failed every one.
+Our own framework passes all 21. As a check on the tests themselves, we also ran them against a pretend system that says yes to everything: it failed every one.
 
 ## What we'd like from you
 
-This is a first draft, and we've written it from three illustrative services. We'd like to hear from:
+This is still a draft, and we've written it from four illustrative services. We'd like to hear from:
 
 - **Agencies:** do the seven roles cover your services? Does the charter let you say what matters? Which of your services wouldn't fit?
 - **Vendors:** could your system run from it, and pass the scenarios?
 - **Researchers and advocates:** what's missing to protect residents?
 
 Open an issue on [GitHub](https://github.com/dotmind-org/common-agent-roles) or email hello@dotmind.org. The specification is free to use under CC BY 4.0, and the schema, validator and tests under the Apache License 2.0.
+
+## What's changed
+
+**Version 0.3** (December 2026)
+
+- A charter can now describe the service itself, in the terms of the EU's CPSV-AP: who runs it, what's needed and what proves it, what it costs, what it produces, and the ways to use it (online, phone, in person). Rules can say which requirement they check.
+- A charter's service description can be exported as CPSV-AP linked data, so it can sit in a public catalog of services alongside other governments'.
+- Charters written for 0.1 and 0.2 are still valid.
+
+**Version 0.2** (December 2026)
+
+- Money: a charter says where residents pay, and lists any tools that move money so no agent is given them. Two new rules: agents never move money, and card numbers never reach an agent.
+- Governance: a charter can point to the agency's own records, such as its risk tier, impact assessment, incident plan, records schedule and privacy notice, following the GovAI Coalition's templates and the NIST AI Risk Management Framework. A high-risk service needs an impact assessment. Two new rules, on reporting incidents and on accessibility.
+- A fourth illustrative service, a business license renewal with a fee.
+- Four new test scenarios, 21 in all, and a section on how the standard fits the World Economic Forum's readiness framework.
+
+**Version 0.1** (December 2026)
+
+- First draft: the seven roles, the AI Service Charter, 14 rules for systems and 17 test scenarios, based on three illustrative services.
+
+The full list is in the [changelog](https://github.com/dotmind-org/common-agent-roles/blob/main/CHANGELOG.md).
+

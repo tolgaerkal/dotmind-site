@@ -138,7 +138,8 @@ def render(lines):
         if not line.strip():
             i += 1
         elif line.startswith("## "):
-            out.append(f'<h2 style="margin: 28px 0 0; {DISPLAY}; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">{inline(line[3:])}</h2>')
+            hid = re.sub(r"[^a-z0-9]+", "-", re.sub(r"['’]", "", line[3:].lower())).strip("-")
+            out.append(f'<h2 id="{hid}" style="margin: 28px 0 0; {DISPLAY}; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2">{inline(line[3:])}</h2>')
             i += 1
         elif line.startswith("### "):
             out.append(f'<h3 style="margin: 12px 0 0; {DISPLAY}; font-weight: 600; font-size: 20px; line-height: 1.25">{inline(line[4:])}</h3>')
