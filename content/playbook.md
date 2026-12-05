@@ -211,6 +211,7 @@ When a gap appears, the agent’s owner reviews it and fixes the cause, whether 
 - [Agent roles matrix](roles.html): the six roles across every kind of resident interaction.
 - [Example journey](journey.html): who does what at each step of applying for a service.
 - [Agent demo](demo.html): one sample SNAP application, start to finish, then the same roles running a REAL ID pre-check.
+- [Common Agent Roles](ideas/common-agent-roles-a-draft-open-standard.html): the agent roles as a draft open standard, with an AI Service Charter for each service that turns the "service on one page" and sign-off templates into a file software can enforce.
 - [From demo to deployment](ideas/from-demo-to-deployment.html): what it takes to run the agents in an agency's own cloud, with a staff console where people decide.
 - [Studio studies](studies.html): studies of real services, and posts on where to start, fairness, and what happens when an agent gets it wrong.
 

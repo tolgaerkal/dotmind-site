@@ -143,6 +143,16 @@ def render(lines):
         elif line.startswith("### "):
             out.append(f'<h3 style="margin: 12px 0 0; {DISPLAY}; font-weight: 600; font-size: 20px; line-height: 1.25">{inline(line[4:])}</h3>')
             i += 1
+        elif line.startswith("```"):
+            code = []
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                code.append(lines[i])
+                i += 1
+            i += 1
+            out.append('<pre style="margin: 0; padding: 16px 18px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; '
+                       'font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.55; white-space: pre-wrap; '
+                       f'overflow-wrap: anywhere"><code>{html.escape(chr(10).join(code))}</code></pre>')
         elif m := re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", line.strip()):
             alt = html.escape(m.group(1))
             out.append(f'<figure style="margin: 8px 0"><img src="{html.escape(m.group(2))}" alt="{alt}" style="display: block; width: 100%; height: auto; border: 1px solid #E2E0D8; border-radius: 12px; background: #FFFFFF"></figure>')
@@ -175,7 +185,7 @@ def render(lines):
             out.append(f'<{tag} style="margin: 0; padding-left: 24px">{lis}</{tag}>')
         else:
             para = []
-            while i < len(lines) and lines[i].strip() and not re.match(r"(#{2,3} |\||- |\d+\. |!\[|>)", lines[i]):
+            while i < len(lines) and lines[i].strip() and not re.match(r"(#{2,3} |\||- |\d+\. |!\[|>|```)", lines[i]):
                 para.append(lines[i].strip())
                 i += 1
             out.append(f'<p style="margin: 0">{inline(" ".join(para))}</p>')
