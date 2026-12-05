@@ -4,7 +4,7 @@
 
 Every vendor selling AI agents to government describes its agents and safeguards in its own way. That leaves agencies comparing promises instead of comparing facts. We think public services need a shared way to say, in plain words and precisely enough for software to enforce: what each agent does, what it may touch, what it may tell residents, and where a person decides.
 
-Today we're publishing a first draft of one, called Common Agent Roles, for anyone to read, use and comment on: [github.com/wearedotmind/common-agent-roles](https://github.com/wearedotmind/common-agent-roles).
+Today we're publishing a first draft of one, called Common Agent Roles, for anyone to read, use and comment on: [github.com/dotmind-org/common-agent-roles](https://github.com/dotmind-org/common-agent-roles).
 
 > **A draft for comment.** Version 0.1 is based on three illustrative services and our own agent framework. It hasn't yet been used for a live service, and it will change with feedback. The examples are synthetic and aren't any agency's policy.
 
@@ -69,4 +69,4 @@ This is a first draft, and we've written it from three illustrative services. We
 - **Vendors:** could your system run from it, and pass the scenarios?
 - **Researchers and advocates:** what's missing to protect residents?
 
-Open an issue on [GitHub](https://github.com/wearedotmind/common-agent-roles) or email hello@dotmind.org. The specification is free to use under CC BY 4.0, and the schema, validator and tests under the Apache License 2.0.
+Open an issue on [GitHub](https://github.com/dotmind-org/common-agent-roles) or email hello@dotmind.org. The specification is free to use under CC BY 4.0, and the schema, validator and tests under the Apache License 2.0.
