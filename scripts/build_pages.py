@@ -174,7 +174,8 @@ def render(lines):
                 "<tr>" + "".join(f'<td style="padding: 10px 12px; height: 24px; border-top: 1px solid #E2E0D8; vertical-align: top">{inline(c) or "&nbsp;"}</td>' for c in r) + "</tr>"
                 for r in body
             )
-            out.append(f'<div role="region" aria-label="Table, scrolls sideways on small screens" tabindex="0" style="overflow-x: auto"><table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px; background: #FFFFFF; border: 1px solid #E2E0D8"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
+            n_tables = sum('role="region"' in o for o in out) + 1
+            out.append(f'<div role="region" aria-label="Table {n_tables}, scrolls sideways on small screens" tabindex="0" style="overflow-x: auto"><table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px; background: #FFFFFF; border: 1px solid #E2E0D8"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
         elif re.match(r"(- |\d+\. )", line):
             tag = "ul" if line.startswith("- ") else "ol"
             items = []
@@ -457,7 +458,7 @@ def build_playbook():
 <p style="margin: 0; font-size: 11pt">{PLAYBOOK_URL.replace("https://", "")} · Free to use under CC BY 4.0</p>
 </div>"""
     byline = f'<p style="margin: 0; font-size: 16px; color: #57554F">{inline(version)}</p>' if version else ""
-    body = f"""<main style="display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.65">
+    body = f"""<div style="display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.65">
 {cover}
 <header class="no-print" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Open playbook</p>
@@ -466,7 +467,7 @@ def build_playbook():
 </header>
 {download}
 {render(rest)}
-</main>"""
+</div>"""
     og = f"""<meta property="og:type" content="article">
 <meta property="og:site_name" content="dotmind">
 <meta property="og:title" content="{html.escape(title)}">
