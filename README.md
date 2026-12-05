@@ -14,6 +14,7 @@ Website for **dotmind**, the AI Service Studio for state government.
 - `studies/` — studies: how our roles could work on real services (from `content/studies/`)
 - `playbook.html` — open playbook (CC BY 4.0) for agencies, with `playbook.md` and `playbook-worksheet.csv` downloads
 - `privacy.html`, `accessibility.html` — privacy notice and accessibility statement
+- `standard/` — the JSON Schemas for [Common Agent Roles](https://github.com/dotmind-org/common-agent-roles), our draft open standard, at the addresses their `$id` names
 
 Plain static HTML with inline styles. No build step on deploy. Fonts load from Google Fonts.
 
