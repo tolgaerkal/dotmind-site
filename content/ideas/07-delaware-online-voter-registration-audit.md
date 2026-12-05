@@ -2,15 +2,15 @@
 
 *Tolga Erkal · December 2, 2026*
 
-After auditing Delaware's paper SNAP application, we pointed Service Lab at an online form: Delaware's voter registration on ivote.de.gov. It is a far better starting point than the paper form. It fits a phone, shows your progress and reads at about grade 8. But its first screen has a problem a single change would fix.
+After auditing Delaware's paper SNAP application, we pointed Service Simulator at an online form: Delaware's voter registration on ivote.de.gov. It is a far better starting point than the paper form. It fits a phone, shows your progress and reads at about grade 8. But its first screen has a problem a single change would fix.
 
 > **Studio experiment. Not a commissioned project.** We audited the public new-registration page only. We did not type anything into the form or submit it. To check the later steps, we displayed them in our own browser, and we tested one tap on the first screen there too; nothing was sent. The Delaware Department of Elections was not involved and has not reviewed or endorsed this post. This post is about the form's design only. It says nothing about who can register, deadlines or parties. For anything about registering, go to the [Delaware Department of Elections](https://elections.delaware.gov/).
 
 ## What we tested
 
-The form is a nine-step wizard: terms, eligibility, personal information, address, previous registration, contact information, party, signature and confirmation. All nine steps load with the page and are shown one at a time, so Service Lab could read every question without filling any in. It found 52 questions. 15 of them appear only after certain answers, such as a separate mailing address.
+The form is a nine-step wizard: terms, eligibility, personal information, address, previous registration, contact information, party, signature and confirmation. All nine steps load with the page and are shown one at a time, so Service Simulator could read every question without filling any in. It found 52 questions. 15 of them appear only after certain answers, such as a separate mailing address.
 
-We ran Service Lab's [UX audit](what-delawares-snap-form-taught-our-simulator.html) on it: an accessibility scan with axe-core, a check at phone size, reading level, a time-to-complete estimate and a review of every question. We ran it once for each of Delaware's three counties, using the same Census figures as the SNAP study. The findings were identical in all three, which is what you'd expect: it is the same form everywhere.
+We ran Service Simulator's [UX audit](what-delawares-snap-form-taught-our-simulator.html) on it: an accessibility scan with axe-core, a check at phone size, reading level, a time-to-complete estimate and a review of every question. We ran it once for each of Delaware's three counties, using the same Census figures as the SNAP study. The findings were identical in all three, which is what you'd expect: it is the same form everywhere.
 
 ## What works
 
@@ -68,7 +68,7 @@ Both have two high-severity findings, but they are different in kind. The SNAP f
 
 ## About the simulation
 
-We also ran Service Lab's simulation, with 200 simulated residents in each county. It ranked the last four digits of a Social Security number and the opening eligibility statement as the hardest questions. As we explained in the SNAP post, the simulator isn't calibrated against real data, so we treat that as a weak signal and haven't built any findings on it. Everything above comes from the automated checks and from reading the form.
+We also ran Service Simulator's simulation, with 200 simulated residents in each county. It ranked the last four digits of a Social Security number and the opening eligibility statement as the hardest questions. As we explained in the SNAP post, the simulator isn't calibrated against real data, so we treat that as a weak signal and haven't built any findings on it. Everything above comes from the automated checks and from reading the form.
 
 ## What we'd change
 

@@ -2,17 +2,17 @@
 
 *Tolga Erkal · December 1, 2026*
 
-Service Lab is the tool we built at dotmind to test a public service before residents meet it. We pointed it at Delaware's paper application for food benefits. It found real problems in the form, and it showed us exactly where a simulation stops being useful without real data.
+Service Simulator (first called Service Lab) is the tool we built at dotmind to test a public service before residents meet it. We pointed it at Delaware's paper application for food benefits. It found real problems in the form, and it showed us exactly where a simulation stops being useful without real data.
 
 > **Studio experiment. Not a commissioned project.** We used only the public application form from Delaware Health and Social Services (DHSS) and public Census data. Every resident in this experiment is simulated. No DHSS data, systems or staff were involved, and DHSS has not reviewed or endorsed this post.
 
-*Updated December 2, 2026: we ran both forms, and the public start page of Delaware's online application, through Service Lab's new UX audit. See "What the new audit found" below.*
+*Updated December 2, 2026: we ran both forms, and the public start page of Delaware's online application, through Service Simulator's new UX audit. See "What the new audit found" below.*
 
-## Meet Service Lab
+## Meet Service Simulator
 
-Most problems with a public form show up only after launch: in call volumes, in incomplete applications, in people who give up. Service Lab tries to find them earlier.
+Most problems with a public form show up only after launch: in call volumes, in incomplete applications, in people who give up. Service Simulator tries to find them earlier.
 
-![How Service Lab tests a form: the form and Census data become simulated residents, who walk through the form and produce a report](images/service-lab.svg)
+![How Service Simulator tests a form: the form and Census data become simulated residents, who walk through the form and produce a report](images/service-simulator.svg)
 
 1. **It reads the form.** Every question becomes a step, tagged by type: a date, an amount, a signature, a document to bring.
 2. **It builds simulated residents from Census data.** For the county you choose, it draws a population that matches local age, disability, poverty, English proficiency and internet access. No real people are modeled.
@@ -20,7 +20,7 @@ Most problems with a public form show up only after launch: in call volumes, in 
 4. **It reports what to fix first.** Which questions cause the most trouble, which groups struggle most, and what is likely to generate calls.
 5. **It audits the form.** Automated checks that don't depend on the simulation: accessibility, how the form works on a phone, reading level, time to complete and, for PDFs, whether it can be filled in on screen.
 
-Service Lab can also ask Claude to review the wording of every question. For this run we used its built-in rules instead, so every result can be traced back to a rule anyone can read.
+Service Simulator can also ask Claude to review the wording of every question. For this run we used its built-in rules instead, so every result can be traced back to a rule anyone can read.
 
 ## What we tested
 
@@ -50,7 +50,7 @@ The form also gets important things right. The first page tells people to sign a
 
 ## What the simulation could, and couldn't, tell us
 
-The first run was a useful failure: every simulated resident gave up. Service Lab was built for shorter forms. Frustration never eased once it built up, and the automatic reader stopped after the first six pages.
+The first run was a useful failure: every simulated resident gave up. Service Simulator was built for shorter forms. Frustration never eased once it built up, and the automatic reader stopped after the first six pages.
 
 So we improved the tool:
 
@@ -60,7 +60,7 @@ So we improved the tool:
 
 Even with these changes, between 82% and 100% of simulated residents gave up, across nine different settings. All three counties came out almost the same.
 
-The reason is in the model, not the form. Service Lab starts from built-in estimates of how often each type of question confuses people. Those estimates were never checked against real completion data. On a short form, small errors in them barely matter. Over 50 questions, they compound until almost everyone quits. The most consistent pattern, most simulated residents quitting on page 2, comes from those same estimates. So we don't treat it as a finding either.
+The reason is in the model, not the form. Service Simulator starts from built-in estimates of how often each type of question confuses people. Those estimates were never checked against real completion data. On a short form, small errors in them barely matter. Over 50 questions, they compound until almost everyone quits. The most consistent pattern, most simulated residents quitting on page 2, comes from those same estimates. So we don't treat it as a finding either.
 
 **We are not publishing a drop-off rate for Delaware's SNAP form, because we don't have one we'd stand behind.** A tool that produces a confident number without the data to support it is a risk in government, not a help.
 
@@ -80,7 +80,7 @@ The second point matters most for agencies. Shortening a form helps everyone, bu
 
 ## What the new audit found
 
-Since we first published, we've added an initial UX audit to Service Lab. It runs checks that don't rely on the simulator's estimates: an accessibility scan, a phone-size check, reading level, time to complete and, for PDFs, whether the form can be filled in on screen. Every finding comes with its evidence and a suggested fix. We ran it on both forms, using the same question maps.
+Since we first published, we've added an initial UX audit to Service Simulator. It runs checks that don't rely on the simulator's estimates: an accessibility scan, a phone-size check, reading level, time to complete and, for PDFs, whether the form can be filled in on screen. Every finding comes with its evidence and a suggested fix. We ran it on both forms, using the same question maps.
 
 | | Form 100 (application) | Form 306 (stolen benefits) |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ We also ran the audit on the public start page of ASSIST, where the online appli
 
 ## What would make the numbers real
 
-The missing piece is calibration. With a few weeks of real data, Service Lab could tune its estimates to Delaware's actual applicants. Then the county comparisons and what-if tests (such as a food-only version of the form) would carry weight. The data would be:
+The missing piece is calibration. With a few weeks of real data, Service Simulator could tune its estimates to Delaware's actual applicants. Then the county comparisons and what-if tests (such as a food-only version of the form) would carry weight. The data would be:
 
 - Where people stop in the online application (ASSIST), page by page
 - How many paper applications arrive incomplete, and which sections are blank
@@ -128,7 +128,7 @@ None of these depend on the simulation:
 
 We could have tuned the model until it produced a tidy headline. Instead, we're showing what our tool found, what it couldn't find, and why. That's the standard we want from any AI used in public services: know what you don't know, and say so.
 
-If you run a service with a form residents struggle with, and you have data on where they stop, [bring us a service](https://dotmind.org/#contact). We'll show you what Service Lab finds.
+If you run a service with a form residents struggle with, and you have data on where they stop, [bring us a service](https://dotmind.org/#contact). We'll show you what Service Simulator finds.
 
 ## Sources
 
