@@ -39,7 +39,7 @@ TOOLS = [
 PLAYBOOK_CARD = ("Open playbook", "playbook.html", "heroes/tool-playbook.svg",
                  "Five steps and fill-in templates for choosing and running your first agent. Free to copy and adapt.")
 # Slug of the idea post to feature at the top of studies.html. None features the newest.
-FEATURED = None
+FEATURED = "agents-are-coming-to-government"
 
 GTM_HEAD = """<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
