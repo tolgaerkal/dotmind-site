@@ -45,7 +45,7 @@ CPSV-AP was written for EU member states. A state version would keep the core an
 
 To see how far a state can get from what's already public, we built an inventory of Delaware's services from the Go DE directory and the State's list of online services: 318 services in all, each with an agency, a link and a guess at the kind of interaction. 129 are payments, and 61 of those are school payment pages, one per school or district: one pattern, described once.
 
-We exported the whole inventory as CPSV-AP linked data, and it passes the European checks. Then we wrote fuller descriptions for 16 commonly used services, from eleven offices: unemployment claims, the housing waiting list, a birth certificate, fishing licenses, boat and vehicle registration, public records requests, a child care complaint, a work injury report, a state park booking and more. Each says who runs it, what's needed, what it costs, how to reach a person and which law applies. Each one passes the same checks.
+We exported the whole inventory as CPSV-AP linked data, and it passes the European checks. Then we wrote fuller descriptions for 16 commonly used services, from eleven offices: unemployment claims, the housing waiting list, a birth certificate, fishing licenses, boat and vehicle registration, public records requests, a child care complaint, a work injury report, a state park booking and more. Each says who runs it, what's needed, what it costs, how to reach a person and which law applies. Each one passes the same checks. They're all now published openly, with blueprints other states can start from, in [State Service Charters](state-service-charters.html).
 
 What we learned:
 
@@ -61,7 +61,7 @@ What we learned:
 4. **Check them** with the European tools, and keep them current as fees and rules change.
 5. **Use them everywhere:** the state portal, search engines, 211, and any AI assistant the state approves.
 
-A few states doing this the same way would give the country a common shape for state services, built from the ground up. We'd be glad to help a state try it with its first services: [get in touch](https://dotmind.org/#contact).
+A few states doing this the same way would give the country a common shape for state services, built from the ground up. To save starting from scratch, our [open catalog](state-service-charters.html) has blueprints for five services every state runs. We'd be glad to help a state try it with its first services: [get in touch](https://dotmind.org/#contact).
 
 ## Sources
 
@@ -69,4 +69,5 @@ A few states doing this the same way would give the country a common shape for s
 - European Commission, [Catalogue of Services tools](https://ec.europa.eu/isa2/solutions/core-public-service-vocabulary-application-profile-cpsv-ap_en).
 - Data.gov, [DCAT-US 3.0](https://resources.data.gov/standards/catalog/dcat-us-3/quality-governance/).
 - State of Delaware, [Go DE services directory](https://go.delaware.gov/services-directory/search?query=all) and [online services](https://delaware.gov/guides/online-services/).
+- Our open catalog of drafts and blueprints: [State Service Charters](https://github.com/dotmind-org/state-service-charters).
 - How Common Agent Roles maps to CPSV-AP: [the standard's specification](https://github.com/dotmind-org/common-agent-roles/blob/main/SPEC.md).

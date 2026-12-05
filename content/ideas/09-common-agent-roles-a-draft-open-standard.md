@@ -73,6 +73,8 @@ This is still a draft, and we've written it from four illustrative services. We'
 - **Vendors:** could your system run from it, and pass the scenarios?
 - **Researchers and advocates:** what's missing to protect residents?
 
+To see charters for real services, [State Service Charters](state-service-charters.html) is our open catalog: draft charters for 16 Delaware services, and blueprints for services every state runs.
+
 Open an issue on [GitHub](https://github.com/dotmind-org/common-agent-roles) or email hello@dotmind.org. The specification is free to use under CC BY 4.0, and the schema, validator and tests under the Apache License 2.0.
 
 ## What's changed
