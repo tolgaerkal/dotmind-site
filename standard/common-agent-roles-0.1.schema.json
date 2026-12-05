@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://www.dotmind.org/standard/service-on-one-page-0.1.schema.json",
-  "title": "Service on One Page, version 0.1 (draft)",
-  "description": "Describes one public service run with AI agents: what each agent role does, what it may reach, and where a person decides. See SPEC.md. This schema checks the shape of a file; the validator also checks its meaning.",
+  "$id": "https://www.dotmind.org/standard/common-agent-roles-0.1.schema.json",
+  "title": "Common Agent Roles: AI Service Charter, version 0.1 (draft)",
+  "description": "An AI Service Charter: how the common agent roles are set up for one public service, what they may reach, and where a person decides. See SPEC.md. This schema checks the shape of a charter; the validator also checks its meaning.",
   "type": "object",
   "required": ["spec", "id", "name", "interaction", "signoff", "queues", "default_queue", "roles"],
   "additionalProperties": false,
   "patternProperties": {"^x-": {}},
   "properties": {
-    "spec": {"const": "service-on-one-page/0.1"},
+    "spec": {"const": "common-agent-roles/0.1"},
     "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"},
     "name": {"type": "string", "minLength": 1},
     "description": {"type": "string"},
